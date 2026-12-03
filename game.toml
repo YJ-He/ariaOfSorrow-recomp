@@ -485,8 +485,8 @@ note = "Primary interrupt dispatcher in IWRAM"
 [[extra_func]]
 addr = 0x03002140
 mode = "thumb"
-name = "readSramFast_iwram"
-note = "ReadSramFast in IWRAM"
+name = "verifySramFast_iwram"
+note = "VerifySramFast in IWRAM (see code_copy note)"
 
 [[extra_func]]
 addr = 0x03002164
@@ -497,8 +497,8 @@ note = "ReadSramFast loop in IWRAM"
 [[extra_func]]
 addr = 0x030021E0
 mode = "thumb"
-name = "verifySramFast_iwram"
-note = "VerifySramFast in IWRAM"
+name = "readSramFast_iwram"
+note = "ReadSramFast in IWRAM (see code_copy note)"
 
 [[extra_func]]
 addr = 0x030028D8
@@ -2146,16 +2146,16 @@ name          = "intr_main"
 note          = "Primary interrupt dispatcher copied to IWRAM (gIntrMainBuffer)"
 
 [[code_copy]]
-runtime_start = 0x03002140
+runtime_start = 0x030021E0
 source_start  = 0x080D8164
 size          = 0x00000040
 name          = "readSramFast_Work"
-note          = "ReadSramFast transferred to IWRAM"
+note          = "ReadSramFast transferred to IWRAM. cvaos agb_sram.c declares verifySramFast_Work[80] before readSramFast_Work[64], so verify sits at 0x03002140 and read at 0x030021E0 (gReadSramFast=0x030021E1, gVerifySramFast=0x03002141 at runtime)."
 
 [[code_copy]]
-runtime_start = 0x030021E0
+runtime_start = 0x03002140
 source_start  = 0x080D81E4
-size          = 0x00000050
+size          = 0x0000004C
 name          = "verifySramFast_Work"
 note          = "VerifySramFast transferred to IWRAM"
 

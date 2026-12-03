@@ -73,6 +73,13 @@ add_executable(aria_recomp
     src/main.cpp
 )
 
+# The runtime reads the save type ([save] sram 32K), code copies and jump tables
+# from game.toml next to the exe (src/main.cpp passes --config only if it exists).
+# Without it the save chip is never configured and in-game saving silently fails.
+add_custom_command(TARGET aria_recomp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/game.toml" "$<TARGET_FILE_DIR:aria_recomp>/game.toml")
+
 # In-game settings overlay. gbarecomp adds only the ImGui SDL_Renderer2 adapter
 # to its runtime library; ImGui core, the SDL2 platform backend and recomp-ui's
 # own overlay sources (recomp_runtime_ui.c, runtime_ui_imgui.cpp) are the game
