@@ -24,6 +24,7 @@
 #include "graphics/display_filters.hpp"
 #include "graphics/hd_ui_system.hpp"
 #include "graphics/hd_background_system.hpp"
+#include "localization/text_probe.hpp"
 
 // PPU widescreen-margin pillarbox policy & tilemap provider
 extern "C" int g_ws_pillarbox;
@@ -128,8 +129,18 @@ void AriaFunctionEntryHook(uint32_t entryPc) {
     }
 }
 
+// Observation-only hook for the localization text probe. run_game() resets
+// g_runtime_fn_entry_hook to nullptr on entry, so anything installed before
+// run_game() is silently dropped; the probe therefore (re)installs itself
+// from the per-frame callback below, once the runtime is live.
+static void AriaTextProbeOnlyHook(uint32_t entryPc) {
+    aria::loc::TextProbeOnEntry(entryPc, g_cpu.R, g_currentFrameCount, g_activeEwram, g_activeEwramSize);
+}
+
 void AriaEwramFrameWrite(std::uint8_t* ewram, std::size_t ewramSize) {
     ++g_currentFrameCount;
+    if (aria::loc::TextProbeEnabled() && g_runtime_fn_entry_hook != AriaTextProbeOnlyHook)
+        g_runtime_fn_entry_hook = AriaTextProbeOnlyHook;
     g_activeEwram = ewram;
     g_activeEwramSize = ewramSize;
 
@@ -887,6 +898,7 @@ int main(int argc, char* argv[]) {
     }
 
     g_ws_tilemap_provider = &AriaTilemapProviderCallback;
+    aria::loc::TextProbeInit(exeDir, &g_romBuffer);
     g_runtime_fn_entry_hook = AriaFunctionEntryHook;
 
     opts.extended_view_frame = AriaExtendedViewFrame;

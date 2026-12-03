@@ -43,6 +43,7 @@ add_library(aria_core STATIC
     src/gameplay/grant_system.cpp
     src/gameplay/qol_system.cpp
     src/graphics/adaptive_widescreen.cpp
+    src/localization/text_probe.cpp
 )
 
 # Shards from Recompilation. The BIOS-side generated_bios/ sources are NOT
