@@ -2613,3 +2613,1333 @@ format       = "abs32"
 entries_mode = "thumb"
 name         = "jt_code08050A3C_0805DAEC"
 note         = "Interactive castle puzzle object step switch in asm/code/code_08050A3C.s"
+
+# =============================================================================
+# Runtime-miss ingestion (2026-12-03). Merged from gbarecomp self-heal proposals
+# (recomp_master_misses_A2CE.toml.frag) of a Windows playthrough (new game ->
+# first save room) and a headless GBARECOMP_DEMO_INPUT=campaign run. These PCs
+# were reached by runtime_dispatch with no generated function and ran on the
+# interpreter, which also bypasses g_runtime_fn_entry_hook (text/QoL hooks).
+# =============================================================================
+
+[[extra_func]]
+addr = 0x0800744C
+mode = "thumb"
+note = "runtime miss: bridged x1"
+
+[[extra_func]]
+addr = 0x0800745C
+mode = "thumb"
+note = "runtime miss: bridged x1; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08007468
+mode = "thumb"
+note = "runtime miss: bridged x2; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08007474
+mode = "thumb"
+note = "runtime miss: bridged x2; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08007480
+mode = "thumb"
+note = "runtime miss: bridged x2; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x080074C0
+mode = "thumb"
+note = "runtime miss: bridged x26"
+
+[[extra_func]]
+addr = 0x08007598
+mode = "thumb"
+note = "runtime miss: bridged x11"
+
+[[extra_func]]
+addr = 0x08014628
+mode = "thumb"
+note = "runtime miss: bridged x1"
+
+[[extra_func]]
+addr = 0x0801B0D8
+mode = "thumb"
+note = "runtime miss: bridged x89414"
+
+[[extra_func]]
+addr = 0x0801B100
+mode = "thumb"
+note = "runtime miss: bridged x103; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B122
+mode = "thumb"
+note = "runtime miss: bridged x91; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B134
+mode = "thumb"
+note = "runtime miss: bridged x149; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B158
+mode = "thumb"
+note = "runtime miss: bridged x146; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B182
+mode = "thumb"
+note = "runtime miss: bridged x89; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B18C
+mode = "thumb"
+note = "runtime miss: bridged x82; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B1B2
+mode = "thumb"
+note = "runtime miss: bridged x30; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B1B4
+mode = "thumb"
+note = "runtime miss: bridged x83; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B1C4
+mode = "thumb"
+note = "runtime miss: bridged x61; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B1D0
+mode = "thumb"
+note = "runtime miss: bridged x84; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B1FC
+mode = "thumb"
+note = "runtime miss: bridged x67; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B1FE
+mode = "thumb"
+note = "runtime miss: bridged x59; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B214
+mode = "thumb"
+note = "runtime miss: bridged x28; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B216
+mode = "thumb"
+note = "runtime miss: bridged x31; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B22A
+mode = "thumb"
+note = "runtime miss: bridged x30; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B240
+mode = "thumb"
+note = "runtime miss: bridged x31; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B246
+mode = "thumb"
+note = "runtime miss: bridged x31; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B24C
+mode = "thumb"
+note = "runtime miss: bridged x30; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0801B3C2
+mode = "thumb"
+note = "runtime miss: bridged x32"
+
+[[extra_func]]
+addr = 0x08021DC4
+mode = "thumb"
+note = "runtime miss: bridged x121"
+
+[[extra_func]]
+addr = 0x080221CC
+mode = "thumb"
+note = "runtime miss: bridged x12002"
+
+[[extra_func]]
+addr = 0x080224BC
+mode = "thumb"
+note = "runtime miss: bridged x2186"
+
+[[extra_func]]
+addr = 0x08025F70
+mode = "thumb"
+note = "runtime miss: bridged x5265"
+
+[[extra_func]]
+addr = 0x08026008
+mode = "thumb"
+note = "runtime miss: bridged x5351"
+
+[[extra_func]]
+addr = 0x0802E23C
+mode = "thumb"
+note = "runtime miss: bridged x502"
+
+[[extra_func]]
+addr = 0x0802FDE4
+mode = "thumb"
+note = "runtime miss: bridged x4426"
+
+[[extra_func]]
+addr = 0x0802FF40
+mode = "thumb"
+note = "runtime miss: bridged x2219"
+
+[[extra_func]]
+addr = 0x08033370
+mode = "thumb"
+note = "runtime miss: bridged x2919"
+
+[[extra_func]]
+addr = 0x08033C84
+mode = "thumb"
+note = "runtime miss: bridged x3"
+
+[[extra_func]]
+addr = 0x08033C90
+mode = "thumb"
+note = "runtime miss: bridged x2919"
+
+[[extra_func]]
+addr = 0x08048D84
+mode = "thumb"
+note = "runtime miss: bridged x9"
+
+[[extra_func]]
+addr = 0x08048EA4
+mode = "thumb"
+note = "runtime miss: bridged x725"
+
+[[extra_func]]
+addr = 0x0804B6C4
+mode = "thumb"
+note = "runtime miss: bridged x2"
+
+[[extra_func]]
+addr = 0x0804B808
+mode = "thumb"
+note = "runtime miss: bridged x166"
+
+[[extra_func]]
+addr = 0x0804BD38
+mode = "thumb"
+note = "runtime miss: bridged x2"
+
+[[extra_func]]
+addr = 0x0804BE0C
+mode = "thumb"
+note = "runtime miss: bridged x164"
+
+[[extra_func]]
+addr = 0x0804DEA0
+mode = "thumb"
+note = "runtime miss: bridged x19332"
+
+[[extra_func]]
+addr = 0x0804DFAC
+mode = "thumb"
+note = "runtime miss: bridged x24"
+
+[[extra_func]]
+addr = 0x0804E0F8
+mode = "thumb"
+note = "runtime miss: bridged x18702"
+
+[[extra_func]]
+addr = 0x0804F690
+mode = "thumb"
+note = "runtime miss: bridged x279; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0804F6B0
+mode = "thumb"
+note = "runtime miss: bridged x435; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0804F6C4
+mode = "thumb"
+note = "runtime miss: bridged x235; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0804F6DA
+mode = "thumb"
+note = "runtime miss: bridged x350; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0804F6E4
+mode = "thumb"
+note = "runtime miss: bridged x41"
+
+[[extra_func]]
+addr = 0x0804F770
+mode = "thumb"
+note = "runtime miss: bridged x45327"
+
+[[extra_func]]
+addr = 0x0804F78A
+mode = "thumb"
+note = "runtime miss: bridged x276; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0804F78E
+mode = "thumb"
+note = "runtime miss: bridged x279; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0804F8A0
+mode = "thumb"
+note = "runtime miss: bridged x780"
+
+[[extra_func]]
+addr = 0x0804FB78
+mode = "thumb"
+note = "runtime miss: bridged x264"
+
+[[extra_func]]
+addr = 0x0804FFA0
+mode = "thumb"
+note = "runtime miss: bridged x7"
+
+[[extra_func]]
+addr = 0x0805008C
+mode = "thumb"
+note = "runtime miss: bridged x3489"
+
+[[extra_func]]
+addr = 0x080503E0
+mode = "thumb"
+note = "runtime miss: bridged x1722; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805045C
+mode = "thumb"
+note = "runtime miss: bridged x11; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x080504C0
+mode = "thumb"
+note = "runtime miss: bridged x42; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08050920
+mode = "thumb"
+note = "runtime miss: bridged x1211"
+
+[[extra_func]]
+addr = 0x08050BA8
+mode = "thumb"
+note = "runtime miss: bridged x16224"
+
+[[extra_func]]
+addr = 0x08050C14
+mode = "thumb"
+note = "runtime miss: bridged x29"
+
+[[extra_func]]
+addr = 0x08050CC0
+mode = "thumb"
+note = "runtime miss: bridged x15423"
+
+[[extra_func]]
+addr = 0x08050DB4
+mode = "thumb"
+note = "runtime miss: bridged x16"
+
+[[extra_func]]
+addr = 0x08050E3C
+mode = "thumb"
+note = "runtime miss: bridged x13203"
+
+[[extra_func]]
+addr = 0x08050F08
+mode = "thumb"
+note = "runtime miss: bridged x13639"
+
+[[extra_func]]
+addr = 0x0805140C
+mode = "thumb"
+note = "runtime miss: bridged x9"
+
+[[extra_func]]
+addr = 0x0805158C
+mode = "thumb"
+note = "runtime miss: bridged x12385"
+
+[[extra_func]]
+addr = 0x08053BFC
+mode = "thumb"
+note = "runtime miss: bridged x15"
+
+[[extra_func]]
+addr = 0x08053D10
+mode = "thumb"
+note = "runtime miss: bridged x13781"
+
+[[extra_func]]
+addr = 0x08053EFC
+mode = "thumb"
+note = "runtime miss: bridged x14116"
+
+[[extra_func]]
+addr = 0x080544E8
+mode = "thumb"
+note = "runtime miss: bridged x3633"
+
+[[extra_func]]
+addr = 0x0805464C
+mode = "thumb"
+note = "runtime miss: bridged x7"
+
+[[extra_func]]
+addr = 0x0805474C
+mode = "thumb"
+note = "runtime miss: bridged x1777"
+
+[[extra_func]]
+addr = 0x08055070
+mode = "thumb"
+note = "runtime miss: bridged x1958"
+
+[[extra_func]]
+addr = 0x0805514C
+mode = "thumb"
+note = "runtime miss: bridged x7336"
+
+[[extra_func]]
+addr = 0x080552C4
+mode = "thumb"
+note = "runtime miss: bridged x24024"
+
+[[extra_func]]
+addr = 0x080554BC
+mode = "thumb"
+note = "runtime miss: bridged x22176"
+
+[[extra_func]]
+addr = 0x080554F0
+mode = "thumb"
+note = "runtime miss: bridged x8"
+
+[[extra_func]]
+addr = 0x08055680
+mode = "thumb"
+note = "runtime miss: bridged x4068"
+
+[[extra_func]]
+addr = 0x08055748
+mode = "thumb"
+note = "runtime miss: bridged x447"
+
+[[extra_func]]
+addr = 0x08055DF8
+mode = "thumb"
+note = "runtime miss: bridged x4023"
+
+[[extra_func]]
+addr = 0x08056130
+mode = "thumb"
+note = "runtime miss: bridged x894"
+
+[[extra_func]]
+addr = 0x080564F8
+mode = "thumb"
+note = "runtime miss: bridged x1"
+
+[[extra_func]]
+addr = 0x0805A930
+mode = "thumb"
+note = "runtime miss: bridged x2"
+
+[[extra_func]]
+addr = 0x0805AD9C
+mode = "thumb"
+note = "runtime miss: bridged x529"
+
+[[extra_func]]
+addr = 0x0805AE00
+mode = "thumb"
+note = "runtime miss: bridged x529"
+
+[[extra_func]]
+addr = 0x0805B42C
+mode = "thumb"
+note = "runtime miss: bridged x52"
+
+[[extra_func]]
+addr = 0x0805B510
+mode = "thumb"
+note = "runtime miss: bridged x9015"
+
+[[extra_func]]
+addr = 0x0805B532
+mode = "thumb"
+note = "runtime miss: bridged x99; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805B560
+mode = "thumb"
+note = "runtime miss: bridged x94; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805B596
+mode = "thumb"
+note = "runtime miss: bridged x149; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805B5A8
+mode = "thumb"
+note = "runtime miss: bridged x173; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805B5C4
+mode = "thumb"
+note = "runtime miss: bridged x82; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805B5CA
+mode = "thumb"
+note = "runtime miss: bridged x59; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805CED0
+mode = "thumb"
+note = "runtime miss: bridged x143"
+
+[[extra_func]]
+addr = 0x0805CEF4
+mode = "thumb"
+note = "runtime miss: bridged x82"
+
+[[extra_func]]
+addr = 0x0805CFF0
+mode = "thumb"
+note = "runtime miss: bridged x108; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805CFF4
+mode = "thumb"
+note = "runtime miss: bridged x65; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805D06C
+mode = "thumb"
+note = "runtime miss: bridged x83; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805D072
+mode = "thumb"
+note = "runtime miss: bridged x48; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x0805D410
+mode = "thumb"
+note = "runtime miss: bridged x66"
+
+[[extra_func]]
+addr = 0x0805D430
+mode = "thumb"
+note = "runtime miss: bridged x57"
+
+[[extra_func]]
+addr = 0x0805D9EA
+mode = "thumb"
+note = "runtime miss: bridged x45"
+
+[[extra_func]]
+addr = 0x08068F78
+mode = "thumb"
+note = "runtime miss: bridged x2758"
+
+[[extra_func]]
+addr = 0x08069134
+mode = "thumb"
+note = "runtime miss: bridged x8800"
+
+[[extra_func]]
+addr = 0x080692E0
+mode = "thumb"
+note = "runtime miss: bridged x300"
+
+[[extra_func]]
+addr = 0x0806C5AC
+mode = "thumb"
+note = "runtime miss: bridged x4526"
+
+[[extra_func]]
+addr = 0x0806E5C4
+mode = "thumb"
+note = "runtime miss: bridged x571"
+
+[[extra_func]]
+addr = 0x0806F864
+mode = "thumb"
+note = "runtime miss: bridged x4567"
+
+[[extra_func]]
+addr = 0x0806F988
+mode = "thumb"
+note = "runtime miss: bridged x6"
+
+[[extra_func]]
+addr = 0x08070218
+mode = "thumb"
+note = "runtime miss: bridged x1540"
+
+[[extra_func]]
+addr = 0x080708B0
+mode = "thumb"
+note = "runtime miss: bridged x2367"
+
+[[extra_func]]
+addr = 0x08070B3C
+mode = "thumb"
+note = "runtime miss: bridged x7446"
+
+[[extra_func]]
+addr = 0x08070D3C
+mode = "thumb"
+note = "runtime miss: bridged x6"
+
+[[extra_func]]
+addr = 0x08071764
+mode = "thumb"
+note = "runtime miss: bridged x56"
+
+[[extra_func]]
+addr = 0x08072768
+mode = "thumb"
+note = "runtime miss: bridged x3235"
+
+[[extra_func]]
+addr = 0x08072854
+mode = "thumb"
+note = "runtime miss: bridged x2"
+
+[[extra_func]]
+addr = 0x0807309C
+mode = "thumb"
+note = "runtime miss: bridged x3235"
+
+[[extra_func]]
+addr = 0x08073214
+mode = "thumb"
+note = "runtime miss: bridged x3235"
+
+[[extra_func]]
+addr = 0x080733D4
+mode = "thumb"
+note = "runtime miss: bridged x19410"
+
+[[extra_func]]
+addr = 0x08073C3C
+mode = "thumb"
+note = "runtime miss: bridged x1221"
+
+[[extra_func]]
+addr = 0x08074048
+mode = "thumb"
+note = "runtime miss: bridged x440"
+
+[[extra_func]]
+addr = 0x08074130
+mode = "thumb"
+note = "runtime miss: bridged x1617"
+
+[[extra_func]]
+addr = 0x0807427C
+mode = "thumb"
+note = "runtime miss: bridged x8"
+
+[[extra_func]]
+addr = 0x08074838
+mode = "thumb"
+note = "runtime miss: bridged x63"
+
+[[extra_func]]
+addr = 0x08074910
+mode = "thumb"
+note = "runtime miss: bridged x4745"
+
+[[extra_func]]
+addr = 0x08074B38
+mode = "thumb"
+note = "runtime miss: bridged x10"
+
+[[extra_func]]
+addr = 0x08075314
+mode = "thumb"
+note = "runtime miss: bridged x352"
+
+[[extra_func]]
+addr = 0x08075614
+mode = "thumb"
+note = "runtime miss: bridged x2617"
+
+[[extra_func]]
+addr = 0x080764FC
+mode = "thumb"
+note = "runtime miss: bridged x3"
+
+[[extra_func]]
+addr = 0x08076508
+mode = "thumb"
+note = "runtime miss: bridged x1140"
+
+[[extra_func]]
+addr = 0x08076664
+mode = "thumb"
+note = "runtime miss: bridged x13"
+
+[[extra_func]]
+addr = 0x08077080
+mode = "thumb"
+note = "runtime miss: bridged x1145"
+
+[[extra_func]]
+addr = 0x080771C8
+mode = "thumb"
+note = "runtime miss: bridged x11160"
+
+[[extra_func]]
+addr = 0x08077458
+mode = "thumb"
+note = "runtime miss: bridged x11110"
+
+[[extra_func]]
+addr = 0x08077BB0
+mode = "thumb"
+note = "runtime miss: bridged x1647"
+
+[[extra_func]]
+addr = 0x08077BFC
+mode = "thumb"
+note = "runtime miss: bridged x540"
+
+[[extra_func]]
+addr = 0x080795A8
+mode = "thumb"
+note = "runtime miss: bridged x200"
+
+[[extra_func]]
+addr = 0x080798F0
+mode = "thumb"
+note = "runtime miss: bridged x3088"
+
+[[extra_func]]
+addr = 0x080799FC
+mode = "thumb"
+note = "runtime miss: bridged x8"
+
+[[extra_func]]
+addr = 0x0807A590
+mode = "thumb"
+note = "runtime miss: bridged x18528"
+
+[[extra_func]]
+addr = 0x0807A900
+mode = "thumb"
+note = "runtime miss: bridged x1341"
+
+[[extra_func]]
+addr = 0x0807D028
+mode = "thumb"
+note = "runtime miss: bridged x1404"
+
+[[extra_func]]
+addr = 0x0807D12C
+mode = "thumb"
+note = "runtime miss: bridged x10"
+
+[[extra_func]]
+addr = 0x0807D9B8
+mode = "thumb"
+note = "runtime miss: bridged x1484"
+
+[[extra_func]]
+addr = 0x0807DBB4
+mode = "thumb"
+note = "runtime miss: bridged x1044"
+
+[[extra_func]]
+addr = 0x0807DE14
+mode = "thumb"
+note = "runtime miss: bridged x1044"
+
+[[extra_func]]
+addr = 0x0807E1B0
+mode = "thumb"
+note = "runtime miss: bridged x1205"
+
+[[extra_func]]
+addr = 0x08087DC0
+mode = "thumb"
+note = "runtime miss: bridged x3428"
+
+[[extra_func]]
+addr = 0x08087F98
+mode = "thumb"
+note = "runtime miss: bridged x14"
+
+[[extra_func]]
+addr = 0x08088724
+mode = "thumb"
+note = "runtime miss: bridged x3281"
+
+[[extra_func]]
+addr = 0x080888D4
+mode = "thumb"
+note = "runtime miss: bridged x3281"
+
+[[extra_func]]
+addr = 0x08088A64
+mode = "thumb"
+note = "runtime miss: bridged x20496"
+
+[[extra_func]]
+addr = 0x0808982C
+mode = "thumb"
+note = "runtime miss: bridged x651"
+
+[[extra_func]]
+addr = 0x080899FC
+mode = "thumb"
+note = "runtime miss: bridged x551"
+
+[[extra_func]]
+addr = 0x08089AE0
+mode = "thumb"
+note = "runtime miss: bridged x5895; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08089AEC
+mode = "thumb"
+note = "runtime miss: bridged x88; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08089AF8
+mode = "thumb"
+note = "runtime miss: bridged x7403; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x08089D54
+mode = "thumb"
+note = "runtime miss: bridged x7"
+
+[[extra_func]]
+addr = 0x0808A224
+mode = "thumb"
+note = "runtime miss: bridged x1868"
+
+[[extra_func]]
+addr = 0x0808A43C
+mode = "thumb"
+note = "runtime miss: bridged x4"
+
+[[extra_func]]
+addr = 0x0808E164
+mode = "thumb"
+note = "runtime miss: bridged x24534"
+
+[[extra_func]]
+addr = 0x0808EC64
+mode = "thumb"
+note = "runtime miss: bridged x38"
+
+[[extra_func]]
+addr = 0x0808F198
+mode = "thumb"
+note = "runtime miss: bridged x6369"
+
+[[extra_func]]
+addr = 0x08092174
+mode = "thumb"
+note = "runtime miss: bridged x2670"
+
+[[extra_func]]
+addr = 0x08092350
+mode = "thumb"
+note = "runtime miss: bridged x13"
+
+[[extra_func]]
+addr = 0x08092660
+mode = "thumb"
+note = "runtime miss: bridged x160"
+
+[[extra_func]]
+addr = 0x080926F8
+mode = "thumb"
+note = "runtime miss: bridged x2735"
+
+[[extra_func]]
+addr = 0x08092868
+mode = "thumb"
+note = "runtime miss: bridged x14"
+
+[[extra_func]]
+addr = 0x08092CCC
+mode = "thumb"
+note = "runtime miss: bridged x204"
+
+[[extra_func]]
+addr = 0x08093078
+mode = "thumb"
+note = "runtime miss: bridged x658"
+
+[[extra_func]]
+addr = 0x080936FC
+mode = "thumb"
+note = "runtime miss: bridged x1688"
+
+[[extra_func]]
+addr = 0x08093708
+mode = "thumb"
+note = "runtime miss: bridged x15"
+
+[[extra_func]]
+addr = 0x08095320
+mode = "thumb"
+note = "runtime miss: bridged x637"
+
+[[extra_func]]
+addr = 0x0809549C
+mode = "thumb"
+note = "runtime miss: bridged x2"
+
+[[extra_func]]
+addr = 0x0809808C
+mode = "thumb"
+note = "runtime miss: bridged x8251"
+
+[[extra_func]]
+addr = 0x080994E0
+mode = "thumb"
+note = "runtime miss: bridged x13537"
+
+[[extra_func]]
+addr = 0x080995B8
+mode = "thumb"
+note = "runtime miss: bridged x120"
+
+[[extra_func]]
+addr = 0x08099A90
+mode = "thumb"
+note = "runtime miss: bridged x13655"
+
+[[extra_func]]
+addr = 0x08099C08
+mode = "thumb"
+note = "runtime miss: bridged x44722"
+
+[[extra_func]]
+addr = 0x080AD2A8
+mode = "thumb"
+note = "runtime miss: bridged x72"
+
+[[extra_func]]
+addr = 0x080AD644
+mode = "thumb"
+note = "runtime miss: bridged x11451"
+
+[[extra_func]]
+addr = 0x080AF7EC
+mode = "thumb"
+note = "runtime miss: bridged x568"
+
+[[extra_func]]
+addr = 0x080AFC7C
+mode = "thumb"
+note = "runtime miss: bridged x21"
+
+[[extra_func]]
+addr = 0x080AFD94
+mode = "thumb"
+note = "runtime miss: bridged x2478"
+
+[[extra_func]]
+addr = 0x080AFE8C
+mode = "thumb"
+note = "runtime miss: bridged x227"
+
+[[extra_func]]
+addr = 0x080B0064
+mode = "thumb"
+note = "runtime miss: bridged x2272"
+
+[[extra_func]]
+addr = 0x080B0244
+mode = "thumb"
+note = "runtime miss: bridged x2483"
+
+[[extra_func]]
+addr = 0x080B02E0
+mode = "thumb"
+note = "runtime miss: bridged x2483"
+
+[[extra_func]]
+addr = 0x080B0D2C
+mode = "thumb"
+note = "runtime miss: bridged x80"
+
+[[extra_func]]
+addr = 0x080B0D38
+mode = "thumb"
+note = "runtime miss: bridged x2272"
+
+[[extra_func]]
+addr = 0x080B12C4
+mode = "thumb"
+note = "runtime miss: bridged x11"
+
+[[extra_func]]
+addr = 0x080B13C4
+mode = "thumb"
+note = "runtime miss: bridged x3582"
+
+[[extra_func]]
+addr = 0x080B264C
+mode = "thumb"
+note = "runtime miss: bridged x4736"
+
+[[extra_func]]
+addr = 0x080B2798
+mode = "thumb"
+note = "runtime miss: bridged x386"
+
+[[extra_func]]
+addr = 0x080B2E68
+mode = "thumb"
+note = "runtime miss: bridged x32"
+
+[[extra_func]]
+addr = 0x080B30A4
+mode = "thumb"
+note = "runtime miss: bridged x5045"
+
+[[extra_func]]
+addr = 0x080B32F4
+mode = "thumb"
+note = "runtime miss: bridged x1397"
+
+[[extra_func]]
+addr = 0x080B33C8
+mode = "thumb"
+note = "runtime miss: bridged x320"
+
+[[extra_func]]
+addr = 0x080B350C
+mode = "thumb"
+note = "runtime miss: bridged x290"
+
+[[extra_func]]
+addr = 0x080B3AEC
+mode = "thumb"
+note = "runtime miss: bridged x12230"
+
+[[extra_func]]
+addr = 0x080B3EE8
+mode = "thumb"
+note = "runtime miss: bridged x1443; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x080B3F1C
+mode = "thumb"
+note = "runtime miss: bridged x22; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x080B3F28
+mode = "thumb"
+note = "runtime miss: bridged x4986; part of a JUMP-TABLE CANDIDATE (prefer a sized [[jump_table]])"
+
+[[extra_func]]
+addr = 0x080B8668
+mode = "thumb"
+note = "runtime miss: bridged x377"
+
+[[extra_func]]
+addr = 0x080B8CA0
+mode = "thumb"
+note = "runtime miss: bridged x26"
+
+[[extra_func]]
+addr = 0x080B8D50
+mode = "thumb"
+note = "runtime miss: bridged x2717"
+
+[[extra_func]]
+addr = 0x080BF6B8
+mode = "thumb"
+note = "runtime miss: bridged x576"
+
+[[extra_func]]
+addr = 0x080BF738
+mode = "thumb"
+note = "runtime miss: bridged x191"
+
+[[extra_func]]
+addr = 0x080BF990
+mode = "thumb"
+note = "runtime miss: bridged x421"
+
+[[extra_func]]
+addr = 0x080BFE1C
+mode = "thumb"
+note = "runtime miss: bridged x12"
+
+[[extra_func]]
+addr = 0x080BFF14
+mode = "thumb"
+note = "runtime miss: bridged x2411"
+
+[[extra_func]]
+addr = 0x080C1E0C
+mode = "thumb"
+note = "runtime miss: bridged x16"
+
+[[extra_func]]
+addr = 0x080C1F1C
+mode = "thumb"
+note = "runtime miss: bridged x1785"
+
+[[extra_func]]
+addr = 0x080C2DF8
+mode = "thumb"
+note = "runtime miss: bridged x48"
+
+[[extra_func]]
+addr = 0x080C2F0C
+mode = "thumb"
+note = "runtime miss: bridged x4518"
+
+[[extra_func]]
+addr = 0x080C33C8
+mode = "thumb"
+note = "runtime miss: bridged x20"
+
+[[extra_func]]
+addr = 0x080C34F8
+mode = "thumb"
+note = "runtime miss: bridged x4118"
+
+[[extra_func]]
+addr = 0x080C3BD8
+mode = "thumb"
+note = "runtime miss: bridged x711"
+
+[[extra_func]]
+addr = 0x080C4148
+mode = "thumb"
+note = "runtime miss: bridged x4118"
+
+[[extra_func]]
+addr = 0x080C43C4
+mode = "thumb"
+note = "runtime miss: bridged x2905"
+
+[[extra_func]]
+addr = 0x080C52F4
+mode = "thumb"
+note = "runtime miss: bridged x34"
+
+[[extra_func]]
+addr = 0x080C5384
+mode = "thumb"
+note = "runtime miss: bridged x4553"
+
+[[extra_func]]
+addr = 0x080C5A44
+mode = "thumb"
+note = "runtime miss: bridged x305"
+
+[[extra_func]]
+addr = 0x080C7B9C
+mode = "thumb"
+note = "runtime miss: bridged x5"
+
+[[extra_func]]
+addr = 0x080C9A6C
+mode = "thumb"
+note = "runtime miss: bridged x8"
+
+[[extra_func]]
+addr = 0x080C9ED4
+mode = "thumb"
+note = "runtime miss: bridged x592"
+
+[[extra_func]]
+addr = 0x080C9FA4
+mode = "thumb"
+note = "runtime miss: bridged x1391"
+
+[[extra_func]]
+addr = 0x080CB94C
+mode = "thumb"
+note = "runtime miss: bridged x2"
+
+[[extra_func]]
+addr = 0x080CC178
+mode = "thumb"
+note = "runtime miss: bridged x1520"
+
+[[extra_func]]
+addr = 0x080CC34C
+mode = "thumb"
+note = "runtime miss: bridged x5975"
+
+[[extra_func]]
+addr = 0x080CC3C8
+mode = "thumb"
+note = "runtime miss: bridged x5267"
+
+[[extra_func]]
+addr = 0x080D6178
+mode = "thumb"
+note = "runtime miss: bridged x1344"
+
+[[extra_func]]
+addr = 0x080D61F4
+mode = "thumb"
+note = "runtime miss: bridged x417"
+
+[[extra_func]]
+addr = 0x080D69F4
+mode = "thumb"
+note = "runtime miss: bridged x4774"
+
+[[extra_func]]
+addr = 0x080D6B0C
+mode = "thumb"
+note = "runtime miss: bridged x983"
+
+[[extra_func]]
+addr = 0x080D7378
+mode = "thumb"
+note = "runtime miss: bridged x1290"
+
+# Runtime-miss ingestion round 2 (Windows play session after round 1).
+
+[[extra_func]]
+addr = 0x08028BC4
+mode = "thumb"
+note = "runtime miss: bridged x7"
+
+[[extra_func]]
+addr = 0x08028D68
+mode = "thumb"
+note = "runtime miss: bridged x65"
+
+[[extra_func]]
+addr = 0x0802B808
+mode = "thumb"
+note = "runtime miss: bridged x793"
+
+[[extra_func]]
+addr = 0x0805F72C
+mode = "thumb"
+note = "runtime miss: bridged x1"
+
+[[extra_func]]
+addr = 0x0805F7C8
+mode = "thumb"
+note = "runtime miss: bridged x749"
+
+[[extra_func]]
+addr = 0x080764F0
+mode = "thumb"
+note = "runtime miss: bridged x2024"
+
+[[extra_func]]
+addr = 0x08077CBC
+mode = "thumb"
+note = "runtime miss: bridged x2996"
+
+[[extra_func]]
+addr = 0x08077DF4
+mode = "thumb"
+note = "runtime miss: bridged x19"
+
+[[extra_func]]
+addr = 0x08078318
+mode = "thumb"
+note = "runtime miss: bridged x51939"
+
+[[extra_func]]
+addr = 0x08078654
+mode = "thumb"
+note = "runtime miss: bridged x996"
+
+[[extra_func]]
+addr = 0x080812CC
+mode = "thumb"
+note = "runtime miss: bridged x23760"
+
+[[extra_func]]
+addr = 0x080817B0
+mode = "thumb"
+note = "runtime miss: bridged x94"
+
+[[extra_func]]
+addr = 0x08081AE0
+mode = "thumb"
+note = "runtime miss: bridged x2176"
+
+[[extra_func]]
+addr = 0x08081AEC
+mode = "thumb"
+note = "runtime miss: bridged x4"
+
+[[extra_func]]
+addr = 0x080AEC0C
+mode = "thumb"
+note = "runtime miss: bridged x2551"
+
+[[extra_func]]
+addr = 0x080AED28
+mode = "thumb"
+note = "runtime miss: bridged x1661"
+
+[[extra_func]]
+addr = 0x080AF574
+mode = "thumb"
+note = "runtime miss: bridged x14"
+
+[[extra_func]]
+addr = 0x080AF650
+mode = "thumb"
+note = "runtime miss: bridged x3417"
+
+[[extra_func]]
+addr = 0x080C664C
+mode = "thumb"
+note = "runtime miss: bridged x4"
+
+[[extra_func]]
+addr = 0x080C67CC
+mode = "thumb"
+note = "runtime miss: bridged x1117"
+
+[[extra_func]]
+addr = 0x080C7784
+mode = "thumb"
+note = "runtime miss: bridged x1117"
+
+[[extra_func]]
+addr = 0x080C8848
+mode = "thumb"
+note = "runtime miss: bridged x13739"
