@@ -46,11 +46,41 @@ void CheatSystem::ApplyMaxLuck(uint8_t* ewram, size_t ewramSize, bool on) {
     std::memcpy(ewram + off, &kMaxLuck, sizeof(kMaxLuck));
 }
 
+// Invincibility: unk_13260 bit 0x2000 (EWRAM+0x13260). The player damage
+// routine checks it right before subtracting HP and, when set, plays the
+// guard sound and returns (code_080211F0.c:406-411) -- no damage, no knockback
+// death. The word lives in the save block, so the bit is cleared again as
+// soon as the cheat is turned off (only if it was this cheat that set it).
+void CheatSystem::ApplyInvincibility(uint8_t* ewram, size_t ewramSize, bool on) {
+    constexpr uint32_t kFlagsOffset = 0x13260;
+    constexpr uint32_t kInvincible = 0x2000;
+    if (!ewram || kFlagsOffset + sizeof(uint32_t) > ewramSize) return;
+    uint32_t flags = 0;
+    std::memcpy(&flags, ewram + kFlagsOffset, sizeof(flags));
+    if (on) {
+        // Same gate as the HP/MP pins: only once a save is loaded (a sane
+        // maxHP at EWRAM+0x1327E), never on the title screen.
+        uint16_t maxHp = 0;
+        std::memcpy(&maxHp, ewram + 0x1327E, sizeof(maxHp));
+        if (maxHp == 0 || maxHp > 9999) return;
+        if (!(flags & kInvincible)) {
+            flags |= kInvincible;
+            std::memcpy(ewram + kFlagsOffset, &flags, sizeof(flags));
+        }
+        m_invincibleSet = true;
+    } else if (m_invincibleSet) {
+        flags &= ~kInvincible;
+        std::memcpy(ewram + kFlagsOffset, &flags, sizeof(flags));
+        m_invincibleSet = false;
+    }
+}
+
 void CheatSystem::ApplyFrameCheats(uint8_t* ewram, size_t ewramSize, uint8_t* /*iwram*/, size_t /*iwramSize*/) {
     if (!ewram || ewramSize < 0x40000) {
         return;
     }
     ApplyMaxLuck(ewram, ewramSize, m_config.enableCheats && m_config.maxLuck);
+    ApplyInvincibility(ewram, ewramSize, m_config.enableCheats && m_config.invincibility);
     if (!m_config.enableCheats) {
         return;
     }
@@ -89,14 +119,6 @@ void CheatSystem::ApplyFrameCheats(uint8_t* ewram, size_t ewramSize, uint8_t* /*
         auto curMp = *reinterpret_cast<uint16_t*>(playerPtr + PlayerOffsets::MP);
         if (plausible(curMp, maxMp)) {
             *reinterpret_cast<uint16_t*>(playerPtr + PlayerOffsets::MP) = maxMp;
-        }
-    }
-
-    // Invincibility: flag 0x2000 at EWRAM 0x13260 prevents all player damage
-    if (m_config.invincibility) {
-        if (0x13260 + sizeof(uint32_t) <= ewramSize) {
-            auto* flags = reinterpret_cast<uint32_t*>(ewram + 0x13260);
-            *flags |= 0x2000;
         }
     }
 

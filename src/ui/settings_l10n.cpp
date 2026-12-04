@@ -71,6 +71,22 @@ const Entry kZh[] = {
     {"Holds LCK at 999 (status screen and drop rates). The save is not "
      "changed; turning it off restores the real value.",
      "将LCK固定为999（状态画面与掉落率均生效）。不修改存档，关闭后恢复原值。"},
+    {"Invincibility", "无敌"},
+    {"Enemy hits do no damage (the guard sound plays instead).", "受到敌人攻击不会损血（改为播放防御音效）。"},
+    {"EXP multiplier", "经验倍率"},
+    {"Multiplies the EXP each defeated enemy gives.", "击败敌人获得的经验值按倍率增加。"},
+    {"Guaranteed soul drops", "魂必定掉落"},
+    {"Every defeated enemy that has a soul drops it.", "击败带魂的敌人时必定掉魂。"},
+    {"Guaranteed rare item drops", "稀有道具必定掉落"},
+    {"Every defeated enemy with a rare item drops it. When the soul is "
+     "also guaranteed, the soul comes first.",
+     "击败带稀有道具的敌人时必定掉落该道具。与魂必定掉落同时开启时优先掉魂。"},
+    {"All souls to 9", "全部魂补满9个"},
+    {"Sets every bullet, guardian and enchant soul to 9 (the maximum), "
+     "including ones not found yet.",
+     "将攻击类、防御类、加强类魂全部设为9个（上限），包括尚未获得的魂。"},
+    {"Max gold", "金钱最大化"},
+    {"Sets gold to 999,999, the most the game holds.", "将金钱设为游戏上限 999,999。"},
     {"Level up (+1)", "升级（+1）"},
     {"Gains exactly one level, applying the same stat growth the game itself would.",
      "提升一级，能力成长与游戏中正常升级相同。"},

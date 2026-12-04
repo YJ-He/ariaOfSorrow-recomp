@@ -1,5 +1,7 @@
 #include <algorithm>
 #include <chrono>
+#include <cstdarg>
+#include <cstring>
 #include <cstdio>
 #include <iostream>
 #include <fstream>
@@ -72,6 +74,62 @@ void AriaExtendedViewFrame(const gbarecomp::ExtendedViewFrameInfo* frame) {
     }
 }
 
+// What the kill being processed by sub_080683BC should drop (set at its entry,
+// applied at the roll continuations, see AriaFunctionEntryHook).
+struct KillContext {
+    bool active = false;
+    bool hasSoul = false;
+    bool guaranteeSoul = false;
+    bool guaranteeRare = false;
+    uint8_t enemyId = 0;
+};
+KillContext g_kill;
+
+// ARIA_DROP_LOG=1: one line per kill and per roll on stdout.
+void DropLog(const char* fmt, ...) {
+    static const bool kOn = std::getenv("ARIA_DROP_LOG") != nullptr;
+    if (!kOn) return;
+    va_list ap;
+    va_start(ap, fmt);
+    std::vprintf(fmt, ap);
+    va_end(ap);
+    std::fflush(stdout);
+}
+
+// Runs at the entry of the code right after one of sub_080683BC's
+// RandomNumberGenerator calls: R0 is the value just drawn, R4/R5 the modulus
+// and threshold the game compares it against (asm/code/code_08060B98.s).
+void KillRollHook(uint32_t pc) {
+    if (!g_kill.active) return;
+    auto& qol = aria::gameplay::QolSystem::Get();
+    uint32_t& r0 = g_cpu.R[0];
+    const uint32_t m = g_cpu.R[4];
+    const uint32_t threshold = g_cpu.R[5];
+    if (pc == 0x080684E4u) {
+        // Soul roll: (R0 >> 2) % m < r5 drops the soul. m >= 16 and r5 <= 15
+        // (3, 6 unowned, 7 flag, +8 ring), so roll m-1 always misses.
+        if (m == 0) return;
+        if (g_kill.guaranteeSoul) {
+            r0 = 0;
+            qol.ResetPityCounter(g_kill.enemyId);
+        } else if (g_kill.guaranteeRare) {
+            r0 = (m - 1u) << 2;  // miss the soul so the item rolls are reached
+        }
+        const uint32_t roll = (r0 >> 2) % m;
+        if (!g_kill.guaranteeSoul) qol.RecordEnemyKill(g_kill.enemyId, roll < threshold);
+        DropLog("[drop]   soul roll %u / m %u (drops below %u)\n", roll, m, threshold);
+    } else if (pc == 0x0806856Eu) {
+        // Rare pick: ((R0 >> 1) & 0xFF) below 0x40 (0x60 with the accessory).
+        if (g_kill.guaranteeRare) r0 = 0;
+        DropLog("[drop]   rare pick %u\n", (r0 >> 1) & 0xFFu);
+    } else if (pc == 0x080685B6u) {
+        // Item roll: (R0 >> 3) % m < r5 (4, 8 with the accessory) drops it.
+        if (g_kill.guaranteeRare) r0 = 0;
+        if (m != 0) DropLog("[drop]   item roll %u / m %u (drops below %u)\n", (r0 >> 3) % m, m, threshold);
+        g_kill.active = false;  // last roll of this kill
+    }
+}
+
 void AriaFunctionEntryHook(uint32_t entryPc) {
     if (aria::loc::TextProbeEnabled())
         aria::loc::TextProbeOnEntry(entryPc, g_cpu.R, g_currentFrameCount, g_activeEwram, g_activeEwramSize);
@@ -79,49 +137,70 @@ void AriaFunctionEntryHook(uint32_t entryPc) {
     // so it runs before anything else looks at the call.
     aria::loc::L10nOnFunctionEntry(entryPc);
     if (entryPc == 0x080683BCu && g_activeEwram && g_activeEwramSize >= 0x20000) {
+        // sub_080683BC: enemy defeated -> EXP, then the soul roll, then the
+        // item rolls (asm/code/code_08060B98.s:15191-15660).
         auto& qol = aria::gameplay::QolSystem::Get();
-        auto& cheats = aria::gameplay::CheatSystem::Get();
+        const auto& cheatCfg = aria::gameplay::CheatSystem::Get().GetConfig();
+        const bool cheatsOn = cheatCfg.enableCheats;
         uint32_t enemyPtr = g_cpu.R[0];
-        if (enemyPtr >= 0x02000000 && enemyPtr < 0x02040000) {
-            uint32_t offset = enemyPtr - 0x02000000;
+        const uint32_t offset = enemyPtr - 0x02000000u;
+        if (enemyPtr >= 0x02000000 && enemyPtr < 0x02040000 && offset + 0x40 <= g_activeEwramSize &&
+            0x13290u <= g_activeEwramSize) {
             // Enemy ID is stored at offset 0x36 of the enemy entity struct
             uint8_t enemyId = g_activeEwram[offset + 0x36];
             qol.SetRecentTargetEnemy(enemyId);
 
-            // EXP Multiplier cheat
-            if (cheats.GetConfig().enableCheats && cheats.GetConfig().expMultiplier > 1.0f) {
-                if (0x1328C + sizeof(uint32_t) <= g_activeEwramSize) {
-                    uint32_t* expPtr = reinterpret_cast<uint32_t*>(g_activeEwram + 0x1328C);
-                    uint16_t baseExp = 0;
-                    if (!g_romBuffer.empty() && 0x0E9644 + enemyId * 36 + 0x12 <= g_romBuffer.size()) {
-                        baseExp = *reinterpret_cast<const uint16_t*>(g_romBuffer.data() + 0x0E9644 + enemyId * 36 + 0x10);
-                    }
-                    if (baseExp > 0) {
-                        uint32_t bonusExp = static_cast<uint32_t>(baseExp * (cheats.GetConfig().expMultiplier - 1.0f));
-                        *expPtr += bonusExp;
-                    }
-                }
-            }
-
-            // Soul drop: Luck boost, guaranteed souls and the pity counter.
-            // Retail formula (sub_080683BC, 0x080684C8..0x080684EE):
-            //   m    = rarity*8 - (luck >> 4) + 32, at least 16
-            //   roll = (RandomNumberGenerator() >> 2) % m
-            //   soul drops when roll < r5 (3; 6 if the soul is not owned yet;
-            //   7 under a status flag; +8 with Soul Eater Ring).
-            // The soul roll is the first RNG draw of sub_080683BC, so the host
-            // can predict it from gEwramData->randomNumber (EWRAM+0x08) and,
-            // when a drop must be guaranteed, pick a seed whose roll is 0.
+            // The routine pays out nothing -- no EXP, no rolls -- for an enemy
+            // it already handled (entity+0x3E bit 1), while EWRAM+0x4CC & 3,
+            // or when playing as Julius (currentCharacter, EWRAM+0x13266)
+            // (0x080683E8..0x08068418). Everything below must skip those too,
+            // or it hands out EXP / bends the RNG for a kill that awards none.
+            const bool awards = (g_activeEwram[offset + 0x3E] & 2) == 0 &&
+                                (g_activeEwram[0x4CC] & 3) == 0 &&
+                                g_activeEwram[0x13266] == 0;
             const uint8_t* enemyEntry = nullptr;
             if (!g_romBuffer.empty() &&
                 aria::gameplay::qol_offsets::kEnemyTableFileOffset + (enemyId + 1u) * 36u <= g_romBuffer.size())
                 enemyEntry = g_romBuffer.data() + aria::gameplay::qol_offsets::kEnemyTableFileOffset + enemyId * 36u;
+
+            // EXP multiplier: the routine adds entry+0x10 to currentExperience,
+            // clamps at 99,999,999 and then runs the level-up check
+            // (0x08068436..0x08068474), so a bonus added here is levelled up
+            // by the game itself on this same kill.
+            if (awards && cheatsOn && cheatCfg.expMultiplier > 1.0f && enemyEntry) {
+                uint16_t baseExp = 0;
+                std::memcpy(&baseExp, enemyEntry + 0x10, sizeof(baseExp));
+                if (baseExp > 0) {
+                    constexpr uint64_t kMaxExp = 99999999u;
+                    uint32_t exp = 0;
+                    std::memcpy(&exp, g_activeEwram + 0x1328C, sizeof(exp));
+                    const uint64_t bonus = static_cast<uint64_t>(baseExp * (cheatCfg.expMultiplier - 1.0f));
+                    const uint32_t boosted = static_cast<uint32_t>(std::min<uint64_t>(exp + bonus, kMaxExp));
+                    if (boosted > exp) std::memcpy(g_activeEwram + 0x1328C, &boosted, sizeof(boosted));
+                }
+            }
+
+            // Soul / item drops. The routine draws its rolls with
+            // RandomNumberGenerator; the recompiler ends a function at every
+            // call, so the code right after each draw is its own entry and
+            // this hook sees the drawn value in R0 before the game uses it
+            // (KillRollHook below). Here we only decide what this kill should
+            // get; the values are set at those continuation entries.
+            //   soul roll  0x080684E4: roll = (R0 >> 2) % R4, soul if roll < R5
+            //   rare pick  0x0806856E: rare item if ((R0 >> 1) & 0xFF) < 0x40 (+0x20)
+            //   item roll  0x080685B6: roll = (R0 >> 3) % R4, drop if roll < R5
+            int16_t* luckPtr = reinterpret_cast<int16_t*>(
+                g_activeEwram + aria::gameplay::qol_offsets::kPlayerLuckStat);
             const uint8_t rarity = enemyEntry ? enemyEntry[0x12] : 0;
             const bool hasSoul = enemyEntry && rarity != 0 && enemyEntry[0x18] != 0;
-            if (hasSoul && aria::gameplay::qol_offsets::kPlayerLuckStat + 2 <= g_activeEwramSize) {
-                int16_t* luckPtr = reinterpret_cast<int16_t*>(
-                    g_activeEwram + aria::gameplay::qol_offsets::kPlayerLuckStat);
-                if (qol.IsLuckFixEnabled()) {
+            uint16_t rareItem = 0;
+            if (enemyEntry) std::memcpy(&rareItem, enemyEntry + 0x0A, sizeof(rareItem));
+            g_kill = KillContext{};
+            if (awards) {
+                g_kill.active = true;
+                g_kill.enemyId = enemyId;
+                g_kill.hasSoul = hasSoul;
+                if (hasSoul && qol.IsLuckFixEnabled()) {
                     // Project design choice (see QolSystem::CheckSoulDrop): drop the
                     // retail "-32" offset and let Luck scale linearly (m -= luck/2).
                     // This is a deliberate drop-rate boost, restored next frame.
@@ -130,32 +209,21 @@ void AriaFunctionEntryHook(uint32_t entryPc) {
                     int32_t boosted = static_cast<int32_t>(*luckPtr) * 8 + 512;
                     *luckPtr = static_cast<int16_t>(std::min<int32_t>(boosted, 0x7FFF));
                 }
-                int32_t modulus = static_cast<int32_t>(rarity) * 8 - (static_cast<int32_t>(*luckPtr) >> 4) + 32;
-                if (modulus <= 15) modulus = 16;
-                auto nextRng = [](uint32_t seed) { return (seed >> 8) * 0x3243F6ADu + 0x1B0CB175u; };
-                uint32_t* seedPtr = reinterpret_cast<uint32_t*>(g_activeEwram + 0x00008);
-
-                const bool guaranteeSoul =
-                    (cheats.GetConfig().enableCheats && cheats.GetConfig().guaranteedSouls) ||
-                    (qol.IsPitySystemEnabled() &&
-                     qol.GetEnemyDryKills(enemyId) + 1 >= static_cast<uint32_t>(qol.GetConfig().soulPityThreshold));
-                if (guaranteeSoul) {
-                    for (uint32_t k = 0; k < 0x10000u; ++k) {
-                        uint32_t seed = (k << 8) | (*seedPtr & 0xFFu);
-                        if (((nextRng(seed) >> 2) % static_cast<uint32_t>(modulus)) == 0) {
-                            *seedPtr = seed;
-                            break;
-                        }
-                    }
-                    qol.ResetPityCounter(enemyId);
-                } else {
-                    // roll < 3 always drops; 3..7 depends on ownership/ring, so
-                    // those kills count as dry (the pity counter errs early).
-                    const uint32_t roll = (nextRng(*seedPtr) >> 2) % static_cast<uint32_t>(modulus);
-                    qol.RecordEnemyKill(enemyId, roll < 3);
-                }
+                g_kill.guaranteeSoul = hasSoul &&
+                    ((cheatsOn && cheatCfg.guaranteedSouls) ||
+                     (qol.IsPitySystemEnabled() &&
+                      qol.GetEnemyDryKills(enemyId) + 1 >= static_cast<uint32_t>(qol.GetConfig().soulPityThreshold)));
+                // One drop per kill: a guaranteed soul wins over the rare item.
+                g_kill.guaranteeRare = cheatsOn && cheatCfg.guaranteedRareDrops &&
+                                       rareItem != 0 && !g_kill.guaranteeSoul;
             }
+            DropLog("[drop] enemy %u awards=%d soul=%d sureSoul=%d sureRare=%d rare=%u luck=%d\n",
+                    enemyId, awards ? 1 : 0, hasSoul ? 1 : 0, g_kill.guaranteeSoul ? 1 : 0,
+                    g_kill.guaranteeRare ? 1 : 0, rareItem, static_cast<int>(*luckPtr));
         }
+    }
+    if (entryPc == 0x080684E4u || entryPc == 0x0806856Eu || entryPc == 0x080685B6u) {
+        KillRollHook(entryPc);
     }
 
     if ((entryPc == 0x0800125Cu || entryPc == 0x0800148Cu) && g_activeEwram) {

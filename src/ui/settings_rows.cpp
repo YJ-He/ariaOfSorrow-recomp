@@ -1,6 +1,7 @@
 #include "ui/settings_rows.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 
 #include "config/config_system.hpp"
@@ -41,6 +42,10 @@ constexpr const char* kKeyCheatsEnable     = "cheats.enable";
 constexpr const char* kKeyCheatsInfiniteHp = "cheats.infinite_hp";
 constexpr const char* kKeyCheatsInfiniteMp = "cheats.infinite_mp";
 constexpr const char* kKeyCheatsMaxLuck    = "cheats.max_luck";
+constexpr const char* kKeyCheatsInvincible = "cheats.invincibility";
+constexpr const char* kKeyCheatsExpMult    = "cheats.exp_multiplier";
+constexpr const char* kKeyCheatsSureSouls  = "cheats.guaranteed_souls";
+constexpr const char* kKeyCheatsSureRare   = "cheats.guaranteed_rare_drops";
 
 // Level-up cheats: two one-shot actions sharing a single INT row that holds
 // the "set to target" destination level.
@@ -58,6 +63,8 @@ constexpr const char* kKeyGrantWeapons       = "cheats.grant_weapons";
 constexpr const char* kKeyGrantArmor         = "cheats.grant_armor";
 constexpr const char* kKeyGrantConsumables   = "cheats.grant_consumables";
 constexpr const char* kKeyRevealMap          = "cheats.reveal_map";
+constexpr const char* kKeyGrantSoulsToNine   = "cheats.grant_souls_to_nine";
+constexpr const char* kKeyGrantMaxGold       = "cheats.grant_max_gold";
 
 // Quality of Life & Modern Gameplay
 constexpr const char* kKeyQolQuickLoadouts   = "gameplay.quick_loadouts";
@@ -85,6 +92,9 @@ const char* const kLanguageChoices[] = {
     "English",
     "Chinese (Simplified)",
 };
+
+const char* const kExpMultChoices[] = {"x1", "x2", "x3", "x5", "x10"};
+const int kExpMultValues[] = {1, 2, 3, 5, 10};
 
 const char* const kDisplayFilterChoices[] = {
     "None",
@@ -120,6 +130,27 @@ const RecompRuntimeUiItem kItems[] = {
         kKeyCheatsMaxLuck, "Cheats", "Max LCK",
         "Holds LCK at 999 (status screen and drop rates). The save is not "
         "changed; turning it off restores the real value.",
+        RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
+    },
+    {
+        kKeyCheatsInvincible, "Cheats", "Invincibility",
+        "Enemy hits do no damage (the guard sound plays instead).",
+        RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
+    },
+    {
+        kKeyCheatsExpMult, "Cheats", "EXP multiplier",
+        "Multiplies the EXP each defeated enemy gives.",
+        RECOMP_RUNTIME_UI_CHOICE, 1, 10, 1, kExpMultChoices, 5, kExpMultValues,
+    },
+    {
+        kKeyCheatsSureSouls, "Cheats", "Guaranteed soul drops",
+        "Every defeated enemy that has a soul drops it.",
+        RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
+    },
+    {
+        kKeyCheatsSureRare, "Cheats", "Guaranteed rare item drops",
+        "Every defeated enemy with a rare item drops it. When the soul is "
+        "also guaranteed, the soul comes first.",
         RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
     },
     {
@@ -164,6 +195,12 @@ const RecompRuntimeUiItem kItems[] = {
         RECOMP_RUNTIME_UI_ACTION, 0, 0, 0, nullptr, 0, nullptr,
     },
     {
+        kKeyGrantSoulsToNine, "Cheats", "All souls to 9",
+        "Sets every bullet, guardian and enchant soul to 9 (the maximum), "
+        "including ones not found yet.",
+        RECOMP_RUNTIME_UI_ACTION, 0, 0, 0, nullptr, 0, nullptr,
+    },
+    {
         kKeyGrantWeapons, "Cheats", "Grant all weapons",
         "Puts one of every weapon in the inventory.",
         RECOMP_RUNTIME_UI_ACTION, 0, 0, 0, nullptr, 0, nullptr,
@@ -176,6 +213,11 @@ const RecompRuntimeUiItem kItems[] = {
     {
         kKeyGrantConsumables, "Cheats", "Grant all consumables",
         "Puts one of every consumable item in the inventory.",
+        RECOMP_RUNTIME_UI_ACTION, 0, 0, 0, nullptr, 0, nullptr,
+    },
+    {
+        kKeyGrantMaxGold, "Cheats", "Max gold",
+        "Sets gold to 999,999, the most the game holds.",
         RECOMP_RUNTIME_UI_ACTION, 0, 0, 0, nullptr, 0, nullptr,
     },
     {
@@ -291,6 +333,27 @@ int AriaUiGet(const char* key, int* valueOut) {
         *valueOut = cheats.maxLuck ? 1 : 0;
         return 1;
     }
+    if (std::strcmp(key, kKeyCheatsInvincible) == 0) {
+        *valueOut = cheats.invincibility ? 1 : 0;
+        return 1;
+    }
+    if (std::strcmp(key, kKeyCheatsExpMult) == 0) {
+        // Nearest listed step, so a hand-edited 4.0 still shows something.
+        int best = kExpMultValues[0];
+        for (int v : kExpMultValues) {
+            if (std::abs(v - cheats.expMultiplier) < std::abs(best - cheats.expMultiplier)) best = v;
+        }
+        *valueOut = best;
+        return 1;
+    }
+    if (std::strcmp(key, kKeyCheatsSureSouls) == 0) {
+        *valueOut = cheats.guaranteedSouls ? 1 : 0;
+        return 1;
+    }
+    if (std::strcmp(key, kKeyCheatsSureRare) == 0) {
+        *valueOut = cheats.guaranteedRareDrops ? 1 : 0;
+        return 1;
+    }
     if (std::strcmp(key, kKeyCheatsTargetLevel) == 0) {
         // Clamped on the way out too: a hand-edited aria_config.ini can hold
         // targetLevel = 250, and the row must never display a value outside
@@ -386,6 +449,14 @@ int AriaUiSet(const char* key, int value) {
         cheats.infiniteMP = value != 0;
     } else if (std::strcmp(key, kKeyCheatsMaxLuck) == 0) {
         cheats.maxLuck = value != 0;
+    } else if (std::strcmp(key, kKeyCheatsInvincible) == 0) {
+        cheats.invincibility = value != 0;
+    } else if (std::strcmp(key, kKeyCheatsExpMult) == 0) {
+        cheats.expMultiplier = static_cast<float>(std::clamp(value, 1, 10));
+    } else if (std::strcmp(key, kKeyCheatsSureSouls) == 0) {
+        cheats.guaranteedSouls = value != 0;
+    } else if (std::strcmp(key, kKeyCheatsSureRare) == 0) {
+        cheats.guaranteedRareDrops = value != 0;
     } else if (std::strcmp(key, kKeyCheatsTargetLevel) == 0) {
         // Clamped here too (not just the INT row's minimum/maximum, which a
         // host could ignore) so this field can never hold anything the
@@ -451,6 +522,8 @@ int AriaUiAction(const char* key) {
         {kKeyGrantArmor,         GrantKind::ArmorAndAccessories},
         {kKeyGrantConsumables,   GrantKind::Consumables},
         {kKeyRevealMap,          GrantKind::RevealMap},
+        {kKeyGrantSoulsToNine,   GrantKind::SoulsToNine},
+        {kKeyGrantMaxGold,       GrantKind::MaxGold},
         {kKeyCheatsLevelUpOne,   GrantKind::LevelUpOne},
     };
     // A grant with the master switch off would be a silent no-op (the row is
@@ -501,7 +574,10 @@ int AriaUiEnabled(const char* key) {
         aria::config::ConfigSystem::Get().GetConfig().cheats.enableCheats;
     static const char* const kGatedKeys[] = {
         kKeyCheatsInfiniteHp,   kKeyCheatsInfiniteMp,
-        kKeyCheatsMaxLuck,
+        kKeyCheatsMaxLuck,      kKeyCheatsInvincible,
+        kKeyCheatsExpMult,      kKeyCheatsSureSouls,
+        kKeyCheatsSureRare,     kKeyGrantSoulsToNine,
+        kKeyGrantMaxGold,
         kKeyGrantBulletSouls,   kKeyGrantGuardianSouls,
         kKeyGrantEnchantSouls,  kKeyGrantAbilitySouls,
         kKeyGrantWeapons,       kKeyGrantArmor,

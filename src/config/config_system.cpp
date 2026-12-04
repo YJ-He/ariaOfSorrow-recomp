@@ -116,6 +116,9 @@ bool ConfigSystem::LoadFromFile(const std::string& configPath) {
                 else if (key == "infiniteHP") m_config.cheats.infiniteHP = (val == "true" || val == "1");
                 else if (key == "infiniteMP") m_config.cheats.infiniteMP = (val == "true" || val == "1");
                 else if (key == "maxLuck") m_config.cheats.maxLuck = (val == "true" || val == "1");
+                else if (key == "invincibility") m_config.cheats.invincibility = (val == "true" || val == "1");
+                else if (key == "guaranteedSouls") m_config.cheats.guaranteedSouls = (val == "true" || val == "1");
+                else if (key == "guaranteedRareDrops") m_config.cheats.guaranteedRareDrops = (val == "true" || val == "1");
                 else if (key == "expMultiplier") m_config.cheats.expMultiplier = std::stof(val);
                 else if (key == "targetLevel") m_config.cheats.targetLevel = std::stoi(val);
             } else if (currentSection == "Rewind") {
@@ -190,6 +193,9 @@ bool ConfigSystem::SaveToFile(const std::string& configPath) const {
     file << "infiniteHP = " << (m_config.cheats.infiniteHP ? "true" : "false") << "\n";
     file << "infiniteMP = " << (m_config.cheats.infiniteMP ? "true" : "false") << "\n";
     file << "maxLuck = " << (m_config.cheats.maxLuck ? "true" : "false") << "\n";
+    file << "invincibility = " << (m_config.cheats.invincibility ? "true" : "false") << "\n";
+    file << "guaranteedSouls = " << (m_config.cheats.guaranteedSouls ? "true" : "false") << "\n";
+    file << "guaranteedRareDrops = " << (m_config.cheats.guaranteedRareDrops ? "true" : "false") << "\n";
     file << "expMultiplier = " << m_config.cheats.expMultiplier << "\n";
     file << "targetLevel = " << m_config.cheats.targetLevel << "\n\n";
 

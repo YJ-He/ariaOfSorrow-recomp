@@ -82,6 +82,31 @@ void GrantSoulRange(uint8_t* ewram, size_t ewramSize, uint32_t base, int count) 
     WriteU16(ewram + kTotalSoulsCollected, static_cast<uint16_t>(total));
 }
 
+// "Souls to 9": every soul of the range (owned or not) to the nibble's
+// maximum, 9 -- the cap SoulInventory_AddAmountToFirstGroupTotal clamps to.
+// totalNbrSoulsCollected takes the amount actually added, capped at 999
+// like every other soul pickup.
+void FillSoulRange(uint8_t* ewram, size_t ewramSize, uint32_t base, int count) {
+    const size_t bytes = static_cast<size_t>((count + 1) / 2);
+    if (!Fits(ewramSize, base, bytes)) return;
+    if (!Fits(ewramSize, kTotalSoulsCollected, sizeof(uint16_t))) return;
+
+    uint32_t total = ReadU16(ewram + kTotalSoulsCollected);
+    for (int i = 0; i < count; ++i) {
+        uint8_t& cell = ewram[base + static_cast<size_t>(i >> 1)];
+        const int amount = (i & 1) ? ((cell >> 4) & 0xF) : (cell & 0xF);
+        if (amount >= 9) continue;
+        total += static_cast<uint32_t>(9 - amount);
+        if (i & 1) {
+            cell = static_cast<uint8_t>((cell & 0x0F) | (9 << 4));
+        } else {
+            cell = static_cast<uint8_t>((cell & 0xF0) | 9);
+        }
+    }
+    if (total > 999) total = 999;
+    WriteU16(ewram + kTotalSoulsCollected, static_cast<uint16_t>(total));
+}
+
 // Mirrors the give-all's item loop (code_08038A38.c:446-462): each entry's
 // byte -- which is a quantity, not a flag -- is set to 1.
 void GrantItemRange(uint8_t* ewram, size_t ewramSize, uint32_t base, int count) {
@@ -296,6 +321,16 @@ void GrantSystem::ApplyPending(uint8_t* ewram, size_t ewramSize) {
     }
     if (wanted(GrantKind::RevealMap)) {
         RevealMap(ewram, ewramSize);
+    }
+    if (wanted(GrantKind::MaxGold) && Fits(ewramSize, kCurrentGold, sizeof(uint32_t))) {
+        WriteU32(ewram + kCurrentGold, kMaxGold);
+    }
+    if (wanted(GrantKind::SoulsToNine)) {
+        // Bullet / guardian / enchant only: an ability soul is a single
+        // traversal move, extra copies of it do nothing.
+        FillSoulRange(ewram, ewramSize, kRedSoulInventory, kRedSoulCount);
+        FillSoulRange(ewram, ewramSize, kBlueSoulInventory, kBlueSoulCount);
+        FillSoulRange(ewram, ewramSize, kYellowSoulInventory, kYellowSoulCount);
     }
     if (wanted(GrantKind::LevelUpOne)) {
         LevelUpTo(ewram, ewramSize, /*target=*/0, /*oneLevelOnly=*/true);

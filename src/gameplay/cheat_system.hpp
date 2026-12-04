@@ -38,11 +38,15 @@ private:
     ~CheatSystem() = default;
 
     void ApplyMaxLuck(uint8_t* ewram, size_t ewramSize, bool on);
+    void ApplyInvincibility(uint8_t* ewram, size_t ewramSize, bool on);
 
     aria::config::CheatsConfig m_config;
     // Max LCK: the live value the pin replaced, put back when it turns off.
     bool m_luckPinned = false;
     int16_t m_realLuck = 0;
+    // Invincibility: whether the 0x2000 flag was set by us (cleared again
+    // when the cheat goes off; a flag the game set itself is left alone).
+    bool m_invincibleSet = false;
 };
 
 } // namespace aria::gameplay

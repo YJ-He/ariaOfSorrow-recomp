@@ -134,6 +134,7 @@ struct CheatsConfig {
     bool oneHitKill = false;
     float expMultiplier = 1.0f;
     bool guaranteedSouls = false;
+    bool guaranteedRareDrops = false;  // every kill with a rare item drops it
     bool unlockAllSouls = false;
     bool unlockAllItems = false;
     bool unlockFullMap = false;

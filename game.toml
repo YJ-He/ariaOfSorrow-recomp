@@ -4254,3 +4254,8090 @@ note = "runtime miss: menu pages"
 addr = 0x0804C8D2
 mode = "thumb"
 note = "runtime miss: menu pages"
+
+# ── Function-pointer-only code (cvaos function starts) ──────────────────────
+# Entity/enemy update code the static scan never reaches: it is only called
+# through pointer tables, so it ran in the interpreter, where the function-
+# entry hook never fires (guaranteed soul/rare drops and the EXP multiplier
+# hook sub_080683BC, called from 55 of these). Starts taken from the cvaos
+# disassembly of this exact ROM (third_party/cvaos/cvaos_us.sha1).
+
+[[extra_func]]
+addr = 0x08014720
+mode = "thumb"
+note = "cvaos sub_08014720 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801D1C8
+mode = "thumb"
+note = "cvaos sub_0801D1C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F00C
+mode = "thumb"
+note = "cvaos sub_0801F00C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F0E4
+mode = "thumb"
+note = "cvaos sub_0801F0E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F248
+mode = "thumb"
+note = "cvaos sub_0801F248 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F2C8
+mode = "thumb"
+note = "cvaos sub_0801F2C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F474
+mode = "thumb"
+note = "cvaos sub_0801F474 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F604
+mode = "thumb"
+note = "cvaos sub_0801F604 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F8FC
+mode = "thumb"
+note = "cvaos sub_0801F8FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801F9BC
+mode = "thumb"
+note = "cvaos sub_0801F9BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801FA94
+mode = "thumb"
+note = "cvaos sub_0801FA94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801FB1C
+mode = "thumb"
+note = "cvaos sub_0801FB1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801FBE4
+mode = "thumb"
+note = "cvaos sub_0801FBE4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801FCAC
+mode = "thumb"
+note = "cvaos sub_0801FCAC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801FD24
+mode = "thumb"
+note = "cvaos sub_0801FD24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0801FEF8
+mode = "thumb"
+note = "cvaos sub_0801FEF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021214
+mode = "thumb"
+note = "cvaos sub_08021214 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080212F4
+mode = "thumb"
+note = "cvaos sub_080212F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802138C
+mode = "thumb"
+note = "cvaos sub_0802138C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080213A4
+mode = "thumb"
+note = "cvaos sub_080213A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080213F4
+mode = "thumb"
+note = "cvaos sub_080213F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080214D0
+mode = "thumb"
+note = "cvaos sub_080214D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080214DC
+mode = "thumb"
+note = "cvaos sub_080214DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021DB0
+mode = "thumb"
+note = "cvaos sub_08021DB0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021E10
+mode = "thumb"
+note = "cvaos sub_08021E10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021E2C
+mode = "thumb"
+note = "cvaos sub_08021E2C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021E30
+mode = "thumb"
+note = "cvaos sub_08021E30 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021E34
+mode = "thumb"
+note = "cvaos sub_08021E34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021EB4
+mode = "thumb"
+note = "cvaos sub_08021EB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08021F44
+mode = "thumb"
+note = "cvaos sub_08021F44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080220F0
+mode = "thumb"
+note = "cvaos sub_080220F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080220F4
+mode = "thumb"
+note = "cvaos sub_080220F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08022134
+mode = "thumb"
+note = "cvaos sub_08022134 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08022184
+mode = "thumb"
+note = "cvaos sub_08022184 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080221B0
+mode = "thumb"
+note = "cvaos sub_080221B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080221C8
+mode = "thumb"
+note = "cvaos sub_080221C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080228F8
+mode = "thumb"
+note = "cvaos sub_080228F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08022A54
+mode = "thumb"
+note = "cvaos sub_08022A54 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08022DEC
+mode = "thumb"
+note = "cvaos sub_08022DEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08023144
+mode = "thumb"
+note = "cvaos sub_08023144 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802326C
+mode = "thumb"
+note = "cvaos sub_0802326C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802330C
+mode = "thumb"
+note = "cvaos sub_0802330C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080234B0
+mode = "thumb"
+note = "cvaos sub_080234B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08023508
+mode = "thumb"
+note = "cvaos sub_08023508 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08023724
+mode = "thumb"
+note = "cvaos sub_08023724 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802383C
+mode = "thumb"
+note = "cvaos sub_0802383C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802393C
+mode = "thumb"
+note = "cvaos sub_0802393C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08023A70
+mode = "thumb"
+note = "cvaos Skill_EvilButcher_Ripper_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x08023E50
+mode = "thumb"
+note = "cvaos sub_08023E50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080240A0
+mode = "thumb"
+note = "cvaos sub_080240A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08024274
+mode = "thumb"
+note = "cvaos SkillAxeArmorUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08024530
+mode = "thumb"
+note = "cvaos sub_08024530 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08024950
+mode = "thumb"
+note = "cvaos SkillChronomageUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08024C18
+mode = "thumb"
+note = "cvaos sub_08024C18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08024CBC
+mode = "thumb"
+note = "cvaos SkillValkyrieUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08024F38
+mode = "thumb"
+note = "cvaos SkillKillerDollUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080251F0
+mode = "thumb"
+note = "cvaos SkillNemesisUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08025360
+mode = "thumb"
+note = "cvaos SkillStudentWitchUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08025540
+mode = "thumb"
+note = "cvaos sub_08025540 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08025620
+mode = "thumb"
+note = "cvaos sub_08025620 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080256AC
+mode = "thumb"
+note = "cvaos sub_080256AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08025784
+mode = "thumb"
+note = "cvaos Skill_Skeleton_ZombieSoldier_RockArmor_WaiterSkeleton_GiantSkeleton_BomberArmor_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x08026368
+mode = "thumb"
+note = "cvaos SkillSirenUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080265C0
+mode = "thumb"
+note = "cvaos SkillUneUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08026858
+mode = "thumb"
+note = "cvaos sub_08026858 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080269BC
+mode = "thumb"
+note = "cvaos SkillRedMinotaurUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08026C54
+mode = "thumb"
+note = "cvaos SkillBatUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08026DB8
+mode = "thumb"
+note = "cvaos sub_08026DB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08026F74
+mode = "thumb"
+note = "cvaos SkillMermanUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08027140
+mode = "thumb"
+note = "cvaos sub_08027140 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08027340
+mode = "thumb"
+note = "cvaos SkillDiscArmorUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08027608
+mode = "thumb"
+note = "cvaos Skill_Werejaguar_Weretiger_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x080277B0
+mode = "thumb"
+note = "cvaos SkillLightningDollUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08027A04
+mode = "thumb"
+note = "cvaos SkillAltairUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08027C58
+mode = "thumb"
+note = "cvaos SkillKillerFishUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08028018
+mode = "thumb"
+note = "cvaos sub_08028018 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080280B0
+mode = "thumb"
+note = "cvaos SkillNeedlesUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080282DC
+mode = "thumb"
+note = "cvaos SkillDryadUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080284FC
+mode = "thumb"
+note = "cvaos SkillWerewolfUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080286BC
+mode = "thumb"
+note = "cvaos sub_080286BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08028800
+mode = "thumb"
+note = "cvaos SkillBiphronUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080289B4
+mode = "thumb"
+note = "cvaos SkillBeamSkeletonUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08028EC0
+mode = "thumb"
+note = "cvaos SkillArachneUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080292B4
+mode = "thumb"
+note = "cvaos sub_080292B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080293C4
+mode = "thumb"
+note = "cvaos SkillFlameDemonUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08029568
+mode = "thumb"
+note = "cvaos sub_08029568 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802968C
+mode = "thumb"
+note = "cvaos SkillCockatriceUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080299A0
+mode = "thumb"
+note = "cvaos SkillFleamanUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08029C68
+mode = "thumb"
+note = "cvaos SkillTinyDevilUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08029FB0
+mode = "thumb"
+note = "cvaos SkillTinyDevilUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802A0DC
+mode = "thumb"
+note = "cvaos SkillUkobackUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802A330
+mode = "thumb"
+note = "cvaos sub_0802A330 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802A3CC
+mode = "thumb"
+note = "cvaos sub_0802A3CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802A49C
+mode = "thumb"
+note = "cvaos sub_0802A49C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802A8D4
+mode = "thumb"
+note = "cvaos SkillGhostUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802A9DC
+mode = "thumb"
+note = "cvaos SkillNightmareUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802AD78
+mode = "thumb"
+note = "cvaos SkillMandragoraUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802B028
+mode = "thumb"
+note = "cvaos sub_0802B028 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802B1B8
+mode = "thumb"
+note = "cvaos SkillSkullMillioneUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802B350
+mode = "thumb"
+note = "cvaos SkillFishHeadUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802B4C8
+mode = "thumb"
+note = "cvaos SkillGladiatorUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802B9A8
+mode = "thumb"
+note = "cvaos SkillKillerMantleUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802BB44
+mode = "thumb"
+note = "cvaos SkillKyomaDemonUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802BD1C
+mode = "thumb"
+note = "cvaos SkillFlameDemonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802BF68
+mode = "thumb"
+note = "cvaos SkillDemonLordUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802C0D4
+mode = "thumb"
+note = "cvaos SkillLegionUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802C2C4
+mode = "thumb"
+note = "cvaos SkillBaloreUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802C6EC
+mode = "thumb"
+note = "cvaos SkillManEaterUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802C944
+mode = "thumb"
+note = "cvaos sub_0802C944 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802C9E8
+mode = "thumb"
+note = "cvaos sub_0802C9E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802CAC0
+mode = "thumb"
+note = "cvaos sub_0802CAC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802CC84
+mode = "thumb"
+note = "cvaos SkillHarpyUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802CD6C
+mode = "thumb"
+note = "cvaos sub_0802CD6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802CE20
+mode = "thumb"
+note = "cvaos sub_0802CE20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802CFC4
+mode = "thumb"
+note = "cvaos SkillSlimeUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D300
+mode = "thumb"
+note = "cvaos sub_0802D300 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D314
+mode = "thumb"
+note = "cvaos sub_0802D314 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D390
+mode = "thumb"
+note = "cvaos sub_0802D390 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D3C4
+mode = "thumb"
+note = "cvaos sub_0802D3C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D484
+mode = "thumb"
+note = "cvaos sub_0802D484 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D510
+mode = "thumb"
+note = "cvaos sub_0802D510 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D55C
+mode = "thumb"
+note = "cvaos sub_0802D55C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D590
+mode = "thumb"
+note = "cvaos sub_0802D590 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D604
+mode = "thumb"
+note = "cvaos sub_0802D604 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D660
+mode = "thumb"
+note = "cvaos sub_0802D660 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D6B8
+mode = "thumb"
+note = "cvaos sub_0802D6B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D724
+mode = "thumb"
+note = "cvaos sub_0802D724 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D750
+mode = "thumb"
+note = "cvaos sub_0802D750 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D7CC
+mode = "thumb"
+note = "cvaos sub_0802D7CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D880
+mode = "thumb"
+note = "cvaos sub_0802D880 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D900
+mode = "thumb"
+note = "cvaos sub_0802D900 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D9B4
+mode = "thumb"
+note = "cvaos sub_0802D9B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802D9BC
+mode = "thumb"
+note = "cvaos sub_0802D9BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DA14
+mode = "thumb"
+note = "cvaos sub_0802DA14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DA1C
+mode = "thumb"
+note = "cvaos sub_0802DA1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DA5C
+mode = "thumb"
+note = "cvaos sub_0802DA5C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DA98
+mode = "thumb"
+note = "cvaos sub_0802DA98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DACC
+mode = "thumb"
+note = "cvaos sub_0802DACC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DAD4
+mode = "thumb"
+note = "cvaos sub_0802DAD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DB3C
+mode = "thumb"
+note = "cvaos sub_0802DB3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DBD0
+mode = "thumb"
+note = "cvaos sub_0802DBD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DC10
+mode = "thumb"
+note = "cvaos sub_0802DC10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DC60
+mode = "thumb"
+note = "cvaos sub_0802DC60 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802DCB0
+mode = "thumb"
+note = "cvaos sub_0802DCB0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802E1D0
+mode = "thumb"
+note = "cvaos sub_0802E1D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802E3DC
+mode = "thumb"
+note = "cvaos SkillBlackPantherUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802E4EC
+mode = "thumb"
+note = "cvaos SkillCagnazzoUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802E638
+mode = "thumb"
+note = "cvaos sub_0802E638 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802E730
+mode = "thumb"
+note = "cvaos SkillBonePillarUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802E960
+mode = "thumb"
+note = "cvaos SkillAluraUneUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802EB84
+mode = "thumb"
+note = "cvaos SkillGiantBatUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802ECF4
+mode = "thumb"
+note = "cvaos sub_0802ECF4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802EDD4
+mode = "thumb"
+note = "cvaos SkillDevilManticoreSparksUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802EE40
+mode = "thumb"
+note = "cvaos sub_0802EE40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802EF28
+mode = "thumb"
+note = "cvaos sub_0802EF28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802EFB0
+mode = "thumb"
+note = "cvaos Skill_Devil_Manticore_Curly_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802F1A4
+mode = "thumb"
+note = "cvaos SkillSkyFishUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802F548
+mode = "thumb"
+note = "cvaos SkillShadowKnightUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802F7E8
+mode = "thumb"
+note = "cvaos sub_0802F7E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802F8CC
+mode = "thumb"
+note = "cvaos sub_0802F8CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802F96C
+mode = "thumb"
+note = "cvaos Skill_Witch_GiantGhost_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x0802FC5C
+mode = "thumb"
+note = "cvaos SkillFinalGuardUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080300A4
+mode = "thumb"
+note = "cvaos SkillPersephoneUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030238
+mode = "thumb"
+note = "cvaos sub_08030238 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030518
+mode = "thumb"
+note = "cvaos SkillDeathUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030650
+mode = "thumb"
+note = "cvaos sub_08030650 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030754
+mode = "thumb"
+note = "cvaos sub_08030754 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030A24
+mode = "thumb"
+note = "cvaos SkillCreakingSkullUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030CC8
+mode = "thumb"
+note = "cvaos SkillMedusaHeadUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030D6C
+mode = "thumb"
+note = "cvaos sub_08030D6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08030E64
+mode = "thumb"
+note = "cvaos SkillCatoblepasUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080310AC
+mode = "thumb"
+note = "cvaos SkillImpUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031394
+mode = "thumb"
+note = "cvaos sub_08031394 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031400
+mode = "thumb"
+note = "cvaos sub_08031400 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080314AC
+mode = "thumb"
+note = "cvaos SkillAlastorUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031948
+mode = "thumb"
+note = "cvaos SkillGreatArmorUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031ACC
+mode = "thumb"
+note = "cvaos SkillBigGolemUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031D6C
+mode = "thumb"
+note = "cvaos sub_08031D6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031D90
+mode = "thumb"
+note = "cvaos sub_08031D90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031DEC
+mode = "thumb"
+note = "cvaos sub_08031DEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031E28
+mode = "thumb"
+note = "cvaos sub_08031E28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031E70
+mode = "thumb"
+note = "cvaos sub_08031E70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031F04
+mode = "thumb"
+note = "cvaos sub_08031F04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031F08
+mode = "thumb"
+note = "cvaos sub_08031F08 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08031F28
+mode = "thumb"
+note = "cvaos sub_08031F28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080320D8
+mode = "thumb"
+note = "cvaos SkillGiantWormUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08032154
+mode = "thumb"
+note = "cvaos SkillBasiliskUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080321A0
+mode = "thumb"
+note = "cvaos sub_080321A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08032204
+mode = "thumb"
+note = "cvaos Skill_Undine_Skula_ZombieOfficer_IronGolem_DeadWarrior_PeepingEye_Succubus_FleshGolem_Tsuchinoko_Erinys_Mimic_ArcDemon_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803222C
+mode = "thumb"
+note = "cvaos sub_0803222C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803226C
+mode = "thumb"
+note = "cvaos Skill_SkeletonKnight_Minotaur_Golem_Triton_WhiteDragon_Quezlcoatl_Gorgon_DeadCrusader_RedCrow_Lilith_Bael_Stolas_GhostDancer_Gremlin_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x080322A0
+mode = "thumb"
+note = "cvaos Skill_PoisonWorm_Ectoplasm_Gargoyle_Use (pointer-only)"
+
+[[extra_func]]
+addr = 0x080322E8
+mode = "thumb"
+note = "cvaos SkillWoodenGolemUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08032310
+mode = "thumb"
+note = "cvaos SkillZombieUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x08032360
+mode = "thumb"
+note = "cvaos SkillLubicantUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x080323DC
+mode = "thumb"
+note = "cvaos SkillHeadhunterUse (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803242C
+mode = "thumb"
+note = "cvaos sub_0803242C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08039820
+mode = "thumb"
+note = "cvaos sub_08039820 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08039A6C
+mode = "thumb"
+note = "cvaos sub_08039A6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803ACE0
+mode = "thumb"
+note = "cvaos sub_0803ACE0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803AEFC
+mode = "thumb"
+note = "cvaos sub_0803AEFC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803B8C4
+mode = "thumb"
+note = "cvaos sub_0803B8C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803BFF0
+mode = "thumb"
+note = "cvaos sub_0803BFF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803C858
+mode = "thumb"
+note = "cvaos sub_0803C858 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803C9BC
+mode = "thumb"
+note = "cvaos sub_0803C9BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CA20
+mode = "thumb"
+note = "cvaos sub_0803CA20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CA70
+mode = "thumb"
+note = "cvaos sub_0803CA70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CAD4
+mode = "thumb"
+note = "cvaos sub_0803CAD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CB24
+mode = "thumb"
+note = "cvaos sub_0803CB24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CB94
+mode = "thumb"
+note = "cvaos sub_0803CB94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CBB0
+mode = "thumb"
+note = "cvaos sub_0803CBB0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CC20
+mode = "thumb"
+note = "cvaos sub_0803CC20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CD08
+mode = "thumb"
+note = "cvaos sub_0803CD08 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CD74
+mode = "thumb"
+note = "cvaos sub_0803CD74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CE90
+mode = "thumb"
+note = "cvaos sub_0803CE90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CF34
+mode = "thumb"
+note = "cvaos sub_0803CF34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803CFC0
+mode = "thumb"
+note = "cvaos sub_0803CFC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D004
+mode = "thumb"
+note = "cvaos sub_0803D004 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D080
+mode = "thumb"
+note = "cvaos sub_0803D080 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D0E4
+mode = "thumb"
+note = "cvaos sub_0803D0E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D148
+mode = "thumb"
+note = "cvaos sub_0803D148 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D22C
+mode = "thumb"
+note = "cvaos sub_0803D22C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D35C
+mode = "thumb"
+note = "cvaos sub_0803D35C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D41C
+mode = "thumb"
+note = "cvaos sub_0803D41C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D480
+mode = "thumb"
+note = "cvaos sub_0803D480 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D4E4
+mode = "thumb"
+note = "cvaos sub_0803D4E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803D528
+mode = "thumb"
+note = "cvaos sub_0803D528 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803DA58
+mode = "thumb"
+note = "cvaos sub_0803DA58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803DAE0
+mode = "thumb"
+note = "cvaos sub_0803DAE0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803DE10
+mode = "thumb"
+note = "cvaos sub_0803DE10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803DFE8
+mode = "thumb"
+note = "cvaos sub_0803DFE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E4C0
+mode = "thumb"
+note = "cvaos sub_0803E4C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E604
+mode = "thumb"
+note = "cvaos sub_0803E604 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E6D0
+mode = "thumb"
+note = "cvaos sub_0803E6D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E6E4
+mode = "thumb"
+note = "cvaos sub_0803E6E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E6F8
+mode = "thumb"
+note = "cvaos sub_0803E6F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E750
+mode = "thumb"
+note = "cvaos sub_0803E750 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E820
+mode = "thumb"
+note = "cvaos sub_0803E820 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E83C
+mode = "thumb"
+note = "cvaos sub_0803E83C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E854
+mode = "thumb"
+note = "cvaos sub_0803E854 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E92C
+mode = "thumb"
+note = "cvaos sub_0803E92C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E934
+mode = "thumb"
+note = "cvaos sub_0803E934 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803E944
+mode = "thumb"
+note = "cvaos sub_0803E944 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EA1C
+mode = "thumb"
+note = "cvaos sub_0803EA1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EA3C
+mode = "thumb"
+note = "cvaos sub_0803EA3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EA70
+mode = "thumb"
+note = "cvaos sub_0803EA70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EAA4
+mode = "thumb"
+note = "cvaos sub_0803EAA4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EABC
+mode = "thumb"
+note = "cvaos sub_0803EABC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EAD4
+mode = "thumb"
+note = "cvaos sub_0803EAD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EB24
+mode = "thumb"
+note = "cvaos sub_0803EB24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803EBA8
+mode = "thumb"
+note = "cvaos sub_0803EBA8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803ED6C
+mode = "thumb"
+note = "cvaos sub_0803ED6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803F224
+mode = "thumb"
+note = "cvaos sub_0803F224 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803F348
+mode = "thumb"
+note = "cvaos sub_0803F348 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803F39C
+mode = "thumb"
+note = "cvaos sub_0803F39C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0803FB98
+mode = "thumb"
+note = "cvaos sub_0803FB98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080406E4
+mode = "thumb"
+note = "cvaos sub_080406E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08040BDC
+mode = "thumb"
+note = "cvaos sub_08040BDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08040E10
+mode = "thumb"
+note = "cvaos sub_08040E10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08041358
+mode = "thumb"
+note = "cvaos sub_08041358 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08041380
+mode = "thumb"
+note = "cvaos sub_08041380 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08041394
+mode = "thumb"
+note = "cvaos sub_08041394 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080413A8
+mode = "thumb"
+note = "cvaos sub_080413A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080413BC
+mode = "thumb"
+note = "cvaos sub_080413BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080413D0
+mode = "thumb"
+note = "cvaos sub_080413D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080413E4
+mode = "thumb"
+note = "cvaos sub_080413E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080413F8
+mode = "thumb"
+note = "cvaos sub_080413F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804140C
+mode = "thumb"
+note = "cvaos sub_0804140C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08041474
+mode = "thumb"
+note = "cvaos sub_08041474 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08042088
+mode = "thumb"
+note = "cvaos sub_08042088 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08042700
+mode = "thumb"
+note = "cvaos sub_08042700 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080427F4
+mode = "thumb"
+note = "cvaos sub_080427F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08042920
+mode = "thumb"
+note = "cvaos sub_08042920 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08042998
+mode = "thumb"
+note = "cvaos sub_08042998 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08042F44
+mode = "thumb"
+note = "cvaos sub_08042F44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08042FE0
+mode = "thumb"
+note = "cvaos sub_08042FE0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08043B18
+mode = "thumb"
+note = "cvaos sub_08043B18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08044AA4
+mode = "thumb"
+note = "cvaos sub_08044AA4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08044BB4
+mode = "thumb"
+note = "cvaos sub_08044BB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08044D40
+mode = "thumb"
+note = "cvaos sub_08044D40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08045A98
+mode = "thumb"
+note = "cvaos sub_08045A98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08045E38
+mode = "thumb"
+note = "cvaos sub_08045E38 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08045E80
+mode = "thumb"
+note = "cvaos sub_08045E80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08046D68
+mode = "thumb"
+note = "cvaos sub_08046D68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08046E30
+mode = "thumb"
+note = "cvaos sub_08046E30 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08046E34
+mode = "thumb"
+note = "cvaos sub_08046E34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047254
+mode = "thumb"
+note = "cvaos sub_08047254 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080473CC
+mode = "thumb"
+note = "cvaos sub_080473CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047C1C
+mode = "thumb"
+note = "cvaos sub_08047C1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047C34
+mode = "thumb"
+note = "cvaos sub_08047C34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047CC8
+mode = "thumb"
+note = "cvaos sub_08047CC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047D24
+mode = "thumb"
+note = "cvaos sub_08047D24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047DD4
+mode = "thumb"
+note = "cvaos sub_08047DD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08047E6C
+mode = "thumb"
+note = "cvaos sub_08047E6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080489E8
+mode = "thumb"
+note = "cvaos sub_080489E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08048AF8
+mode = "thumb"
+note = "cvaos sub_08048AF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08048CF8
+mode = "thumb"
+note = "cvaos sub_08048CF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08049EDC
+mode = "thumb"
+note = "cvaos sub_08049EDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804B228
+mode = "thumb"
+note = "cvaos sub_0804B228 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804B2C0
+mode = "thumb"
+note = "cvaos sub_0804B2C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804B34C
+mode = "thumb"
+note = "cvaos sub_0804B34C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804DD84
+mode = "thumb"
+note = "cvaos sub_0804DD84 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804DE60
+mode = "thumb"
+note = "cvaos sub_0804DE60 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804E4A0
+mode = "thumb"
+note = "cvaos Object03Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804E52C
+mode = "thumb"
+note = "cvaos Object03Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804E770
+mode = "thumb"
+note = "cvaos Object04Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804E8C4
+mode = "thumb"
+note = "cvaos Object04Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804EC3C
+mode = "thumb"
+note = "cvaos Object06Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804ED30
+mode = "thumb"
+note = "cvaos Object06Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804F00C
+mode = "thumb"
+note = "cvaos Object05Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804F084
+mode = "thumb"
+note = "cvaos Object05Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0804F9B4
+mode = "thumb"
+note = "cvaos sub_0804F9B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080501D0
+mode = "thumb"
+note = "cvaos Object09Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08050270
+mode = "thumb"
+note = "cvaos Object09Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080504BC
+mode = "thumb"
+note = "cvaos Object0AUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805050C
+mode = "thumb"
+note = "cvaos Object0BUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08050510
+mode = "thumb"
+note = "cvaos sub_08050510 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080505CC
+mode = "thumb"
+note = "cvaos Object0CUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08050694
+mode = "thumb"
+note = "cvaos sub_08050694 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080506C0
+mode = "thumb"
+note = "cvaos sub_080506C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080506EC
+mode = "thumb"
+note = "cvaos sub_080506EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080506F0
+mode = "thumb"
+note = "cvaos Object0CCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08050710
+mode = "thumb"
+note = "cvaos Object0DCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080507BC
+mode = "thumb"
+note = "cvaos Object0DUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08050F1C
+mode = "thumb"
+note = "cvaos sub_08050F1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080510B0
+mode = "thumb"
+note = "cvaos Object10Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080511F0
+mode = "thumb"
+note = "cvaos Object10Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080512C4
+mode = "thumb"
+note = "cvaos Object11Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080512F8
+mode = "thumb"
+note = "cvaos Object11Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080512FC
+mode = "thumb"
+note = "cvaos sub_080512FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805133C
+mode = "thumb"
+note = "cvaos sub_0805133C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080514D8
+mode = "thumb"
+note = "cvaos sub_080514D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805153C
+mode = "thumb"
+note = "cvaos sub_0805153C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080515F0
+mode = "thumb"
+note = "cvaos sub_080515F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805170C
+mode = "thumb"
+note = "cvaos sub_0805170C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08051A2C
+mode = "thumb"
+note = "cvaos Object13Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08051B0C
+mode = "thumb"
+note = "cvaos Object13Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08051BF8
+mode = "thumb"
+note = "cvaos sub_08051BF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08051CC4
+mode = "thumb"
+note = "cvaos sub_08051CC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08051E60
+mode = "thumb"
+note = "cvaos sub_08051E60 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080520FC
+mode = "thumb"
+note = "cvaos sub_080520FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052180
+mode = "thumb"
+note = "cvaos sub_08052180 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052208
+mode = "thumb"
+note = "cvaos sub_08052208 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052340
+mode = "thumb"
+note = "cvaos sub_08052340 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805262C
+mode = "thumb"
+note = "cvaos sub_0805262C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080527E4
+mode = "thumb"
+note = "cvaos sub_080527E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052834
+mode = "thumb"
+note = "cvaos sub_08052834 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052868
+mode = "thumb"
+note = "cvaos sub_08052868 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805286C
+mode = "thumb"
+note = "cvaos sub_0805286C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052870
+mode = "thumb"
+note = "cvaos Object14Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080528C4
+mode = "thumb"
+note = "cvaos Object14Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080528E0
+mode = "thumb"
+note = "cvaos sub_080528E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805296C
+mode = "thumb"
+note = "cvaos Object15Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052A34
+mode = "thumb"
+note = "cvaos Object15Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052C20
+mode = "thumb"
+note = "cvaos sub_08052C20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052CE4
+mode = "thumb"
+note = "cvaos Object16Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052F6C
+mode = "thumb"
+note = "cvaos Object16Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08052FDC
+mode = "thumb"
+note = "cvaos sub_08052FDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805305C
+mode = "thumb"
+note = "cvaos Object17Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080532E8
+mode = "thumb"
+note = "cvaos Object17Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053540
+mode = "thumb"
+note = "cvaos sub_08053540 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080535A0
+mode = "thumb"
+note = "cvaos sub_080535a0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053604
+mode = "thumb"
+note = "cvaos sub_08053604 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053608
+mode = "thumb"
+note = "cvaos sub_08053608 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805360C
+mode = "thumb"
+note = "cvaos sub_0805360C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805366C
+mode = "thumb"
+note = "cvaos sub_0805366C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053680
+mode = "thumb"
+note = "cvaos sub_08053680 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805379C
+mode = "thumb"
+note = "cvaos sub_0805379C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080538DC
+mode = "thumb"
+note = "cvaos Object18Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053968
+mode = "thumb"
+note = "cvaos Object18Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053B80
+mode = "thumb"
+note = "cvaos sub_08053B80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053F34
+mode = "thumb"
+note = "cvaos Object1BCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08053FC8
+mode = "thumb"
+note = "cvaos Object1BUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080540A0
+mode = "thumb"
+note = "cvaos Object1ACreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080540A4
+mode = "thumb"
+note = "cvaos Object1AUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080540A8
+mode = "thumb"
+note = "cvaos sub_080540A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805444C
+mode = "thumb"
+note = "cvaos sub_0805444C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08054574
+mode = "thumb"
+note = "cvaos sub_08054574 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08055684
+mode = "thumb"
+note = "cvaos sub_08055684 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08055734
+mode = "thumb"
+note = "cvaos Object1ECreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08055738
+mode = "thumb"
+note = "cvaos Object1EUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805573C
+mode = "thumb"
+note = "cvaos sub_0805573C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056224
+mode = "thumb"
+note = "cvaos Object1FUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805632C
+mode = "thumb"
+note = "cvaos sub_0805632C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056550
+mode = "thumb"
+note = "cvaos Object21Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056618
+mode = "thumb"
+note = "cvaos sub_08056618 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056784
+mode = "thumb"
+note = "cvaos Object21Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080567AC
+mode = "thumb"
+note = "cvaos sub_080567AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080567F8
+mode = "thumb"
+note = "cvaos sub_080567F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056828
+mode = "thumb"
+note = "cvaos Object22Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080568F4
+mode = "thumb"
+note = "cvaos sub_080568F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056D6C
+mode = "thumb"
+note = "cvaos sub_08056D6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056E74
+mode = "thumb"
+note = "cvaos sub_08056E74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056F14
+mode = "thumb"
+note = "cvaos Object22Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056F50
+mode = "thumb"
+note = "cvaos sub_08056F50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08056FE8
+mode = "thumb"
+note = "cvaos sub_08056FE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057004
+mode = "thumb"
+note = "cvaos sub_08057004 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057034
+mode = "thumb"
+note = "cvaos sub_08057034 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057080
+mode = "thumb"
+note = "cvaos Object29Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057180
+mode = "thumb"
+note = "cvaos sub_08057180 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057380
+mode = "thumb"
+note = "cvaos Object29Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080573B0
+mode = "thumb"
+note = "cvaos sub_080573B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057418
+mode = "thumb"
+note = "cvaos sub_08057418 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057438
+mode = "thumb"
+note = "cvaos Object2ACreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057538
+mode = "thumb"
+note = "cvaos sub_08057538 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057744
+mode = "thumb"
+note = "cvaos Object2AUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057774
+mode = "thumb"
+note = "cvaos sub_08057774 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080577DC
+mode = "thumb"
+note = "cvaos sub_080577DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080577FC
+mode = "thumb"
+note = "cvaos Object23Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805780C
+mode = "thumb"
+note = "cvaos Object23Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057858
+mode = "thumb"
+note = "cvaos sub_08057858 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080578A4
+mode = "thumb"
+note = "cvaos Object24Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805790C
+mode = "thumb"
+note = "cvaos Object24Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057958
+mode = "thumb"
+note = "cvaos sub_08057958 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080579A4
+mode = "thumb"
+note = "cvaos Object25Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057AA0
+mode = "thumb"
+note = "cvaos Object25Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057BAC
+mode = "thumb"
+note = "cvaos sub_08057BAC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057D38
+mode = "thumb"
+note = "cvaos sub_08057D38 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057DB8
+mode = "thumb"
+note = "cvaos sub_08057DB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057E04
+mode = "thumb"
+note = "cvaos Object26Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057EE0
+mode = "thumb"
+note = "cvaos Object26Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057F00
+mode = "thumb"
+note = "cvaos sub_08057F00 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057F4C
+mode = "thumb"
+note = "cvaos sub_08057F4C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08057FA8
+mode = "thumb"
+note = "cvaos Object28Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058094
+mode = "thumb"
+note = "cvaos sub_08058094 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080581B4
+mode = "thumb"
+note = "cvaos Object28Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080581DC
+mode = "thumb"
+note = "cvaos sub_080581DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058228
+mode = "thumb"
+note = "cvaos sub_08058228 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058258
+mode = "thumb"
+note = "cvaos Object27Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058344
+mode = "thumb"
+note = "cvaos sub_08058344 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058464
+mode = "thumb"
+note = "cvaos Object27Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805848C
+mode = "thumb"
+note = "cvaos sub_0805848C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080584D8
+mode = "thumb"
+note = "cvaos sub_080584D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058508
+mode = "thumb"
+note = "cvaos Object2BCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058544
+mode = "thumb"
+note = "cvaos Object2BUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058554
+mode = "thumb"
+note = "cvaos sub_08058554 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080585B0
+mode = "thumb"
+note = "cvaos Object2CCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058664
+mode = "thumb"
+note = "cvaos Object2CUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805866C
+mode = "thumb"
+note = "cvaos sub_0805866C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805869C
+mode = "thumb"
+note = "cvaos sub_0805869C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080586E0
+mode = "thumb"
+note = "cvaos sub_080586E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805872C
+mode = "thumb"
+note = "cvaos sub_0805872C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080588EC
+mode = "thumb"
+note = "cvaos Object2DCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058938
+mode = "thumb"
+note = "cvaos Object2DUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058958
+mode = "thumb"
+note = "cvaos sub_08058958 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080589A4
+mode = "thumb"
+note = "cvaos sub_080589A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058A70
+mode = "thumb"
+note = "cvaos Object2ECreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058AB8
+mode = "thumb"
+note = "cvaos Object2EUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058AD0
+mode = "thumb"
+note = "cvaos sub_08058AD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058B1C
+mode = "thumb"
+note = "cvaos sub_08058B1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058B84
+mode = "thumb"
+note = "cvaos sub_08058B84 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058B94
+mode = "thumb"
+note = "cvaos sub_08058B94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058C1C
+mode = "thumb"
+note = "cvaos Object2FCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058CD8
+mode = "thumb"
+note = "cvaos Object2FUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058CF8
+mode = "thumb"
+note = "cvaos sub_08058CF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058D44
+mode = "thumb"
+note = "cvaos sub_08058D44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058D7C
+mode = "thumb"
+note = "cvaos sub_08058D7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058EDC
+mode = "thumb"
+note = "cvaos sub_08058EDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058F88
+mode = "thumb"
+note = "cvaos Object30Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058FD0
+mode = "thumb"
+note = "cvaos Object30Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08058FE8
+mode = "thumb"
+note = "cvaos sub_08058FE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059034
+mode = "thumb"
+note = "cvaos sub_08059034 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059090
+mode = "thumb"
+note = "cvaos Object31Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080591EC
+mode = "thumb"
+note = "cvaos sub_080591EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080593A8
+mode = "thumb"
+note = "cvaos Object31Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080593C0
+mode = "thumb"
+note = "cvaos sub_080593C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805940C
+mode = "thumb"
+note = "cvaos sub_0805940C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059494
+mode = "thumb"
+note = "cvaos Object32Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059580
+mode = "thumb"
+note = "cvaos sub_08059580 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080596E0
+mode = "thumb"
+note = "cvaos sub_080596E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080597DC
+mode = "thumb"
+note = "cvaos Object32Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059840
+mode = "thumb"
+note = "cvaos sub_08059840 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059864
+mode = "thumb"
+note = "cvaos sub_08059864 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080598B0
+mode = "thumb"
+note = "cvaos Object33Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059928
+mode = "thumb"
+note = "cvaos sub_08059928 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059A8C
+mode = "thumb"
+note = "cvaos sub_08059A8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059B9C
+mode = "thumb"
+note = "cvaos Object33Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059BBC
+mode = "thumb"
+note = "cvaos sub_08059BBC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059C04
+mode = "thumb"
+note = "cvaos sub_08059C04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059C50
+mode = "thumb"
+note = "cvaos sub_08059C50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059C90
+mode = "thumb"
+note = "cvaos sub_08059C90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059CE0
+mode = "thumb"
+note = "cvaos Object34Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059D98
+mode = "thumb"
+note = "cvaos sub_08059D98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059E4C
+mode = "thumb"
+note = "cvaos sub_08059E4C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08059FB4
+mode = "thumb"
+note = "cvaos sub_08059FB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A108
+mode = "thumb"
+note = "cvaos Object34Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A120
+mode = "thumb"
+note = "cvaos sub_0805A120 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A16C
+mode = "thumb"
+note = "cvaos sub_0805A16C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A18C
+mode = "thumb"
+note = "cvaos Object35Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A30C
+mode = "thumb"
+note = "cvaos sub_0805A30C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A50C
+mode = "thumb"
+note = "cvaos sub_0805A50C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A590
+mode = "thumb"
+note = "cvaos Object35Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A5BC
+mode = "thumb"
+note = "cvaos sub_0805A5BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A5C0
+mode = "thumb"
+note = "cvaos sub_0805A5C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A618
+mode = "thumb"
+note = "cvaos sub_0805A618 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A678
+mode = "thumb"
+note = "cvaos Object36Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A6C8
+mode = "thumb"
+note = "cvaos Object36Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A748
+mode = "thumb"
+note = "cvaos sub_0805a748 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A838
+mode = "thumb"
+note = "cvaos sub_0805a838 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A83C
+mode = "thumb"
+note = "cvaos sub_0805a83c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A840
+mode = "thumb"
+note = "cvaos sub_0805a840 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805A92C
+mode = "thumb"
+note = "cvaos sub_0805a92c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805AF68
+mode = "thumb"
+note = "cvaos sub_0805AF68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805B6E4
+mode = "thumb"
+note = "cvaos sub_0805B6E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805B718
+mode = "thumb"
+note = "cvaos sub_0805B718 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805B7BC
+mode = "thumb"
+note = "cvaos sub_0805B7BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805B814
+mode = "thumb"
+note = "cvaos sub_0805B814 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805B888
+mode = "thumb"
+note = "cvaos sub_0805b888 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805B8F4
+mode = "thumb"
+note = "cvaos sub_0805B8F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805BCB4
+mode = "thumb"
+note = "cvaos sub_0805bcb4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805BE64
+mode = "thumb"
+note = "cvaos sub_0805be64 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805BF24
+mode = "thumb"
+note = "cvaos sub_0805bf24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805BF48
+mode = "thumb"
+note = "cvaos sub_0805bf48 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805BF4C
+mode = "thumb"
+note = "cvaos sub_0805bf4c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C08C
+mode = "thumb"
+note = "cvaos sub_0805c08c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C218
+mode = "thumb"
+note = "cvaos sub_0805C218 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C284
+mode = "thumb"
+note = "cvaos sub_0805C284 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C328
+mode = "thumb"
+note = "cvaos sub_0805C328 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C39C
+mode = "thumb"
+note = "cvaos sub_0805C39C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C49C
+mode = "thumb"
+note = "cvaos sub_0805c49c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805C628
+mode = "thumb"
+note = "cvaos sub_0805c628 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805CB08
+mode = "thumb"
+note = "cvaos sub_0805CB08 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805CB6C
+mode = "thumb"
+note = "cvaos sub_0805cb6c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805CB70
+mode = "thumb"
+note = "cvaos sub_0805cb70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805DC80
+mode = "thumb"
+note = "cvaos sub_0805DC80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805DD7C
+mode = "thumb"
+note = "cvaos sub_0805DD7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805E0D0
+mode = "thumb"
+note = "cvaos sub_0805E0D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805E184
+mode = "thumb"
+note = "cvaos sub_0805E184 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805E8C8
+mode = "thumb"
+note = "cvaos sub_0805E8C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805F120
+mode = "thumb"
+note = "cvaos sub_0805f120 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805F1CC
+mode = "thumb"
+note = "cvaos sub_0805F1CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805F268
+mode = "thumb"
+note = "cvaos sub_0805f268 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805F4B8
+mode = "thumb"
+note = "cvaos sub_0805f4b8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805F540
+mode = "thumb"
+note = "cvaos sub_0805f540 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805FA4C
+mode = "thumb"
+note = "cvaos sub_0805fa4c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805FB3C
+mode = "thumb"
+note = "cvaos sub_0805fb3c (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805FD64
+mode = "thumb"
+note = "cvaos sub_0805fd64 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805FDF0
+mode = "thumb"
+note = "cvaos sub_0805fdf0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0805FFDC
+mode = "thumb"
+note = "cvaos sub_0805ffdc (pointer-only)"
+
+[[extra_func]]
+addr = 0x080601D4
+mode = "thumb"
+note = "cvaos sub_080601D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060248
+mode = "thumb"
+note = "cvaos sub_08060248 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080606C8
+mode = "thumb"
+note = "cvaos sub_080606c8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080607E4
+mode = "thumb"
+note = "cvaos sub_080607e4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060B98
+mode = "thumb"
+note = "cvaos sub_08060B98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060C20
+mode = "thumb"
+note = "cvaos sub_08060c20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060D48
+mode = "thumb"
+note = "cvaos sub_08060d48 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060DC4
+mode = "thumb"
+note = "cvaos sub_08060dc4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060F24
+mode = "thumb"
+note = "cvaos sub_08060f24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08060F98
+mode = "thumb"
+note = "cvaos sub_08060f98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061668
+mode = "thumb"
+note = "cvaos sub_08061668 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080616F8
+mode = "thumb"
+note = "cvaos sub_080616f8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061824
+mode = "thumb"
+note = "cvaos sub_08061824 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061874
+mode = "thumb"
+note = "cvaos sub_08061874 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061890
+mode = "thumb"
+note = "cvaos sub_08061890 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080618C8
+mode = "thumb"
+note = "cvaos sub_080618c8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080618E4
+mode = "thumb"
+note = "cvaos sub_080618e4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061924
+mode = "thumb"
+note = "cvaos sub_08061924 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061928
+mode = "thumb"
+note = "cvaos sub_08061928 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061978
+mode = "thumb"
+note = "cvaos sub_08061978 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061994
+mode = "thumb"
+note = "cvaos sub_08061994 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061A00
+mode = "thumb"
+note = "cvaos sub_08061a00 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061ABC
+mode = "thumb"
+note = "cvaos sub_08061abc (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061D10
+mode = "thumb"
+note = "cvaos sub_08061d10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08061FDC
+mode = "thumb"
+note = "cvaos sub_08061FDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062020
+mode = "thumb"
+note = "cvaos sub_08062020 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062040
+mode = "thumb"
+note = "cvaos sub_08062040 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062068
+mode = "thumb"
+note = "cvaos sub_08062068 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062074
+mode = "thumb"
+note = "cvaos sub_08062074 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062098
+mode = "thumb"
+note = "cvaos sub_08062098 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080620E8
+mode = "thumb"
+note = "cvaos sub_080620e8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062244
+mode = "thumb"
+note = "cvaos sub_08062244 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062260
+mode = "thumb"
+note = "cvaos sub_08062260 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080623F0
+mode = "thumb"
+note = "cvaos sub_080623f0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062570
+mode = "thumb"
+note = "cvaos sub_08062570 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062664
+mode = "thumb"
+note = "cvaos sub_08062664 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080628AC
+mode = "thumb"
+note = "cvaos sub_080628AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062B60
+mode = "thumb"
+note = "cvaos sub_08062B60 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062C18
+mode = "thumb"
+note = "cvaos sub_08062C18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062D8C
+mode = "thumb"
+note = "cvaos sub_08062D8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062DFC
+mode = "thumb"
+note = "cvaos sub_08062DFC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08062F8C
+mode = "thumb"
+note = "cvaos sub_08062F8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063024
+mode = "thumb"
+note = "cvaos sub_08063024 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080630E8
+mode = "thumb"
+note = "cvaos sub_080630E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063168
+mode = "thumb"
+note = "cvaos sub_08063168 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080632B0
+mode = "thumb"
+note = "cvaos sub_080632B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063420
+mode = "thumb"
+note = "cvaos sub_08063420 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063558
+mode = "thumb"
+note = "cvaos sub_08063558 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063600
+mode = "thumb"
+note = "cvaos sub_08063600 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063698
+mode = "thumb"
+note = "cvaos sub_08063698 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063740
+mode = "thumb"
+note = "cvaos sub_08063740 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806384C
+mode = "thumb"
+note = "cvaos sub_0806384C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063944
+mode = "thumb"
+note = "cvaos sub_08063944 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063AEC
+mode = "thumb"
+note = "cvaos sub_08063AEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063C44
+mode = "thumb"
+note = "cvaos sub_08063C44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063D3C
+mode = "thumb"
+note = "cvaos sub_08063D3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08063DF8
+mode = "thumb"
+note = "cvaos sub_08063DF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080640A4
+mode = "thumb"
+note = "cvaos sub_080640A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08064198
+mode = "thumb"
+note = "cvaos sub_08064198 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08064370
+mode = "thumb"
+note = "cvaos sub_08064370 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806447C
+mode = "thumb"
+note = "cvaos sub_0806447C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08064518
+mode = "thumb"
+note = "cvaos sub_08064518 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080650F8
+mode = "thumb"
+note = "cvaos sub_080650f8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065484
+mode = "thumb"
+note = "cvaos sub_08065484 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065600
+mode = "thumb"
+note = "cvaos sub_08065600 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080656BC
+mode = "thumb"
+note = "cvaos sub_080656BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080657B4
+mode = "thumb"
+note = "cvaos sub_080657b4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065800
+mode = "thumb"
+note = "cvaos sub_08065800 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065834
+mode = "thumb"
+note = "cvaos sub_08065834 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065858
+mode = "thumb"
+note = "cvaos sub_08065858 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080658AC
+mode = "thumb"
+note = "cvaos sub_080658AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806592C
+mode = "thumb"
+note = "cvaos sub_0806592C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080659A4
+mode = "thumb"
+note = "cvaos sub_080659a4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065A5C
+mode = "thumb"
+note = "cvaos sub_08065a5c (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065DB8
+mode = "thumb"
+note = "cvaos sub_08065db8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08065FE4
+mode = "thumb"
+note = "cvaos sub_08065FE4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08066094
+mode = "thumb"
+note = "cvaos sub_08066094 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08066308
+mode = "thumb"
+note = "cvaos sub_08066308 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08066648
+mode = "thumb"
+note = "cvaos sub_08066648 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806668C
+mode = "thumb"
+note = "cvaos sub_0806668C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080666D4
+mode = "thumb"
+note = "cvaos sub_080666d4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080667DC
+mode = "thumb"
+note = "cvaos sub_080667DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068340
+mode = "thumb"
+note = "cvaos sub_08068340 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068688
+mode = "thumb"
+note = "cvaos sub_08068688 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068788
+mode = "thumb"
+note = "cvaos sub_08068788 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068890
+mode = "thumb"
+note = "cvaos sub_08068890 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068938
+mode = "thumb"
+note = "cvaos sub_08068938 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068970
+mode = "thumb"
+note = "cvaos sub_08068970 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080689B0
+mode = "thumb"
+note = "cvaos sub_080689B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080689D4
+mode = "thumb"
+note = "cvaos sub_080689D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068A24
+mode = "thumb"
+note = "cvaos sub_08068A24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068A70
+mode = "thumb"
+note = "cvaos sub_08068A70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068AA0
+mode = "thumb"
+note = "cvaos sub_08068AA0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068AB4
+mode = "thumb"
+note = "cvaos sub_08068AB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068ABC
+mode = "thumb"
+note = "cvaos sub_08068ABC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068AC8
+mode = "thumb"
+note = "cvaos sub_08068AC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068B14
+mode = "thumb"
+note = "cvaos sub_08068B14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068B44
+mode = "thumb"
+note = "cvaos sub_08068B44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068B74
+mode = "thumb"
+note = "cvaos sub_08068B74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068BC0
+mode = "thumb"
+note = "cvaos sub_08068BC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068BF0
+mode = "thumb"
+note = "cvaos sub_08068BF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068C74
+mode = "thumb"
+note = "cvaos sub_08068C74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068CA8
+mode = "thumb"
+note = "cvaos sub_08068CA8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068CDC
+mode = "thumb"
+note = "cvaos sub_08068CDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068D3C
+mode = "thumb"
+note = "cvaos sub_08068D3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068DB0
+mode = "thumb"
+note = "cvaos sub_08068DB0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068E14
+mode = "thumb"
+note = "cvaos sub_08068E14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08068E7C
+mode = "thumb"
+note = "cvaos sub_08068E7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08069048
+mode = "thumb"
+note = "cvaos sub_08069048 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08069200
+mode = "thumb"
+note = "cvaos sub_08069200 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080695B4
+mode = "thumb"
+note = "cvaos sub_080695B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080696B0
+mode = "thumb"
+note = "cvaos sub_080696B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806A6C4
+mode = "thumb"
+note = "cvaos sub_0806A6C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806B29C
+mode = "thumb"
+note = "cvaos sub_0806B29C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806B3E8
+mode = "thumb"
+note = "cvaos sub_0806B3E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806BCC4
+mode = "thumb"
+note = "cvaos sub_0806BCC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806C720
+mode = "thumb"
+note = "cvaos sub_0806C720 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806CCB4
+mode = "thumb"
+note = "cvaos sub_0806CCB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806CE40
+mode = "thumb"
+note = "cvaos sub_0806CE40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806CE80
+mode = "thumb"
+note = "cvaos sub_0806CE80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806CEC0
+mode = "thumb"
+note = "cvaos sub_0806CEC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806CF94
+mode = "thumb"
+note = "cvaos sub_0806CF94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806D1D8
+mode = "thumb"
+note = "cvaos sub_0806D1D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806D20C
+mode = "thumb"
+note = "cvaos sub_0806D20C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806D298
+mode = "thumb"
+note = "cvaos sub_0806D298 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806D344
+mode = "thumb"
+note = "cvaos sub_0806D344 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806D35C
+mode = "thumb"
+note = "cvaos sub_0806D35C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806D76C
+mode = "thumb"
+note = "cvaos sub_0806D76C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806DABC
+mode = "thumb"
+note = "cvaos sub_0806DABC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806DB58
+mode = "thumb"
+note = "cvaos sub_0806DB58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806DBE0
+mode = "thumb"
+note = "cvaos sub_0806DBE0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806DD64
+mode = "thumb"
+note = "cvaos sub_0806DD64 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806DE04
+mode = "thumb"
+note = "cvaos sub_0806DE04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806DFC8
+mode = "thumb"
+note = "cvaos sub_0806DFC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E3B0
+mode = "thumb"
+note = "cvaos sub_0806E3B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E3F8
+mode = "thumb"
+note = "cvaos sub_0806E3F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E43C
+mode = "thumb"
+note = "cvaos sub_0806E43C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E59C
+mode = "thumb"
+note = "cvaos sub_0806E59C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E5DC
+mode = "thumb"
+note = "cvaos sub_0806E5DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E6B4
+mode = "thumb"
+note = "cvaos sub_0806E6B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E714
+mode = "thumb"
+note = "cvaos EnemyValkyrieCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E7A8
+mode = "thumb"
+note = "cvaos sub_0806E7A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806E8AC
+mode = "thumb"
+note = "cvaos sub_0806E8AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806EA8C
+mode = "thumb"
+note = "cvaos sub_0806EA8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806EB34
+mode = "thumb"
+note = "cvaos sub_0806EB34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806EBDC
+mode = "thumb"
+note = "cvaos sub_0806EBDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806ECA8
+mode = "thumb"
+note = "cvaos sub_0806ECA8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806ED00
+mode = "thumb"
+note = "cvaos EnemyValkyrieUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806EDB8
+mode = "thumb"
+note = "cvaos EnemyWerewolfUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806EEB4
+mode = "thumb"
+note = "cvaos sub_0806EEB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F024
+mode = "thumb"
+note = "cvaos sub_0806F024 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F41C
+mode = "thumb"
+note = "cvaos sub_0806F41C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F4B8
+mode = "thumb"
+note = "cvaos sub_0806F4B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F50C
+mode = "thumb"
+note = "cvaos sub_0806F50C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F5C8
+mode = "thumb"
+note = "cvaos sub_0806F5C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F678
+mode = "thumb"
+note = "cvaos sub_0806F678 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F6D4
+mode = "thumb"
+note = "cvaos sub_0806F6D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F71C
+mode = "thumb"
+note = "cvaos sub_0806F71C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F750
+mode = "thumb"
+note = "cvaos sub_0806F750 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F7A4
+mode = "thumb"
+note = "cvaos EnemyWerewolfCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0806F818
+mode = "thumb"
+note = "cvaos sub_0806F818 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08071904
+mode = "thumb"
+note = "cvaos EnemyMudmanUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080719F4
+mode = "thumb"
+note = "cvaos sub_080719F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08071BA4
+mode = "thumb"
+note = "cvaos sub_08071BA4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08071C30
+mode = "thumb"
+note = "cvaos sub_08071C30 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08071DBC
+mode = "thumb"
+note = "cvaos sub_08071DBC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08071F74
+mode = "thumb"
+note = "cvaos sub_08071F74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072038
+mode = "thumb"
+note = "cvaos sub_08072038 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072120
+mode = "thumb"
+note = "cvaos sub_08072120 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072434
+mode = "thumb"
+note = "cvaos sub_08072434 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807247C
+mode = "thumb"
+note = "cvaos sub_0807247C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072504
+mode = "thumb"
+note = "cvaos sub_08072504 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080725C0
+mode = "thumb"
+note = "cvaos sub_080725C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072608
+mode = "thumb"
+note = "cvaos sub_08072608 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072658
+mode = "thumb"
+note = "cvaos sub_08072658 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08072670
+mode = "thumb"
+note = "cvaos EnemyMudmanCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080726F0
+mode = "thumb"
+note = "cvaos sub_080726F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807273C
+mode = "thumb"
+note = "cvaos sub_0807273C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08078754
+mode = "thumb"
+note = "cvaos EnemyWerejaguarUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08078880
+mode = "thumb"
+note = "cvaos sub_08078880 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08078BB4
+mode = "thumb"
+note = "cvaos sub_08078BB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080791E8
+mode = "thumb"
+note = "cvaos sub_080791E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807931C
+mode = "thumb"
+note = "cvaos sub_0807931C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08079458
+mode = "thumb"
+note = "cvaos sub_08079458 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807968C
+mode = "thumb"
+note = "cvaos sub_0807968C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080796F0
+mode = "thumb"
+note = "cvaos EnemyWerejaguarCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807976C
+mode = "thumb"
+note = "cvaos EnemyWeretigerUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08079874
+mode = "thumb"
+note = "cvaos EnemyWeretigerCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807B47C
+mode = "thumb"
+note = "cvaos EnemyPersephoneUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807B5D0
+mode = "thumb"
+note = "cvaos EnemyPersephoneCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807B680
+mode = "thumb"
+note = "cvaos sub_0807B680 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807BA20
+mode = "thumb"
+note = "cvaos sub_0807BA20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807BD70
+mode = "thumb"
+note = "cvaos sub_0807BD70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807BDD0
+mode = "thumb"
+note = "cvaos sub_0807BDD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807BE60
+mode = "thumb"
+note = "cvaos sub_0807BE60 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807BF1C
+mode = "thumb"
+note = "cvaos sub_0807BF1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807BFEC
+mode = "thumb"
+note = "cvaos sub_0807BFEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C014
+mode = "thumb"
+note = "cvaos sub_0807C014 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C068
+mode = "thumb"
+note = "cvaos sub_0807C068 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C0A0
+mode = "thumb"
+note = "cvaos EnemyAluraUneCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C150
+mode = "thumb"
+note = "cvaos sub_0807C150 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C494
+mode = "thumb"
+note = "cvaos sub_0807C494 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C888
+mode = "thumb"
+note = "cvaos sub_0807C888 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C8FC
+mode = "thumb"
+note = "cvaos sub_0807C8FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807C9A4
+mode = "thumb"
+note = "cvaos sub_0807C9A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CAD4
+mode = "thumb"
+note = "cvaos sub_0807CAD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CC9C
+mode = "thumb"
+note = "cvaos sub_0807CC9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CDA8
+mode = "thumb"
+note = "cvaos sub_0807CDA8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CEF0
+mode = "thumb"
+note = "cvaos sub_0807CEF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CF20
+mode = "thumb"
+note = "cvaos sub_0807CF20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CF6C
+mode = "thumb"
+note = "cvaos sub_0807CF6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0807CF9C
+mode = "thumb"
+note = "cvaos EnemyAluraUneUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081AC8
+mode = "thumb"
+note = "cvaos EnemyIronGolemUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081AD4
+mode = "thumb"
+note = "cvaos EnemyIronGolemCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081AF8
+mode = "thumb"
+note = "cvaos EnemyFleshGolemUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081B04
+mode = "thumb"
+note = "cvaos EnemyFleshGolemCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081B10
+mode = "thumb"
+note = "cvaos EnemyHeadhunterUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081C10
+mode = "thumb"
+note = "cvaos EnemyHeadhunterCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08081EBC
+mode = "thumb"
+note = "cvaos sub_08081EBC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08082EA0
+mode = "thumb"
+note = "cvaos sub_08082EA0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08082FFC
+mode = "thumb"
+note = "cvaos sub_08082FFC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08083860
+mode = "thumb"
+note = "cvaos sub_08083860 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08083A40
+mode = "thumb"
+note = "cvaos sub_08083A40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08083AC4
+mode = "thumb"
+note = "cvaos sub_08083AC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08083C1C
+mode = "thumb"
+note = "cvaos sub_08083C1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08083EEC
+mode = "thumb"
+note = "cvaos sub_08083EEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08083FD0
+mode = "thumb"
+note = "cvaos sub_08083FD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08084760
+mode = "thumb"
+note = "cvaos sub_08084760 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808489C
+mode = "thumb"
+note = "cvaos sub_0808489C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08084B20
+mode = "thumb"
+note = "cvaos sub_08084B20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08084C7C
+mode = "thumb"
+note = "cvaos sub_08084C7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08084DB8
+mode = "thumb"
+note = "cvaos sub_08084DB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08084F14
+mode = "thumb"
+note = "cvaos sub_08084F14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080850A0
+mode = "thumb"
+note = "cvaos sub_080850A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085120
+mode = "thumb"
+note = "cvaos sub_08085120 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808524C
+mode = "thumb"
+note = "cvaos sub_0808524C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808538C
+mode = "thumb"
+note = "cvaos sub_0808538C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085464
+mode = "thumb"
+note = "cvaos sub_08085464 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808550C
+mode = "thumb"
+note = "cvaos sub_0808550C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080855C8
+mode = "thumb"
+note = "cvaos sub_080855C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085694
+mode = "thumb"
+note = "cvaos sub_08085694 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085734
+mode = "thumb"
+note = "cvaos sub_08085734 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808582C
+mode = "thumb"
+note = "cvaos sub_0808582C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080858B8
+mode = "thumb"
+note = "cvaos sub_080858B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808597C
+mode = "thumb"
+note = "cvaos sub_0808597C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085A48
+mode = "thumb"
+note = "cvaos sub_08085A48 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085BF0
+mode = "thumb"
+note = "cvaos sub_08085BF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085E48
+mode = "thumb"
+note = "cvaos sub_08085E48 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08085F8C
+mode = "thumb"
+note = "cvaos sub_08085F8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808605C
+mode = "thumb"
+note = "cvaos sub_0808605C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808609C
+mode = "thumb"
+note = "cvaos sub_0808609C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080860CC
+mode = "thumb"
+note = "cvaos sub_080860CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086144
+mode = "thumb"
+note = "cvaos sub_08086144 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086174
+mode = "thumb"
+note = "cvaos sub_08086174 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080861DC
+mode = "thumb"
+note = "cvaos sub_080861DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080862B0
+mode = "thumb"
+note = "cvaos sub_080862B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080862E0
+mode = "thumb"
+note = "cvaos sub_080862E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086310
+mode = "thumb"
+note = "cvaos sub_08086310 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808637C
+mode = "thumb"
+note = "cvaos sub_0808637C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080863AC
+mode = "thumb"
+note = "cvaos sub_080863AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086418
+mode = "thumb"
+note = "cvaos sub_08086418 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086458
+mode = "thumb"
+note = "cvaos sub_08086458 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080864A0
+mode = "thumb"
+note = "cvaos EnemyGargoyleCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086534
+mode = "thumb"
+note = "cvaos sub_08086534 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086878
+mode = "thumb"
+note = "cvaos sub_08086878 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086900
+mode = "thumb"
+note = "cvaos sub_08086900 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086964
+mode = "thumb"
+note = "cvaos sub_08086964 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086990
+mode = "thumb"
+note = "cvaos EnemyGargoyleUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080869F4
+mode = "thumb"
+note = "cvaos EnemyTritonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086AD4
+mode = "thumb"
+note = "cvaos EnemyTritonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086B78
+mode = "thumb"
+note = "cvaos sub_08086B78 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08086E98
+mode = "thumb"
+note = "cvaos sub_08086E98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087138
+mode = "thumb"
+note = "cvaos sub_08087138 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080871C0
+mode = "thumb"
+note = "cvaos sub_080871C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087318
+mode = "thumb"
+note = "cvaos sub_08087318 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080878C8
+mode = "thumb"
+note = "cvaos sub_080878C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080879E0
+mode = "thumb"
+note = "cvaos sub_080879E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087AD8
+mode = "thumb"
+note = "cvaos sub_08087AD8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087B84
+mode = "thumb"
+note = "cvaos sub_08087B84 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087C24
+mode = "thumb"
+note = "cvaos sub_08087C24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087C54
+mode = "thumb"
+note = "cvaos sub_08087C54 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087C84
+mode = "thumb"
+note = "cvaos sub_08087C84 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087C8C
+mode = "thumb"
+note = "cvaos sub_08087C8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087D24
+mode = "thumb"
+note = "cvaos sub_08087D24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087D70
+mode = "thumb"
+note = "cvaos sub_08087D70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08087D9C
+mode = "thumb"
+note = "cvaos sub_08087D9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808E94C
+mode = "thumb"
+note = "cvaos sub_0808E94C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808EC34
+mode = "thumb"
+note = "cvaos EnemyFinalGuardUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808EC40
+mode = "thumb"
+note = "cvaos EnemyFinalGuardCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808EC4C
+mode = "thumb"
+note = "cvaos EnemyShadowKnightUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808EC58
+mode = "thumb"
+note = "cvaos EnemyShadowKnightCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F1F4
+mode = "thumb"
+note = "cvaos EnemyDeadCrusaderUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F2D0
+mode = "thumb"
+note = "cvaos EnemyDeadCrusaderCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F364
+mode = "thumb"
+note = "cvaos sub_0808F364 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F6E8
+mode = "thumb"
+note = "cvaos sub_0808F6E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F848
+mode = "thumb"
+note = "cvaos sub_0808F848 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F8EC
+mode = "thumb"
+note = "cvaos sub_0808F8EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F938
+mode = "thumb"
+note = "cvaos sub_0808F938 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808F964
+mode = "thumb"
+note = "cvaos EnemyDevilUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808FA30
+mode = "thumb"
+note = "cvaos EnemyDevilCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0808FE10
+mode = "thumb"
+note = "cvaos sub_0808FE10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08090914
+mode = "thumb"
+note = "cvaos sub_08090914 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091204
+mode = "thumb"
+note = "cvaos sub_08091204 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091430
+mode = "thumb"
+note = "cvaos sub_08091430 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080914C4
+mode = "thumb"
+note = "cvaos sub_080914C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091624
+mode = "thumb"
+note = "cvaos sub_08091624 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809170C
+mode = "thumb"
+note = "cvaos sub_0809170C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080917B4
+mode = "thumb"
+note = "cvaos sub_080917B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091C50
+mode = "thumb"
+note = "cvaos sub_08091C50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091D54
+mode = "thumb"
+note = "cvaos sub_08091D54 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091E20
+mode = "thumb"
+note = "cvaos sub_08091E20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091ED8
+mode = "thumb"
+note = "cvaos sub_08091ED8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091EF8
+mode = "thumb"
+note = "cvaos sub_08091EF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091F20
+mode = "thumb"
+note = "cvaos sub_08091F20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091F70
+mode = "thumb"
+note = "cvaos sub_08091F70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091F80
+mode = "thumb"
+note = "cvaos sub_08091F80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091F9C
+mode = "thumb"
+note = "cvaos sub_08091F9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091FB8
+mode = "thumb"
+note = "cvaos sub_08091FB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08091FE8
+mode = "thumb"
+note = "cvaos sub_08091FE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092018
+mode = "thumb"
+note = "cvaos sub_08092018 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092048
+mode = "thumb"
+note = "cvaos sub_08092048 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092064
+mode = "thumb"
+note = "cvaos sub_08092064 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092090
+mode = "thumb"
+note = "cvaos sub_08092090 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080920D8
+mode = "thumb"
+note = "cvaos sub_080920D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809212C
+mode = "thumb"
+note = "cvaos EnemyFlameDemonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092138
+mode = "thumb"
+note = "cvaos EnemyFlameDemonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092144
+mode = "thumb"
+note = "cvaos EnemyArcDemonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092150
+mode = "thumb"
+note = "cvaos EnemyArcDemonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809215C
+mode = "thumb"
+note = "cvaos EnemyDemonLordUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08092168
+mode = "thumb"
+note = "cvaos EnemyDemonLordCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093714
+mode = "thumb"
+note = "cvaos EnemyMedusaHeadUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080938E8
+mode = "thumb"
+note = "cvaos EnemyMedusaHeadCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093A3C
+mode = "thumb"
+note = "cvaos sub_08093A3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093AE0
+mode = "thumb"
+note = "cvaos sub_08093AE0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093B68
+mode = "thumb"
+note = "cvaos sub_08093B68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093BCC
+mode = "thumb"
+note = "cvaos sub_08093BCC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093BF0
+mode = "thumb"
+note = "cvaos sub_08093BF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093C34
+mode = "thumb"
+note = "cvaos EnemySuccubusUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093D24
+mode = "thumb"
+note = "cvaos EnemySuccubusCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08093E04
+mode = "thumb"
+note = "cvaos sub_08093E04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08094238
+mode = "thumb"
+note = "cvaos sub_08094238 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08094620
+mode = "thumb"
+note = "cvaos sub_08094620 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080946C4
+mode = "thumb"
+note = "cvaos sub_080946C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08094710
+mode = "thumb"
+note = "cvaos sub_08094710 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08094750
+mode = "thumb"
+note = "cvaos EnemyLilithUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08094818
+mode = "thumb"
+note = "cvaos EnemyLilithCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080948DC
+mode = "thumb"
+note = "cvaos sub_080948DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08094D28
+mode = "thumb"
+note = "cvaos sub_08094D28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08095000
+mode = "thumb"
+note = "cvaos sub_08095000 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809508C
+mode = "thumb"
+note = "cvaos sub_0809508C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080951A0
+mode = "thumb"
+note = "cvaos sub_080951A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08095250
+mode = "thumb"
+note = "cvaos sub_08095250 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08095288
+mode = "thumb"
+note = "cvaos sub_08095288 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080952A0
+mode = "thumb"
+note = "cvaos sub_080952A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080952EC
+mode = "thumb"
+note = "cvaos sub_080952EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08098BC0
+mode = "thumb"
+note = "cvaos sub_08098BC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08098C08
+mode = "thumb"
+note = "cvaos sub_08098C08 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08098EEC
+mode = "thumb"
+note = "cvaos EnemyGiantSkeletonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08098EF8
+mode = "thumb"
+note = "cvaos EnemyGiantSkeletonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08098F04
+mode = "thumb"
+note = "cvaos EnemyMimicUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08098FBC
+mode = "thumb"
+note = "cvaos EnemyMimicCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080990D8
+mode = "thumb"
+note = "cvaos sub_080990D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809922C
+mode = "thumb"
+note = "cvaos sub_0809922C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080992C8
+mode = "thumb"
+note = "cvaos sub_080992C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809937C
+mode = "thumb"
+note = "cvaos sub_0809937C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080993EC
+mode = "thumb"
+note = "cvaos sub_080993EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099430
+mode = "thumb"
+note = "cvaos sub_08099430 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099480
+mode = "thumb"
+note = "cvaos sub_08099480 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080994B0
+mode = "thumb"
+note = "cvaos sub_080994B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099C5C
+mode = "thumb"
+note = "cvaos EnemyBiphronCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099CF0
+mode = "thumb"
+note = "cvaos sub_08099CF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099DB8
+mode = "thumb"
+note = "cvaos sub_08099DB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099ED8
+mode = "thumb"
+note = "cvaos sub_08099ED8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099F50
+mode = "thumb"
+note = "cvaos sub_08099F50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x08099FD0
+mode = "thumb"
+note = "cvaos sub_08099FD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A0DC
+mode = "thumb"
+note = "cvaos sub_0809A0DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A198
+mode = "thumb"
+note = "cvaos sub_0809A198 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A29C
+mode = "thumb"
+note = "cvaos sub_0809A29C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A310
+mode = "thumb"
+note = "cvaos sub_0809A310 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A340
+mode = "thumb"
+note = "cvaos sub_0809A340 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A3D8
+mode = "thumb"
+note = "cvaos sub_0809A3D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A424
+mode = "thumb"
+note = "cvaos sub_0809A424 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A450
+mode = "thumb"
+note = "cvaos EnemyBiphronUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A4AC
+mode = "thumb"
+note = "cvaos EnemyStolasUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809A6C0
+mode = "thumb"
+note = "cvaos EnemyStolasCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809AA48
+mode = "thumb"
+note = "cvaos sub_0809AA48 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809AF14
+mode = "thumb"
+note = "cvaos sub_0809AF14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809B478
+mode = "thumb"
+note = "cvaos sub_0809B478 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809B660
+mode = "thumb"
+note = "cvaos sub_0809B660 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809B6B0
+mode = "thumb"
+note = "cvaos sub_0809B6B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809B7F0
+mode = "thumb"
+note = "cvaos sub_0809B7F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809B928
+mode = "thumb"
+note = "cvaos sub_0809B928 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809B9D4
+mode = "thumb"
+note = "cvaos sub_0809B9D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809BD5C
+mode = "thumb"
+note = "cvaos sub_0809BD5C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809BE78
+mode = "thumb"
+note = "cvaos sub_0809BE78 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809BF7C
+mode = "thumb"
+note = "cvaos sub_0809BF7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C054
+mode = "thumb"
+note = "cvaos sub_0809C054 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C0C8
+mode = "thumb"
+note = "cvaos sub_0809C0C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C1A0
+mode = "thumb"
+note = "cvaos sub_0809C1A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C224
+mode = "thumb"
+note = "cvaos sub_0809C224 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C304
+mode = "thumb"
+note = "cvaos sub_0809C304 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C324
+mode = "thumb"
+note = "cvaos sub_0809C324 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C34C
+mode = "thumb"
+note = "cvaos sub_0809C34C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C38C
+mode = "thumb"
+note = "cvaos sub_0809C38C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C3A0
+mode = "thumb"
+note = "cvaos sub_0809C3A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C3BC
+mode = "thumb"
+note = "cvaos sub_0809C3BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C3D8
+mode = "thumb"
+note = "cvaos sub_0809C3D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C41C
+mode = "thumb"
+note = "cvaos sub_0809C41C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C488
+mode = "thumb"
+note = "cvaos sub_0809C488 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C4E4
+mode = "thumb"
+note = "cvaos sub_0809C4E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C530
+mode = "thumb"
+note = "cvaos sub_0809C530 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C534
+mode = "thumb"
+note = "cvaos sub_0809C534 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C564
+mode = "thumb"
+note = "cvaos sub_0809C564 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C5AC
+mode = "thumb"
+note = "cvaos sub_0809C5AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C5E8
+mode = "thumb"
+note = "cvaos EnemyLegionUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C6BC
+mode = "thumb"
+note = "cvaos EnemyLegionCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809C994
+mode = "thumb"
+note = "cvaos sub_0809C994 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809D138
+mode = "thumb"
+note = "cvaos sub_0809D138 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809D51C
+mode = "thumb"
+note = "cvaos sub_0809D51C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809DB00
+mode = "thumb"
+note = "cvaos sub_0809DB00 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809DE80
+mode = "thumb"
+note = "cvaos sub_0809DE80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809DF00
+mode = "thumb"
+note = "cvaos sub_0809DF00 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809DF7C
+mode = "thumb"
+note = "cvaos sub_0809DF7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809E0C0
+mode = "thumb"
+note = "cvaos sub_0809E0C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809E5A8
+mode = "thumb"
+note = "cvaos sub_0809E5A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809E888
+mode = "thumb"
+note = "cvaos sub_0809E888 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809EF48
+mode = "thumb"
+note = "cvaos sub_0809EF48 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F0D0
+mode = "thumb"
+note = "cvaos sub_0809F0D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F224
+mode = "thumb"
+note = "cvaos sub_0809F224 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F304
+mode = "thumb"
+note = "cvaos sub_0809F304 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F410
+mode = "thumb"
+note = "cvaos sub_0809F410 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F6E0
+mode = "thumb"
+note = "cvaos sub_0809F6E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F764
+mode = "thumb"
+note = "cvaos sub_0809F764 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809F854
+mode = "thumb"
+note = "cvaos sub_0809F854 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FC0C
+mode = "thumb"
+note = "cvaos sub_0809FC0C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FD9C
+mode = "thumb"
+note = "cvaos sub_0809FD9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FE4C
+mode = "thumb"
+note = "cvaos sub_0809FE4C (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FE78
+mode = "thumb"
+note = "cvaos sub_0809FE78 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FED0
+mode = "thumb"
+note = "cvaos sub_0809FED0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FF10
+mode = "thumb"
+note = "cvaos sub_0809FF10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FF44
+mode = "thumb"
+note = "cvaos sub_0809FF44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FF78
+mode = "thumb"
+note = "cvaos sub_0809FF78 (pointer-only)"
+
+[[extra_func]]
+addr = 0x0809FFEC
+mode = "thumb"
+note = "cvaos sub_0809FFEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0030
+mode = "thumb"
+note = "cvaos sub_080A0030 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A005C
+mode = "thumb"
+note = "cvaos sub_080A005C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A00AC
+mode = "thumb"
+note = "cvaos sub_080A00AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A00DC
+mode = "thumb"
+note = "cvaos EnemyKyomaDemonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A01B8
+mode = "thumb"
+note = "cvaos EnemyKyomaDemonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A02AC
+mode = "thumb"
+note = "cvaos sub_080A02AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A04B0
+mode = "thumb"
+note = "cvaos sub_080A04B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A05B4
+mode = "thumb"
+note = "cvaos sub_080A05B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0640
+mode = "thumb"
+note = "cvaos sub_080A0640 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0744
+mode = "thumb"
+note = "cvaos sub_080A0744 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0790
+mode = "thumb"
+note = "cvaos sub_080A0790 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A07D0
+mode = "thumb"
+note = "cvaos sub_080A07D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A07FC
+mode = "thumb"
+note = "cvaos EnemyGladiatorCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0A8C
+mode = "thumb"
+note = "cvaos sub_080A0A8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0D7C
+mode = "thumb"
+note = "cvaos sub_080A0D7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A0DEC
+mode = "thumb"
+note = "cvaos sub_080A0DEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1060
+mode = "thumb"
+note = "cvaos sub_080A1060 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A13D0
+mode = "thumb"
+note = "cvaos sub_080A13D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A15CC
+mode = "thumb"
+note = "cvaos sub_080A15CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1740
+mode = "thumb"
+note = "cvaos sub_080A1740 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A18C0
+mode = "thumb"
+note = "cvaos sub_080A18C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A19C4
+mode = "thumb"
+note = "cvaos sub_080A19C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1A50
+mode = "thumb"
+note = "cvaos sub_080A1A50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1B3C
+mode = "thumb"
+note = "cvaos sub_080A1B3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1B50
+mode = "thumb"
+note = "cvaos sub_080A1B50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1B80
+mode = "thumb"
+note = "cvaos sub_080A1B80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1B98
+mode = "thumb"
+note = "cvaos sub_080A1B98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1BEC
+mode = "thumb"
+note = "cvaos sub_080A1BEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1C50
+mode = "thumb"
+note = "cvaos sub_080A1C50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1C80
+mode = "thumb"
+note = "cvaos sub_080A1C80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1CC8
+mode = "thumb"
+note = "cvaos sub_080A1CC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1CF8
+mode = "thumb"
+note = "cvaos sub_080A1CF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1D64
+mode = "thumb"
+note = "cvaos EnemyGladiatorUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1E00
+mode = "thumb"
+note = "cvaos sub_080A1E00 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1E38
+mode = "thumb"
+note = "cvaos EnemyChaosCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A1FEC
+mode = "thumb"
+note = "cvaos sub_080A1FEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A20D0
+mode = "thumb"
+note = "cvaos sub_080A20D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A22A0
+mode = "thumb"
+note = "cvaos sub_080A22A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A2454
+mode = "thumb"
+note = "cvaos sub_080A2454 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A24D4
+mode = "thumb"
+note = "cvaos sub_080A24D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A25A4
+mode = "thumb"
+note = "cvaos sub_080A25A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A26BC
+mode = "thumb"
+note = "cvaos sub_080A26BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A27F8
+mode = "thumb"
+note = "cvaos sub_080A27F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A2910
+mode = "thumb"
+note = "cvaos sub_080A2910 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A2A4C
+mode = "thumb"
+note = "cvaos sub_080A2A4C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A2B90
+mode = "thumb"
+note = "cvaos sub_080A2B90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3104
+mode = "thumb"
+note = "cvaos sub_080A3104 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3178
+mode = "thumb"
+note = "cvaos sub_080A3178 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3210
+mode = "thumb"
+note = "cvaos sub_080A3210 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A32B0
+mode = "thumb"
+note = "cvaos sub_080A32B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A33B8
+mode = "thumb"
+note = "cvaos sub_080A33B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3504
+mode = "thumb"
+note = "cvaos sub_080A3504 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A35A0
+mode = "thumb"
+note = "cvaos sub_080A35A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3678
+mode = "thumb"
+note = "cvaos sub_080A3678 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A392C
+mode = "thumb"
+note = "cvaos sub_080A392C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A39DC
+mode = "thumb"
+note = "cvaos sub_080A39DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3B04
+mode = "thumb"
+note = "cvaos sub_080A3B04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3D40
+mode = "thumb"
+note = "cvaos sub_080A3D40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3E04
+mode = "thumb"
+note = "cvaos sub_080A3E04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A3F84
+mode = "thumb"
+note = "cvaos sub_080A3F84 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4010
+mode = "thumb"
+note = "cvaos sub_080A4010 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A40B4
+mode = "thumb"
+note = "cvaos sub_080A40B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4184
+mode = "thumb"
+note = "cvaos sub_080A4184 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4238
+mode = "thumb"
+note = "cvaos sub_080A4238 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4274
+mode = "thumb"
+note = "cvaos sub_080A4274 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A42A0
+mode = "thumb"
+note = "cvaos sub_080A42A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A42A8
+mode = "thumb"
+note = "cvaos sub_080A42A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A42D4
+mode = "thumb"
+note = "cvaos sub_080A42D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4340
+mode = "thumb"
+note = "cvaos EnemyChaosUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A43E4
+mode = "thumb"
+note = "cvaos sub_080A43E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4408
+mode = "thumb"
+note = "cvaos sub_080A4408 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4508
+mode = "thumb"
+note = "cvaos sub_080A4508 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4728
+mode = "thumb"
+note = "cvaos sub_080A4728 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A49E0
+mode = "thumb"
+note = "cvaos sub_080A49E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4C0C
+mode = "thumb"
+note = "cvaos sub_080A4C0C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4CE4
+mode = "thumb"
+note = "cvaos sub_080A4CE4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4D64
+mode = "thumb"
+note = "cvaos sub_080A4D64 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4E80
+mode = "thumb"
+note = "cvaos sub_080A4E80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A4FA0
+mode = "thumb"
+note = "cvaos sub_080A4FA0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A5048
+mode = "thumb"
+note = "cvaos sub_080A5048 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A51C0
+mode = "thumb"
+note = "cvaos sub_080A51C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A5270
+mode = "thumb"
+note = "cvaos sub_080A5270 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A537C
+mode = "thumb"
+note = "cvaos sub_080A537C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A55F0
+mode = "thumb"
+note = "cvaos sub_080A55F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A56CC
+mode = "thumb"
+note = "cvaos sub_080A56CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A57BC
+mode = "thumb"
+note = "cvaos sub_080A57BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A5A7C
+mode = "thumb"
+note = "cvaos sub_080A5A7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A62B8
+mode = "thumb"
+note = "cvaos sub_080A62B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A657C
+mode = "thumb"
+note = "cvaos sub_080A657C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A65C0
+mode = "thumb"
+note = "cvaos sub_080A65C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6724
+mode = "thumb"
+note = "cvaos sub_080A6724 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A67C8
+mode = "thumb"
+note = "cvaos sub_080A67C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A68B0
+mode = "thumb"
+note = "cvaos sub_080A68B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6B50
+mode = "thumb"
+note = "cvaos sub_080A6B50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6BE8
+mode = "thumb"
+note = "cvaos sub_080A6BE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6C7C
+mode = "thumb"
+note = "cvaos sub_080A6C7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6D88
+mode = "thumb"
+note = "cvaos sub_080A6D88 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6DEC
+mode = "thumb"
+note = "cvaos sub_080A6DEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6ED4
+mode = "thumb"
+note = "cvaos EnemyChaos2Update (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6F58
+mode = "thumb"
+note = "cvaos sub_080A6F58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6F68
+mode = "thumb"
+note = "cvaos sub_080A6F68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6F94
+mode = "thumb"
+note = "cvaos sub_080A6F94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6FC0
+mode = "thumb"
+note = "cvaos sub_080A6FC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A6FE4
+mode = "thumb"
+note = "cvaos sub_080A6FE4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7044
+mode = "thumb"
+note = "cvaos sub_080A7044 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7070
+mode = "thumb"
+note = "cvaos sub_080A7070 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A709C
+mode = "thumb"
+note = "cvaos sub_080A709C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A70CC
+mode = "thumb"
+note = "cvaos sub_080A70CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A70F0
+mode = "thumb"
+note = "cvaos sub_080A70F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A712C
+mode = "thumb"
+note = "cvaos EnemyChaos2Create (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A71B0
+mode = "thumb"
+note = "cvaos sub_080A71B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A71B4
+mode = "thumb"
+note = "cvaos EnemyErinysUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A71C0
+mode = "thumb"
+note = "cvaos EnemyErinysCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A71CC
+mode = "thumb"
+note = "cvaos EnemyTsuchinokoCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7294
+mode = "thumb"
+note = "cvaos sub_080A7294 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7534
+mode = "thumb"
+note = "cvaos sub_080A7534 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A75B0
+mode = "thumb"
+note = "cvaos sub_080A75B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A76E0
+mode = "thumb"
+note = "cvaos sub_080A76E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A776C
+mode = "thumb"
+note = "cvaos sub_080A776C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A785C
+mode = "thumb"
+note = "cvaos sub_080A785C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A78A4
+mode = "thumb"
+note = "cvaos sub_080A78A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A79D8
+mode = "thumb"
+note = "cvaos sub_080A79D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7A18
+mode = "thumb"
+note = "cvaos sub_080A7A18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7A54
+mode = "thumb"
+note = "cvaos sub_080A7A54 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7A90
+mode = "thumb"
+note = "cvaos sub_080A7A90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7AAC
+mode = "thumb"
+note = "cvaos sub_080A7AAC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7ADC
+mode = "thumb"
+note = "cvaos sub_080A7ADC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7B28
+mode = "thumb"
+note = "cvaos sub_080A7B28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7B54
+mode = "thumb"
+note = "cvaos EnemyTsuchinokoUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7BD0
+mode = "thumb"
+note = "cvaos EnemySkyFishUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7C80
+mode = "thumb"
+note = "cvaos EnemySkyFishCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7D58
+mode = "thumb"
+note = "cvaos sub_080A7D58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7F08
+mode = "thumb"
+note = "cvaos sub_080A7F08 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A7FB8
+mode = "thumb"
+note = "cvaos sub_080A7FB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A8040
+mode = "thumb"
+note = "cvaos sub_080A8040 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A80F8
+mode = "thumb"
+note = "cvaos sub_080A80F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A8194
+mode = "thumb"
+note = "cvaos sub_080A8194 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A81E0
+mode = "thumb"
+note = "cvaos sub_080A81E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A820C
+mode = "thumb"
+note = "cvaos EnemyGremlinUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A8218
+mode = "thumb"
+note = "cvaos EnemyGremlinCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A8224
+mode = "thumb"
+note = "cvaos EnemyBigGolemUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A8328
+mode = "thumb"
+note = "cvaos EnemyBigGolemCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080A89F8
+mode = "thumb"
+note = "cvaos sub_080A89F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AA7A8
+mode = "thumb"
+note = "cvaos sub_080AA7A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ABFA4
+mode = "thumb"
+note = "cvaos sub_080ABFA4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC014
+mode = "thumb"
+note = "cvaos sub_080AC014 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC298
+mode = "thumb"
+note = "cvaos sub_080AC298 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC314
+mode = "thumb"
+note = "cvaos sub_080AC314 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC468
+mode = "thumb"
+note = "cvaos sub_080AC468 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC5B0
+mode = "thumb"
+note = "cvaos sub_080AC5B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC65C
+mode = "thumb"
+note = "cvaos sub_080AC65C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AC6E8
+mode = "thumb"
+note = "cvaos sub_080AC6E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACDD0
+mode = "thumb"
+note = "cvaos sub_080ACDD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACEC4
+mode = "thumb"
+note = "cvaos sub_080ACEC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACF00
+mode = "thumb"
+note = "cvaos sub_080ACF00 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACF10
+mode = "thumb"
+note = "cvaos sub_080ACF10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACF30
+mode = "thumb"
+note = "cvaos sub_080ACF30 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACF58
+mode = "thumb"
+note = "cvaos sub_080ACF58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACF6C
+mode = "thumb"
+note = "cvaos sub_080ACF6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACFA0
+mode = "thumb"
+note = "cvaos sub_080ACFA0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACFD4
+mode = "thumb"
+note = "cvaos sub_080ACFD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ACFF0
+mode = "thumb"
+note = "cvaos sub_080ACFF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD00C
+mode = "thumb"
+note = "cvaos sub_080AD00C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD0B8
+mode = "thumb"
+note = "cvaos sub_080AD0B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD0F8
+mode = "thumb"
+note = "cvaos sub_080AD0F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD124
+mode = "thumb"
+note = "cvaos sub_080AD124 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD1D0
+mode = "thumb"
+note = "cvaos sub_080AD1D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD234
+mode = "thumb"
+note = "cvaos sub_080AD234 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD260
+mode = "thumb"
+note = "cvaos sub_080AD260 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD748
+mode = "thumb"
+note = "cvaos sub_080AD748 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD7F0
+mode = "thumb"
+note = "cvaos sub_080AD7F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AD9FC
+mode = "thumb"
+note = "cvaos sub_080AD9FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ADB0C
+mode = "thumb"
+note = "cvaos sub_080ADB0C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ADB94
+mode = "thumb"
+note = "cvaos sub_080ADB94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080ADC2C
+mode = "thumb"
+note = "cvaos sub_080ADC2C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE008
+mode = "thumb"
+note = "cvaos sub_080AE008 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE0E0
+mode = "thumb"
+note = "cvaos sub_080AE0E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE334
+mode = "thumb"
+note = "cvaos sub_080AE334 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE360
+mode = "thumb"
+note = "cvaos EnemyGiantWormCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE36C
+mode = "thumb"
+note = "cvaos EnemyGiantWormUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE378
+mode = "thumb"
+note = "cvaos EnemyPoisonWormCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE384
+mode = "thumb"
+note = "cvaos EnemyPoisonWormUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE390
+mode = "thumb"
+note = "cvaos sub_080AE390 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE3CC
+mode = "thumb"
+note = "cvaos sub_080AE3CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE3FC
+mode = "thumb"
+note = "cvaos sub_080AE3FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE4BC
+mode = "thumb"
+note = "cvaos sub_080AE4BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE554
+mode = "thumb"
+note = "cvaos sub_080AE554 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE650
+mode = "thumb"
+note = "cvaos sub_080AE650 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE78C
+mode = "thumb"
+note = "cvaos sub_080AE78C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE7E4
+mode = "thumb"
+note = "cvaos sub_080AE7E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AE96C
+mode = "thumb"
+note = "cvaos sub_080AE96C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AEAAC
+mode = "thumb"
+note = "cvaos EnemyDryadCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AEB50
+mode = "thumb"
+note = "cvaos sub_080AEB50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AEB80
+mode = "thumb"
+note = "cvaos sub_080AEB80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080AEB8C
+mode = "thumb"
+note = "cvaos EnemyDryadUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B0D44
+mode = "thumb"
+note = "cvaos EnemyRedMinotaurCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B0D50
+mode = "thumb"
+note = "cvaos EnemyRedMinotaurUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B1428
+mode = "thumb"
+note = "cvaos sub_080B1428 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B14B4
+mode = "thumb"
+note = "cvaos sub_080B14B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B15EC
+mode = "thumb"
+note = "cvaos sub_080B15EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B1678
+mode = "thumb"
+note = "cvaos sub_080B1678 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B1F14
+mode = "thumb"
+note = "cvaos sub_080B1F14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B205C
+mode = "thumb"
+note = "cvaos sub_080B205C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2148
+mode = "thumb"
+note = "cvaos sub_080B2148 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2228
+mode = "thumb"
+note = "cvaos EnemyDiscArmorCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B22D4
+mode = "thumb"
+note = "cvaos EnemyDiscArmorUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2370
+mode = "thumb"
+note = "cvaos sub_080B2370 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B23C4
+mode = "thumb"
+note = "cvaos sub_080B23C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B240C
+mode = "thumb"
+note = "cvaos sub_080B240C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B243C
+mode = "thumb"
+note = "cvaos sub_080B243C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2A80
+mode = "thumb"
+note = "cvaos sub_080B2A80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2DB8
+mode = "thumb"
+note = "cvaos EnemyBomberArmorCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2F64
+mode = "thumb"
+note = "cvaos sub_080B2F64 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B2FC4
+mode = "thumb"
+note = "cvaos sub_080B2FC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B3040
+mode = "thumb"
+note = "cvaos EnemyBomberArmorUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B3F34
+mode = "thumb"
+note = "cvaos EnemyFishHeadCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B3F40
+mode = "thumb"
+note = "cvaos EnemyFishHeadUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B3F4C
+mode = "thumb"
+note = "cvaos sub_080B3F4C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B3FC4
+mode = "thumb"
+note = "cvaos sub_080B3FC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4048
+mode = "thumb"
+note = "cvaos sub_080B4048 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4114
+mode = "thumb"
+note = "cvaos sub_080B4114 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B41E0
+mode = "thumb"
+note = "cvaos sub_080B41E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4370
+mode = "thumb"
+note = "cvaos sub_080B4370 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B44C4
+mode = "thumb"
+note = "cvaos sub_080B44C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B45C0
+mode = "thumb"
+note = "cvaos sub_080B45C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4640
+mode = "thumb"
+note = "cvaos sub_080B4640 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B46FC
+mode = "thumb"
+note = "cvaos sub_080B46FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4780
+mode = "thumb"
+note = "cvaos sub_080B4780 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4850
+mode = "thumb"
+note = "cvaos sub_080B4850 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4A28
+mode = "thumb"
+note = "cvaos sub_080B4A28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4C7C
+mode = "thumb"
+note = "cvaos sub_080B4C7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B4FB0
+mode = "thumb"
+note = "cvaos sub_080B4FB0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5094
+mode = "thumb"
+note = "cvaos sub_080B5094 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5224
+mode = "thumb"
+note = "cvaos sub_080B5224 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B53F8
+mode = "thumb"
+note = "cvaos sub_080B53F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B569C
+mode = "thumb"
+note = "cvaos sub_080B569C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B577C
+mode = "thumb"
+note = "cvaos sub_080B577C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5860
+mode = "thumb"
+note = "cvaos sub_080B5860 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B594C
+mode = "thumb"
+note = "cvaos sub_080B594C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5C38
+mode = "thumb"
+note = "cvaos EnemyBaloreCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5DC0
+mode = "thumb"
+note = "cvaos EnemyBaloreUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5E9C
+mode = "thumb"
+note = "cvaos sub_080B5E9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B5F1C
+mode = "thumb"
+note = "cvaos sub_080B5F1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B60EC
+mode = "thumb"
+note = "cvaos sub_080B60EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6298
+mode = "thumb"
+note = "cvaos sub_080B6298 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6524
+mode = "thumb"
+note = "cvaos sub_080B6524 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B67A8
+mode = "thumb"
+note = "cvaos sub_080B67A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6880
+mode = "thumb"
+note = "cvaos sub_080B6880 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6AE8
+mode = "thumb"
+note = "cvaos sub_080B6AE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6B3C
+mode = "thumb"
+note = "cvaos sub_080B6B3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6B68
+mode = "thumb"
+note = "cvaos sub_080B6B68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6B80
+mode = "thumb"
+note = "cvaos sub_080B6B80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6BF4
+mode = "thumb"
+note = "cvaos sub_080B6BF4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6C3C
+mode = "thumb"
+note = "cvaos sub_080B6C3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6D68
+mode = "thumb"
+note = "cvaos sub_080B6D68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6DEC
+mode = "thumb"
+note = "cvaos sub_080B6DEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B6FB8
+mode = "thumb"
+note = "cvaos sub_080B6FB8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B70B4
+mode = "thumb"
+note = "cvaos sub_080B70B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B712C
+mode = "thumb"
+note = "cvaos EnemyChronomageCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B71F8
+mode = "thumb"
+note = "cvaos EnemyChronomageUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B72B8
+mode = "thumb"
+note = "cvaos sub_080B72B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B72F8
+mode = "thumb"
+note = "cvaos sub_080B72F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B747C
+mode = "thumb"
+note = "cvaos sub_080B747C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7594
+mode = "thumb"
+note = "cvaos EnemyDeadWarriorCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7644
+mode = "thumb"
+note = "cvaos sub_080B7644 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7684
+mode = "thumb"
+note = "cvaos EnemyDeadWarriorUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B76E4
+mode = "thumb"
+note = "cvaos sub_080B76E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7780
+mode = "thumb"
+note = "cvaos sub_080B7780 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7988
+mode = "thumb"
+note = "cvaos sub_080B7988 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7A34
+mode = "thumb"
+note = "cvaos sub_080B7A34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7AEC
+mode = "thumb"
+note = "cvaos sub_080B7AEC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7BC8
+mode = "thumb"
+note = "cvaos sub_080B7BC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7D90
+mode = "thumb"
+note = "cvaos sub_080B7D90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7E80
+mode = "thumb"
+note = "cvaos sub_080B7E80 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B7F40
+mode = "thumb"
+note = "cvaos sub_080B7F40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8004
+mode = "thumb"
+note = "cvaos sub_080B8004 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8044
+mode = "thumb"
+note = "cvaos EnemySkullMillioneCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8060
+mode = "thumb"
+note = "cvaos EnemySkullMillioneUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B806C
+mode = "thumb"
+note = "cvaos EnemyCagnazzoCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8088
+mode = "thumb"
+note = "cvaos EnemyCagnazzoUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8094
+mode = "thumb"
+note = "cvaos EnemyLubicantCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B80B0
+mode = "thumb"
+note = "cvaos EnemyLubicantUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B80BC
+mode = "thumb"
+note = "cvaos sub_080B80BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8240
+mode = "thumb"
+note = "cvaos sub_080B8240 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B839C
+mode = "thumb"
+note = "cvaos EnemyNightmareCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B84B4
+mode = "thumb"
+note = "cvaos EnemyNightmareUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B85E8
+mode = "thumb"
+note = "cvaos sub_080B85E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8628
+mode = "thumb"
+note = "cvaos sub_080B8628 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8E14
+mode = "thumb"
+note = "cvaos sub_080B8E14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8ECC
+mode = "thumb"
+note = "cvaos sub_080B8ECC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B8FD0
+mode = "thumb"
+note = "cvaos sub_080B8FD0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9074
+mode = "thumb"
+note = "cvaos sub_080B9074 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B911C
+mode = "thumb"
+note = "cvaos sub_080B911C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B93D8
+mode = "thumb"
+note = "cvaos sub_080B93D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B94E4
+mode = "thumb"
+note = "cvaos sub_080B94E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9560
+mode = "thumb"
+note = "cvaos sub_080B9560 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9614
+mode = "thumb"
+note = "cvaos sub_080B9614 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B96DC
+mode = "thumb"
+note = "cvaos sub_080B96DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9B20
+mode = "thumb"
+note = "cvaos sub_080B9B20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9CF8
+mode = "thumb"
+note = "cvaos sub_080B9CF8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9D90
+mode = "thumb"
+note = "cvaos EnemyWitchCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9E2C
+mode = "thumb"
+note = "cvaos EnemyWitchUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9F2C
+mode = "thumb"
+note = "cvaos sub_080B9F2C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9F90
+mode = "thumb"
+note = "cvaos sub_080B9F90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080B9FC8
+mode = "thumb"
+note = "cvaos sub_080B9FC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BA0A4
+mode = "thumb"
+note = "cvaos sub_080BA0A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BA11C
+mode = "thumb"
+note = "cvaos sub_080BA11C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BA280
+mode = "thumb"
+note = "cvaos sub_080BA280 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BA37C
+mode = "thumb"
+note = "cvaos sub_080BA37C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BA788
+mode = "thumb"
+note = "cvaos sub_080BA788 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BAAC0
+mode = "thumb"
+note = "cvaos sub_080BAAC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BABD4
+mode = "thumb"
+note = "cvaos sub_080BABD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BAC3C
+mode = "thumb"
+note = "cvaos EnemyManEaterCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BAD68
+mode = "thumb"
+note = "cvaos EnemyManEaterUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB014
+mode = "thumb"
+note = "cvaos sub_080BB014 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB04C
+mode = "thumb"
+note = "cvaos sub_080BB04C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB054
+mode = "thumb"
+note = "cvaos sub_080BB054 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB0F0
+mode = "thumb"
+note = "cvaos sub_080BB0F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB2D4
+mode = "thumb"
+note = "cvaos sub_080BB2D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB518
+mode = "thumb"
+note = "cvaos sub_080BB518 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB664
+mode = "thumb"
+note = "cvaos sub_080BB664 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB70C
+mode = "thumb"
+note = "cvaos EnemyKillerMantleCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB7E4
+mode = "thumb"
+note = "cvaos sub_080BB7E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB824
+mode = "thumb"
+note = "cvaos EnemyKillerMantleUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB8B0
+mode = "thumb"
+note = "cvaos sub_080BB8B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BB924
+mode = "thumb"
+note = "cvaos sub_080BB924 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BBAC4
+mode = "thumb"
+note = "cvaos sub_080BBAC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BBCC4
+mode = "thumb"
+note = "cvaos sub_080BBCC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BBD90
+mode = "thumb"
+note = "cvaos sub_080BBD90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BBEE4
+mode = "thumb"
+note = "cvaos sub_080BBEE4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BBFF0
+mode = "thumb"
+note = "cvaos sub_080BBFF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC0B4
+mode = "thumb"
+note = "cvaos sub_080BC0B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC0F4
+mode = "thumb"
+note = "cvaos sub_080BC0F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC128
+mode = "thumb"
+note = "cvaos sub_080BC128 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC158
+mode = "thumb"
+note = "cvaos EnemyCockatriceCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC164
+mode = "thumb"
+note = "cvaos EnemyCockatriceUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC1F8
+mode = "thumb"
+note = "cvaos EnemyBasiliskCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC204
+mode = "thumb"
+note = "cvaos EnemyBasiliskUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC298
+mode = "thumb"
+note = "cvaos sub_080BC298 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC390
+mode = "thumb"
+note = "cvaos sub_080BC390 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BC82C
+mode = "thumb"
+note = "cvaos sub_080BC82C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BCECC
+mode = "thumb"
+note = "cvaos sub_080BCECC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BCFC8
+mode = "thumb"
+note = "cvaos sub_080BCFC8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BD094
+mode = "thumb"
+note = "cvaos sub_080BD094 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BD20C
+mode = "thumb"
+note = "cvaos sub_080BD20C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BD2D0
+mode = "thumb"
+note = "cvaos sub_080BD2D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BD358
+mode = "thumb"
+note = "cvaos sub_080BD358 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BDAF0
+mode = "thumb"
+note = "cvaos sub_080BDAF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BDD94
+mode = "thumb"
+note = "cvaos sub_080BDD94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BDFC4
+mode = "thumb"
+note = "cvaos sub_080BDFC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BE218
+mode = "thumb"
+note = "cvaos sub_080BE218 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BE414
+mode = "thumb"
+note = "cvaos sub_080BE414 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BE608
+mode = "thumb"
+note = "cvaos sub_080BE608 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BE984
+mode = "thumb"
+note = "cvaos sub_080BE984 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BEB50
+mode = "thumb"
+note = "cvaos sub_080BEB50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BEC84
+mode = "thumb"
+note = "cvaos sub_080BEC84 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BEF04
+mode = "thumb"
+note = "cvaos sub_080BEF04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF108
+mode = "thumb"
+note = "cvaos sub_080BF108 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF178
+mode = "thumb"
+note = "cvaos sub_080BF178 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF2E8
+mode = "thumb"
+note = "cvaos EnemyDeathCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF4AC
+mode = "thumb"
+note = "cvaos sub_080BF4AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF504
+mode = "thumb"
+note = "cvaos sub_080BF504 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF540
+mode = "thumb"
+note = "cvaos sub_080BF540 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF548
+mode = "thumb"
+note = "cvaos sub_080BF548 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF578
+mode = "thumb"
+note = "cvaos sub_080BF578 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF5A8
+mode = "thumb"
+note = "cvaos sub_080BF5A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BF5FC
+mode = "thumb"
+note = "cvaos EnemyDeathUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BFF7C
+mode = "thumb"
+note = "cvaos sub_080BFF7C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080BFFF0
+mode = "thumb"
+note = "cvaos sub_080BFFF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C0250
+mode = "thumb"
+note = "cvaos sub_080C0250 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C0324
+mode = "thumb"
+note = "cvaos EnemyKickerSkeletonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C03D0
+mode = "thumb"
+note = "cvaos EnemyKickerSkeletonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C0478
+mode = "thumb"
+note = "cvaos sub_080C0478 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C04C8
+mode = "thumb"
+note = "cvaos sub_080C04C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C05D8
+mode = "thumb"
+note = "cvaos sub_080C05D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C0630
+mode = "thumb"
+note = "cvaos sub_080C0630 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C06A8
+mode = "thumb"
+note = "cvaos sub_080C06A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C0A1C
+mode = "thumb"
+note = "cvaos sub_080C0A1C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C0F14
+mode = "thumb"
+note = "cvaos sub_080C0F14 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C10BC
+mode = "thumb"
+note = "cvaos sub_080C10BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C11C0
+mode = "thumb"
+note = "cvaos EnemySlimeCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1348
+mode = "thumb"
+note = "cvaos EnemySlimeUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C13DC
+mode = "thumb"
+note = "cvaos sub_080C13DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C140C
+mode = "thumb"
+note = "cvaos sub_080C140C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1454
+mode = "thumb"
+note = "cvaos sub_080C1454 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1490
+mode = "thumb"
+note = "cvaos EnemyAltairCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C15C8
+mode = "thumb"
+note = "cvaos EnemyAltairUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1694
+mode = "thumb"
+note = "cvaos sub_080C1694 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1898
+mode = "thumb"
+note = "cvaos sub_080C1898 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1940
+mode = "thumb"
+note = "cvaos sub_080C1940 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C19E0
+mode = "thumb"
+note = "cvaos sub_080C19E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1A64
+mode = "thumb"
+note = "cvaos sub_080C1A64 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1B54
+mode = "thumb"
+note = "cvaos sub_080C1B54 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1C54
+mode = "thumb"
+note = "cvaos sub_080C1C54 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1CDC
+mode = "thumb"
+note = "cvaos sub_080C1CDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1D0C
+mode = "thumb"
+note = "cvaos sub_080C1D0C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1D38
+mode = "thumb"
+note = "cvaos sub_080C1D38 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1D70
+mode = "thumb"
+note = "cvaos sub_080C1D70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1D88
+mode = "thumb"
+note = "cvaos sub_080C1D88 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C1DF0
+mode = "thumb"
+note = "cvaos sub_080C1DF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C24AC
+mode = "thumb"
+note = "cvaos EnemyRipperCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2558
+mode = "thumb"
+note = "cvaos EnemyRipperUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C25F8
+mode = "thumb"
+note = "cvaos sub_080C25F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2A18
+mode = "thumb"
+note = "cvaos sub_080C2A18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2ABC
+mode = "thumb"
+note = "cvaos sub_080C2ABC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2B74
+mode = "thumb"
+note = "cvaos sub_080C2B74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2D20
+mode = "thumb"
+note = "cvaos sub_080C2D20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2D70
+mode = "thumb"
+note = "cvaos sub_080C2D70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C2DC4
+mode = "thumb"
+note = "cvaos sub_080C2DC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C305C
+mode = "thumb"
+note = "cvaos sub_080C305C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C3FA8
+mode = "thumb"
+note = "cvaos sub_080C3FA8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C46EC
+mode = "thumb"
+note = "cvaos EnemyImpCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C4768
+mode = "thumb"
+note = "cvaos sub_080C4768 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C47F8
+mode = "thumb"
+note = "cvaos EnemyImpUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C48B4
+mode = "thumb"
+note = "cvaos sub_080C48B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C4B88
+mode = "thumb"
+note = "cvaos sub_080C4B88 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C4D34
+mode = "thumb"
+note = "cvaos sub_080C4D34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C4ED4
+mode = "thumb"
+note = "cvaos sub_080C4ED4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C4F8C
+mode = "thumb"
+note = "cvaos sub_080C4F8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5010
+mode = "thumb"
+note = "cvaos sub_080C5010 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C50EC
+mode = "thumb"
+note = "cvaos sub_080C50EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5200
+mode = "thumb"
+note = "cvaos sub_080C5200 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5220
+mode = "thumb"
+note = "cvaos sub_080C5220 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5250
+mode = "thumb"
+note = "cvaos sub_080C5250 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C52A4
+mode = "thumb"
+note = "cvaos sub_080C52A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C52CC
+mode = "thumb"
+note = "cvaos sub_080C52CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5BDC
+mode = "thumb"
+note = "cvaos EnemyUkobackCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5C58
+mode = "thumb"
+note = "cvaos sub_080C5C58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5CE8
+mode = "thumb"
+note = "cvaos sub_080C5CE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5F10
+mode = "thumb"
+note = "cvaos sub_080C5F10 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C5FA0
+mode = "thumb"
+note = "cvaos sub_080C5FA0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C610C
+mode = "thumb"
+note = "cvaos sub_080C610C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C61F4
+mode = "thumb"
+note = "cvaos sub_080C61F4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C6310
+mode = "thumb"
+note = "cvaos sub_080C6310 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C639C
+mode = "thumb"
+note = "cvaos sub_080C639C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C6480
+mode = "thumb"
+note = "cvaos EnemyUkobackUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C64E8
+mode = "thumb"
+note = "cvaos sub_080C64E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C6510
+mode = "thumb"
+note = "cvaos sub_080C6510 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C653C
+mode = "thumb"
+note = "cvaos sub_080C653C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C6590
+mode = "thumb"
+note = "cvaos sub_080C6590 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C65C8
+mode = "thumb"
+note = "cvaos sub_080C65C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C6614
+mode = "thumb"
+note = "cvaos sub_080C6614 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C6624
+mode = "thumb"
+note = "cvaos sub_080C6624 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C799C
+mode = "thumb"
+note = "cvaos sub_080C799C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C89B0
+mode = "thumb"
+note = "cvaos EnemyLightningDollCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C8A18
+mode = "thumb"
+note = "cvaos sub_080C8A18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C8A9C
+mode = "thumb"
+note = "cvaos EnemyLightningDollUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C8B3C
+mode = "thumb"
+note = "cvaos sub_080C8B3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C8FBC
+mode = "thumb"
+note = "cvaos sub_080C8FBC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9058
+mode = "thumb"
+note = "cvaos sub_080C9058 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9108
+mode = "thumb"
+note = "cvaos sub_080C9108 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9198
+mode = "thumb"
+note = "cvaos sub_080C9198 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9284
+mode = "thumb"
+note = "cvaos sub_080C9284 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9630
+mode = "thumb"
+note = "cvaos sub_080C9630 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9788
+mode = "thumb"
+note = "cvaos sub_080C9788 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9938
+mode = "thumb"
+note = "cvaos sub_080C9938 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C997C
+mode = "thumb"
+note = "cvaos sub_080C997C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C99E4
+mode = "thumb"
+note = "cvaos sub_080C99E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080C9A24
+mode = "thumb"
+note = "cvaos sub_080C9A24 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA04C
+mode = "thumb"
+note = "cvaos EnemyRedCrowCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA0D4
+mode = "thumb"
+note = "cvaos sub_080CA0D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA308
+mode = "thumb"
+note = "cvaos sub_080CA308 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA3CC
+mode = "thumb"
+note = "cvaos sub_080CA3CC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA474
+mode = "thumb"
+note = "cvaos sub_080CA474 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA544
+mode = "thumb"
+note = "cvaos EnemyRedCrowUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA59C
+mode = "thumb"
+note = "cvaos sub_080CA59C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA5D0
+mode = "thumb"
+note = "cvaos sub_080CA5D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA5EC
+mode = "thumb"
+note = "cvaos EnemyBeamSkeletonCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA6E4
+mode = "thumb"
+note = "cvaos EnemyBeamSkeletonUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA770
+mode = "thumb"
+note = "cvaos sub_080CA770 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA884
+mode = "thumb"
+note = "cvaos sub_080CA884 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CA9E0
+mode = "thumb"
+note = "cvaos sub_080CA9E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CAA2C
+mode = "thumb"
+note = "cvaos sub_080CAA2C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CAC34
+mode = "thumb"
+note = "cvaos sub_080CAC34 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CAE74
+mode = "thumb"
+note = "cvaos sub_080CAE74 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB0D0
+mode = "thumb"
+note = "cvaos sub_080CB0D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB144
+mode = "thumb"
+note = "cvaos sub_080CB144 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB1B4
+mode = "thumb"
+note = "cvaos sub_080CB1B4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB320
+mode = "thumb"
+note = "cvaos sub_080CB320 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB4C0
+mode = "thumb"
+note = "cvaos sub_080CB4C0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB4F0
+mode = "thumb"
+note = "cvaos sub_080CB4F0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB518
+mode = "thumb"
+note = "cvaos EnemyNeedlesCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB5E0
+mode = "thumb"
+note = "cvaos sub_080CB5E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB6BC
+mode = "thumb"
+note = "cvaos sub_080CB6BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB7C8
+mode = "thumb"
+note = "cvaos sub_080CB7C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB854
+mode = "thumb"
+note = "cvaos EnemyNeedlesUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB894
+mode = "thumb"
+note = "cvaos sub_080CB894 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB8FC
+mode = "thumb"
+note = "cvaos sub_080CB8FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CB930
+mode = "thumb"
+note = "cvaos sub_080CB930 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CC624
+mode = "thumb"
+note = "cvaos EnemyBaelCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CC744
+mode = "thumb"
+note = "cvaos sub_080CC744 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CC800
+mode = "thumb"
+note = "cvaos sub_080CC800 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CCB68
+mode = "thumb"
+note = "cvaos sub_080CCB68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CCDDC
+mode = "thumb"
+note = "cvaos sub_080CCDDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD0B0
+mode = "thumb"
+note = "cvaos sub_080CD0B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD144
+mode = "thumb"
+note = "cvaos sub_080CD144 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD2D0
+mode = "thumb"
+note = "cvaos EnemyBaelUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD348
+mode = "thumb"
+note = "cvaos sub_080CD348 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD378
+mode = "thumb"
+note = "cvaos sub_080CD378 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD3AC
+mode = "thumb"
+note = "cvaos sub_080CD3AC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD404
+mode = "thumb"
+note = "cvaos sub_080CD404 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD434
+mode = "thumb"
+note = "cvaos sub_080CD434 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD46C
+mode = "thumb"
+note = "cvaos sub_080CD46C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD47C
+mode = "thumb"
+note = "cvaos sub_080CD47C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD4D4
+mode = "thumb"
+note = "cvaos sub_080CD4D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD4F8
+mode = "thumb"
+note = "cvaos sub_080CD4F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD544
+mode = "thumb"
+note = "cvaos EnemyAlastorCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD644
+mode = "thumb"
+note = "cvaos EnemyAlastorUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD75C
+mode = "thumb"
+note = "cvaos sub_080CD75C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CD934
+mode = "thumb"
+note = "cvaos sub_080CD934 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CDB90
+mode = "thumb"
+note = "cvaos sub_080CDB90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CDD9C
+mode = "thumb"
+note = "cvaos sub_080CDD9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CDE70
+mode = "thumb"
+note = "cvaos sub_080CDE70 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE13C
+mode = "thumb"
+note = "cvaos sub_080CE13C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE26C
+mode = "thumb"
+note = "cvaos sub_080CE26C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE44C
+mode = "thumb"
+note = "cvaos sub_080CE44C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE598
+mode = "thumb"
+note = "cvaos sub_080CE598 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE758
+mode = "thumb"
+note = "cvaos sub_080CE758 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE85C
+mode = "thumb"
+note = "cvaos sub_080CE85C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CE9E8
+mode = "thumb"
+note = "cvaos sub_080CE9E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEAA4
+mode = "thumb"
+note = "cvaos sub_080CEAA4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEB58
+mode = "thumb"
+note = "cvaos sub_080CEB58 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CED90
+mode = "thumb"
+note = "cvaos sub_080CED90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEE30
+mode = "thumb"
+note = "cvaos sub_080CEE30 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEE50
+mode = "thumb"
+note = "cvaos sub_080CEE50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEE9C
+mode = "thumb"
+note = "cvaos sub_080CEE9C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEEE8
+mode = "thumb"
+note = "cvaos sub_080CEEE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEF34
+mode = "thumb"
+note = "cvaos EnemyMandragoraCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CEFE8
+mode = "thumb"
+note = "cvaos sub_080CEFE8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF0E4
+mode = "thumb"
+note = "cvaos sub_080CF0E4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF2B8
+mode = "thumb"
+note = "cvaos sub_080CF2B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF3BC
+mode = "thumb"
+note = "cvaos sub_080CF3BC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF5C4
+mode = "thumb"
+note = "cvaos sub_080CF5C4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF624
+mode = "thumb"
+note = "cvaos sub_080CF624 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF748
+mode = "thumb"
+note = "cvaos sub_080CF748 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF804
+mode = "thumb"
+note = "cvaos sub_080CF804 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF910
+mode = "thumb"
+note = "cvaos sub_080CF910 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF99C
+mode = "thumb"
+note = "cvaos EnemyMandragoraUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CF9FC
+mode = "thumb"
+note = "cvaos sub_080CF9FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFA18
+mode = "thumb"
+note = "cvaos sub_080CFA18 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFA4C
+mode = "thumb"
+note = "cvaos sub_080CFA4C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFA68
+mode = "thumb"
+note = "cvaos sub_080CFA68 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFAB0
+mode = "thumb"
+note = "cvaos EnemyBelmontCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFC04
+mode = "thumb"
+note = "cvaos sub_080CFC04 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFD0C
+mode = "thumb"
+note = "cvaos sub_080CFD0C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFDD4
+mode = "thumb"
+note = "cvaos sub_080CFDD4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080CFED0
+mode = "thumb"
+note = "cvaos EnemyBelmontUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0044
+mode = "thumb"
+note = "cvaos sub_080D0044 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0334
+mode = "thumb"
+note = "cvaos sub_080D0334 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D03F8
+mode = "thumb"
+note = "cvaos sub_080D03F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D08DC
+mode = "thumb"
+note = "cvaos sub_080D08DC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0998
+mode = "thumb"
+note = "cvaos sub_080D0998 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0AA8
+mode = "thumb"
+note = "cvaos sub_080D0AA8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0B8C
+mode = "thumb"
+note = "cvaos sub_080D0B8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0CF4
+mode = "thumb"
+note = "cvaos sub_080D0CF4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0DC4
+mode = "thumb"
+note = "cvaos sub_080D0DC4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D0E60
+mode = "thumb"
+note = "cvaos sub_080D0E60 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D10B0
+mode = "thumb"
+note = "cvaos sub_080D10B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1240
+mode = "thumb"
+note = "cvaos sub_080D1240 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D14F8
+mode = "thumb"
+note = "cvaos sub_080D14F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1580
+mode = "thumb"
+note = "cvaos sub_080D1580 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1854
+mode = "thumb"
+note = "cvaos sub_080D1854 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1A44
+mode = "thumb"
+note = "cvaos sub_080D1A44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1ADC
+mode = "thumb"
+note = "cvaos sub_080D1ADC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1BB4
+mode = "thumb"
+note = "cvaos sub_080D1BB4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1D20
+mode = "thumb"
+note = "cvaos sub_080D1D20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1E5C
+mode = "thumb"
+note = "cvaos sub_080D1E5C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D1FE4
+mode = "thumb"
+note = "cvaos sub_080D1FE4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D20E8
+mode = "thumb"
+note = "cvaos sub_080D20E8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D217C
+mode = "thumb"
+note = "cvaos sub_080D217C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D229C
+mode = "thumb"
+note = "cvaos sub_080D229C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2328
+mode = "thumb"
+note = "cvaos sub_080D2328 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2334
+mode = "thumb"
+note = "cvaos sub_080D2334 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2368
+mode = "thumb"
+note = "cvaos sub_080D2368 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2394
+mode = "thumb"
+note = "cvaos sub_080D2394 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D23B8
+mode = "thumb"
+note = "cvaos sub_080D23B8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2424
+mode = "thumb"
+note = "cvaos EnemyGrahamCreate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2584
+mode = "thumb"
+note = "cvaos sub_080D2584 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D26A8
+mode = "thumb"
+note = "cvaos sub_080D26A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D27C8
+mode = "thumb"
+note = "cvaos sub_080D27C8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2850
+mode = "thumb"
+note = "cvaos sub_080D2850 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2998
+mode = "thumb"
+note = "cvaos sub_080D2998 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2A90
+mode = "thumb"
+note = "cvaos sub_080D2A90 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2B30
+mode = "thumb"
+note = "cvaos sub_080D2B30 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D2BDC
+mode = "thumb"
+note = "cvaos sub_080D2BDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D31D0
+mode = "thumb"
+note = "cvaos sub_080D31D0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D32F8
+mode = "thumb"
+note = "cvaos sub_080D32F8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D33D4
+mode = "thumb"
+note = "cvaos sub_080D33D4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D34FC
+mode = "thumb"
+note = "cvaos sub_080D34FC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D3638
+mode = "thumb"
+note = "cvaos sub_080D3638 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D374C
+mode = "thumb"
+note = "cvaos sub_080D374C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D3A50
+mode = "thumb"
+note = "cvaos sub_080D3A50 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D3B8C
+mode = "thumb"
+note = "cvaos sub_080D3B8C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D3DDC
+mode = "thumb"
+note = "cvaos sub_080D3DDC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D406C
+mode = "thumb"
+note = "cvaos sub_080D406C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D4168
+mode = "thumb"
+note = "cvaos sub_080D4168 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D42A8
+mode = "thumb"
+note = "cvaos sub_080D42A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D45A0
+mode = "thumb"
+note = "cvaos sub_080D45A0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D4860
+mode = "thumb"
+note = "cvaos sub_080D4860 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D48EC
+mode = "thumb"
+note = "cvaos sub_080D48EC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D49A8
+mode = "thumb"
+note = "cvaos sub_080D49A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D4C98
+mode = "thumb"
+note = "cvaos sub_080D4C98 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D4D20
+mode = "thumb"
+note = "cvaos sub_080D4D20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D4E3C
+mode = "thumb"
+note = "cvaos sub_080D4E3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D4F3C
+mode = "thumb"
+note = "cvaos sub_080D4F3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D50E0
+mode = "thumb"
+note = "cvaos sub_080D50E0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D52A8
+mode = "thumb"
+note = "cvaos sub_080D52A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5454
+mode = "thumb"
+note = "cvaos sub_080D5454 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D57B0
+mode = "thumb"
+note = "cvaos sub_080D57B0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5A28
+mode = "thumb"
+note = "cvaos sub_080D5A28 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5BAC
+mode = "thumb"
+note = "cvaos sub_080D5BAC (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5C6C
+mode = "thumb"
+note = "cvaos sub_080D5C6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5DF4
+mode = "thumb"
+note = "cvaos EnemyGrahamUpdate (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5E3C
+mode = "thumb"
+note = "cvaos sub_080D5E3C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5E40
+mode = "thumb"
+note = "cvaos sub_080D5E40 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5E44
+mode = "thumb"
+note = "cvaos sub_080D5E44 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5E6C
+mode = "thumb"
+note = "cvaos sub_080D5E6C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5E88
+mode = "thumb"
+note = "cvaos sub_080D5E88 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5E94
+mode = "thumb"
+note = "cvaos sub_080D5E94 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5EC0
+mode = "thumb"
+note = "cvaos sub_080D5EC0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5F20
+mode = "thumb"
+note = "cvaos sub_080D5F20 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5F88
+mode = "thumb"
+note = "cvaos sub_080D5F88 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D5FF0
+mode = "thumb"
+note = "cvaos sub_080D5FF0 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D6060
+mode = "thumb"
+note = "cvaos sub_080D6060 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D60D8
+mode = "thumb"
+note = "cvaos sub_080D60D8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D6138
+mode = "thumb"
+note = "cvaos sub_080D6138 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D6544
+mode = "thumb"
+note = "cvaos sub_080D6544 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D672C
+mode = "thumb"
+note = "cvaos sub_080D672C (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D67A8
+mode = "thumb"
+note = "cvaos sub_080D67A8 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D70A4
+mode = "thumb"
+note = "cvaos sub_080D70A4 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D7124
+mode = "thumb"
+note = "cvaos sub_080D7124 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D7198
+mode = "thumb"
+note = "cvaos sub_080D7198 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D7250
+mode = "thumb"
+note = "cvaos sub_080D7250 (pointer-only)"
+
+[[extra_func]]
+addr = 0x080D7308
+mode = "thumb"
+note = "cvaos sub_080D7308 (pointer-only)"

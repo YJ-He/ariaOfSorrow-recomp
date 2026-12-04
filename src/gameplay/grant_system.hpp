@@ -19,6 +19,10 @@ namespace grant_offsets {
 
 // ewram.h:718 -- u16 totalNbrSoulsCollected
 constexpr uint32_t kTotalSoulsCollected  = 0x13264;
+// ewram.h:740 -- u32 currentGold. Every gold add in the game clamps it to
+// 999,999 (sub_08044F80 and the pickup path at 0x08044284: cmp 0x000F423F).
+constexpr uint32_t kCurrentGold          = 0x13290;
+constexpr uint32_t kMaxGold              = 999999;
 // ewram.h:741 -- u8 itemInventory[0x20]
 constexpr uint32_t kItemInventory        = 0x13294;
 // ewram.h:742 -- u8 weaponInventory[0x3B]
@@ -140,6 +144,8 @@ enum class GrantKind {
     RevealMap,
     LevelUpOne,
     SetLevelToTarget,
+    MaxGold,
+    SoulsToNine,
     Count,
 };
 

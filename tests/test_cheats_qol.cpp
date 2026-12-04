@@ -198,6 +198,33 @@ int main() {
         cheats.SetConfig(cheatCfg);
     }
 
+    // Invincibility: sets unk_13260 bit 0x2000 (the damage routine's
+    // early-out), leaves the word's other bits alone, clears only its own bit
+    // when switched off, and never writes before a save is loaded.
+    {
+        auto* flags = reinterpret_cast<uint32_t*>(ewram.data() + 0x13260);
+        *reinterpret_cast<uint16_t*>(playerPtr + PlayerOffsets::MAX_HP) = 500;
+        *flags = 0x8000;
+        cheatCfg.invincibility = true;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*flags == 0xA000);
+        cheatCfg.invincibility = false;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*flags == 0x8000);
+        // Title screen (no save loaded): nothing written.
+        *reinterpret_cast<uint16_t*>(playerPtr + PlayerOffsets::MAX_HP) = 0;
+        cheatCfg.invincibility = true;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*flags == 0x8000);
+        cheatCfg.invincibility = false;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        *reinterpret_cast<uint16_t*>(playerPtr + PlayerOffsets::MAX_HP) = 500;
+    }
+
     // 2. Test QoL System (Pity Rate Booster)
     auto& qol = QolSystem::Get();
     aria::config::GameplayConfig gameCfg;
@@ -227,6 +254,32 @@ int main() {
     // ------------------------------------------------------------------
     // 3. GrantSystem
     // ------------------------------------------------------------------
+
+    // 3.0 Max gold and souls-to-9.
+    {
+        auto mem = FreshEwram();
+        GrantSystem g;
+        WriteU32At(mem, kCurrentGold, 1234);
+        ApplyOne(g, mem, GrantKind::MaxGold);
+        CHECK(ReadU32(mem, kCurrentGold) == 999999u);
+        CHECK(mem[kCurrentGold + 4] == 0);  // itemInventory[0] untouched
+    }
+    {
+        auto mem = FreshEwram();
+        GrantSystem g;
+        mem[kRedSoulInventory] = 0x32;      // soul 0: 2, soul 1: 3
+        mem[kBlueSoulInventory] = 0x09;     // soul 0 already 9
+        { const uint16_t t = 14; std::memcpy(mem.data() + kTotalSoulsCollected, &t, sizeof(t)); }
+        ApplyOne(g, mem, GrantKind::SoulsToNine);
+        CHECK(mem[kRedSoulInventory] == 0x99);
+        CHECK(AllEqual(mem, kRedSoulInventory, kRedSoulInventory + kRedSoulCount / 2, 0x99));
+        CHECK(mem[kRedSoulInventory + kRedSoulCount / 2] == 0x09);  // odd count: high nibble is no soul
+        CHECK(AllEqual(mem, kBlueSoulInventory, kBlueSoulInventory + kBlueSoulCount / 2, 0x99));
+        CHECK(AllEqual(mem, kYellowSoulInventory, kYellowSoulInventory + (kYellowSoulCount + 1) / 2 - 1, 0x99));
+        CHECK(mem[kAbilitySoulInventory] == 0);     // ability souls left alone
+        CHECK(mem[kAbilitySoulEnabledFlags] == 0);
+        CHECK(SoulTotal(mem) == 999);               // capped like every pickup
+    }
 
     // 3.1 Each inventory grant writes exactly its documented range, and the
     //     bytes on either side of it stay untouched.
@@ -434,7 +487,9 @@ int main() {
         g.ApplyPending(mem.data(), mem.size());
         CHECK(!g.HasPending());
         CHECK(mem[kItemInventory] == 1);
-        CHECK(mem[kRedSoulInventory] == 0x11);
+        // Every kind was queued, SoulsToNine included (runs after the +1).
+        CHECK(mem[kRedSoulInventory] == 0x99);
+        CHECK(ReadU32(mem, kCurrentGold) == 999999u);
         CHECK(ReadU32(mem, MapElement(0, 0)) == 0xFFFFFFFFu);
     }
 
