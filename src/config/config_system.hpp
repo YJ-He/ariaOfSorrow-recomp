@@ -61,6 +61,9 @@ struct DisplayConfig {
 };
 
 struct GraphicsConfig {
+    // In-game text language: "zh_CN" draws the Chinese overlay (when its
+    // translation table is installed), "en" leaves the game's English text.
+    std::string language = "zh_CN";
     bool enableHdPack = false;
     std::string activeHdPackName = "default_hd";
     bool hdBackgrounds = false;

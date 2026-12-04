@@ -7,6 +7,7 @@
 #include "gameplay/cheat_system.hpp"
 #include "gameplay/grant_system.hpp"
 #include "gameplay/qol_system.hpp"
+#include "localization/l10n_overlay.hpp"
 
 #include "recomp_runtime_ui.h"
 
@@ -26,6 +27,7 @@ void PushConfigToSystems() {
     auto& cfg = aria::config::ConfigSystem::Get().GetConfig();
     aria::gameplay::CheatSystem::Get().SetConfig(cfg.cheats);
     aria::gameplay::QolSystem::Get().SetConfig(cfg.gameplay);
+    aria::loc::L10nSetEnabled(cfg.graphics.language != "en");
 }
 
 void SaveConfig() {
@@ -72,6 +74,13 @@ constexpr const char* kKeyGraphicsAdaptiveWidescreen = "graphics.adaptive_widesc
 constexpr const char* kKeyGraphicsHdBackground      = "graphics.hd_background";
 constexpr const char* kKeyGraphicsHdFonts            = "graphics.hd_fonts";
 constexpr const char* kKeyGraphicsHdDialogue         = "graphics.hd_dialogue";
+constexpr const char* kKeyLanguage                   = "aria.language";
+
+// ASCII labels: the settings overlay font has no CJK glyphs.
+const char* const kLanguageChoices[] = {
+    "English",
+    "Chinese (Simplified)",
+};
 
 const char* const kDisplayFilterChoices[] = {
     "None",
@@ -82,6 +91,12 @@ const char* const kDisplayFilterChoices[] = {
 };
 
 const RecompRuntimeUiItem kItems[] = {
+    {
+        kKeyLanguage, "Language", "Text language",
+        "Language of the in-game text. Chinese needs translation/zh_CN.tsv "
+        "next to the game; switching takes effect from the next text drawn.",
+        RECOMP_RUNTIME_UI_CHOICE, 0, 1, 1, kLanguageChoices, 2, nullptr,
+    },
     {
         kKeyCheatsEnable, "Cheats", "Enable cheats",
         "Master switch for the cheats below.",
@@ -245,6 +260,10 @@ std::size_t AriaSettingsItemCount() { return sizeof(kItems) / sizeof(kItems[0]);
 
 int AriaUiGet(const char* key, int* valueOut) {
     if (!key || !valueOut) return 0;
+    if (std::strcmp(key, kKeyLanguage) == 0) {
+        *valueOut = aria::config::ConfigSystem::Get().GetConfig().graphics.language == "en" ? 0 : 1;
+        return 1;
+    }
     const auto& cheats = aria::config::ConfigSystem::Get().GetConfig().cheats;
     if (std::strcmp(key, kKeyCheatsEnable) == 0) {
         *valueOut = cheats.enableCheats ? 1 : 0;
@@ -338,6 +357,11 @@ int AriaUiGet(const char* key, int* valueOut) {
 
 int AriaUiSet(const char* key, int value) {
     if (!key) return 0;
+    if (std::strcmp(key, kKeyLanguage) == 0) {
+        aria::config::ConfigSystem::Get().GetConfig().graphics.language = value ? "zh_CN" : "en";
+        SaveConfig();
+        return 1;
+    }
     auto& cheats = aria::config::ConfigSystem::Get().GetConfig().cheats;
     auto& gp = aria::config::ConfigSystem::Get().GetConfig().gameplay;
     if (std::strcmp(key, kKeyCheatsEnable) == 0) {

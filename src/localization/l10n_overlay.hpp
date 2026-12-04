@@ -31,6 +31,10 @@ namespace aria::loc {
 // Loads <exeDir>/translation/zh_CN.tsv. Overlay stays inactive if missing.
 void L10nInit(const std::filesystem::path& exeDir, const std::vector<uint8_t>* rom);
 bool L10nActive();
+// Language switch (settings): false = English, the overlay stays out of the
+// way (no blanking, no drawing, English area banners).
+void L10nSetEnabled(bool enabled);
+bool L10nEnabled();
 
 // Function-entry hook (may rewrite g_cpu.R[0] of a glyph-engine call).
 void L10nOnFunctionEntry(uint32_t entryPc);

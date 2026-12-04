@@ -3,7 +3,7 @@
 set -o pipefail
 cd "$(dirname "$0")/.."
 echo "==> [1/3] Installing toolchain (gcc, cmake, ninja, SDL2, git)"
-pacman -Sy --needed --noconfirm mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-SDL2 mingw-w64-x86_64-python git unzip || { echo BUILD_FAILED_PACMAN; exit 1; }
+pacman -Sy --needed --noconfirm mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-SDL2 mingw-w64-x86_64-python mingw-w64-x86_64-python-pillow git unzip || { echo BUILD_FAILED_PACMAN; exit 1; }
 echo "==> Fetching Noto Sans SC for the Chinese overlay (once)"
 mkdir -p assets/fonts
 if [ ! -s assets/fonts/NotoSansSC-Regular.otf ]; then
@@ -28,6 +28,17 @@ echo "==> [2/3] Configuring"
 cmake -B build -S . -G Ninja -DCMAKE_BUILD_TYPE=Release || { echo BUILD_FAILED_CONFIGURE; exit 1; }
 echo "==> [3/3] Compiling aria_recomp (this takes a while)"
 cmake --build build --target aria_recomp || { echo BUILD_FAILED_COMPILE; exit 1; }
+echo "==> Chinese area-name banners (drawn into your ROM's banner art)"
+ROM=$(sed -n 's/^romPath *= *//p' build/aria_config.ini 2>/dev/null | tr -d '\r' | head -1)
+[ -n "$ROM" ] && ROM=$(cygpath -u "$ROM" 2>/dev/null || echo "$ROM")
+TABLE=assets/translation/zh_CN.tsv; [ -s "$TABLE" ] || TABLE=localization/zh_CN.tsv
+mkdir -p build/translation
+if [ -n "$ROM" ] && [ -s "$ROM" ] && [ -s assets/fonts/FusionPixel12-zh_hans.ttf ]; then
+  python scripts/make_banners.py "$ROM" "$TABLE" assets/fonts/FusionPixel12-zh_hans.ttf build/translation/area_banners_zh.bin ||
+    echo "  (banner generation failed; area names stay English)"
+else
+  echo "  (skipped: set romPath in build/aria_config.ini, or run the game once to pick the ROM, then rebuild)"
+fi
 echo "==> Copying runtime DLLs next to aria_recomp.exe"
 for f in build/aria_recomp.exe /mingw64/bin/SDL2.dll /mingw64/bin/SDL3.dll; do
   [ -f "$f" ] && cp -f "$f" build/ 2>/dev/null

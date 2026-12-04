@@ -183,6 +183,26 @@ aria_recomp.exe --no-window --frames 600   # headless, e.g. for CI
 
 ---
 
+## Chinese (Simplified) translation
+
+An optional overlay draws the game's text in Simplified Chinese on top of the
+US release: the English glyphs are blanked as the game draws them and the
+Chinese is drawn in their place with a pixel font on the GBA pixel grid.
+
+- **Settings → Language → Text language** switches between English and
+  Chinese at any time (saved as `language` in `aria_config.ini`).
+- `localization/zh_CN.tsv` is the shipped table: translation key + Chinese
+  only, no game text. `scripts/export_translation.py` regenerates it from a
+  local working table (`assets/translation/zh_CN.tsv`, git-ignored, which also
+  carries the English for proofreading and wins when present).
+- Area-name banners are pictures, not text: `build_windows.bat` redraws them
+  in Chinese from your own ROM's banner art (`scripts/make_banners.py`, using
+  `romPath` from `build/aria_config.ini`).
+- Fonts: [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font)
+  12/10/8px (SIL OFL 1.1), downloaded by the build script.
+- Many names and phrasings follow the 九柳 (Jiuliu) Chinese fan translation
+  of the Japanese release, which was used as a reference.
+
 ## Repository layout
 
 ```

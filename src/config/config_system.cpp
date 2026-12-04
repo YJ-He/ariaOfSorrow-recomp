@@ -88,6 +88,7 @@ bool ConfigSystem::LoadFromFile(const std::string& configPath) {
                 else if (key == "hdDialogueBox") m_config.graphics.hdDialogueBox = (val == "true" || val == "1");
                 else if (key == "hdUI") m_config.graphics.hdUI = (val == "true" || val == "1");
                 else if (key == "enableHdPack") m_config.graphics.enableHdPack = (val == "true" || val == "1");
+                else if (key == "language") m_config.graphics.language = val;
             } else if (currentSection == "Audio") {
                 if (key == "mode") m_config.audio.mode = static_cast<AudioMode>(std::stoi(val));
                 else if (key == "masterVolume") m_config.audio.masterVolume = std::stof(val);
@@ -156,7 +157,8 @@ bool ConfigSystem::SaveToFile(const std::string& configPath) const {
     file << "hdFonts = " << (m_config.graphics.hdFonts ? "true" : "false") << "\n";
     file << "hdDialogueBox = " << (m_config.graphics.hdDialogueBox ? "true" : "false") << "\n";
     file << "hdUI = " << (m_config.graphics.hdUI ? "true" : "false") << "\n";
-    file << "enableHdPack = " << (m_config.graphics.enableHdPack ? "true" : "false") << "\n\n";
+    file << "enableHdPack = " << (m_config.graphics.enableHdPack ? "true" : "false") << "\n";
+    file << "language = " << m_config.graphics.language << "\n\n";
 
     file << "[Audio]\n";
     file << "mode = " << static_cast<int>(m_config.audio.mode) << "\n";

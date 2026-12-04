@@ -960,6 +960,7 @@ int main(int argc, char* argv[]) {
     g_ws_tilemap_provider = &AriaTilemapProviderCallback;
     aria::loc::TextProbeInit(exeDir, &g_romBuffer);
     aria::loc::L10nInit(exeDir, &g_romBuffer);
+    aria::loc::L10nSetEnabled(configSystem.GetConfig().graphics.language != "en");
     g_runtime_fn_entry_hook = AriaFunctionEntryHook;
 
     opts.extended_view_frame = AriaExtendedViewFrame;

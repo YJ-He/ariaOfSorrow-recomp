@@ -75,13 +75,21 @@ add_executable(aria_recomp
     src/localization/l10n_overlay.cpp
 )
 
-# Chinese overlay data, both local-only (see .gitignore):
-#   assets/translation/zh_CN.tsv   translation table (contains game text)
-#   assets/fonts/NotoSansSC-Regular.otf   Noto Sans SC (SIL OFL 1.1), fetched by
-#                                        scripts/build_windows.sh
-# Copied next to the exe when present; without them the overlay stays off.
+# Chinese overlay data, copied next to the exe when present (without a
+# translation table the overlay stays off):
+#   localization/zh_CN.tsv          shipped table: key + Chinese only
+#   assets/translation/zh_CN.tsv    local working table (with the game's
+#                                   English for proofreading); wins if present
+#   assets/translation/area_banners_zh.bin  area-name pictures, generated
+#                                   from your ROM by scripts/make_banners.py
+#   assets/fonts/*                  fonts fetched by scripts/build_windows.sh
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/translation/zh_CN.tsv")
+    set(_l10n_table "assets/translation/zh_CN.tsv")
+else()
+    set(_l10n_table "localization/zh_CN.tsv")
+endif()
 foreach(_l10n_pair
-        "assets/translation/zh_CN.tsv|translation/zh_CN.tsv"
+        "${_l10n_table}|translation/zh_CN.tsv"
         "assets/translation/area_banners_zh.bin|translation/area_banners_zh.bin"
         "assets/fonts/NotoSansSC-Regular.otf|fonts/NotoSansSC-Regular.otf"
         "assets/fonts/OFL.txt|fonts/OFL.txt"

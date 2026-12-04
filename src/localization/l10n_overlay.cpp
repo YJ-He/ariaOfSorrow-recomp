@@ -1,6 +1,7 @@
 #include "localization/l10n_overlay.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cfloat>
 #include <cmath>
 #include <cstdio>
@@ -385,6 +386,7 @@ int UnitAt(const StringInfo& si, uint32_t pos) {
 
 // Position of the next glyph byte at or after pos (skipping control codes).
 int g_narrationId = -1;
+std::atomic<bool> g_resetPending{false};
 std::vector<uint8_t> g_banners;   // 13 x 0x800: Chinese area-name pictures (translation/area_banners_zh.bin)
 int g_bannerPending = -1;
 
@@ -624,8 +626,15 @@ void L10nInit(const std::filesystem::path& exeDir, const std::vector<uint8_t>* r
 
 bool L10nActive() { return g_active; }
 
+namespace { std::atomic<bool> g_enabled{true}; }
+bool L10nEnabled() { return g_enabled.load(); }
+void L10nSetEnabled(bool enabled) {
+    if (g_enabled.exchange(enabled) == enabled) return;
+    g_resetPending = true;   // emulation thread drops its text state
+}
+
 void L10nOnFunctionEntry(uint32_t pc) {
-    if (!g_active) return;
+    if (!g_active || !g_enabled.load(std::memory_order_relaxed)) return;
     static const bool kTracePc = std::getenv("ARIA_L10N_TRACEPC") != nullptr;
     if (kTracePc && pc >= 0x0800FB00u && pc < 0x08010300u) {
         static std::unordered_set<uint32_t> seen;
@@ -685,6 +694,14 @@ void L10nOnFrame(const uint8_t* ewram, size_t ewramSize, uint32_t extraLeft) {
     if (!g_active) return;
     g_ewram = ewram; g_ewramSize = ewramSize;
     ++g_frame;
+    if (g_resetPending.exchange(false)) {
+        g_runs.clear(); g_recent.clear(); g_dialogue = Active{}; g_bannerPending = -1;
+    }
+    if (!g_enabled.load(std::memory_order_relaxed)) {
+        std::lock_guard<std::mutex> lock(g_pubMutex);
+        g_published.clear();
+        return;
+    }
     {   // Debug: dump banner VRAM at a frame.
         static const long kDump = [] { const char* e = std::getenv("ARIA_L10N_DUMP_BANNER_AT"); return e ? atol(e) : -1L; }();
         if (kDump >= 0 && static_cast<long>(g_frame) == kDump) {

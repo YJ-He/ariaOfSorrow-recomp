@@ -25,15 +25,20 @@ PAL = 0x266524        # banner palette (bank 12): 15 white, 14/12 blues, 4 light
 FACE, SHADE, SHADE2, RULE_HI, RULE_LO = 0xF, 0xE, 0xC, 0x4, 0xC
 
 
+# Area-name strings (place names) for each banner, by translation key.
+NAME_KEYS = {"Clock Tower": "S0915", "Castle Corridor": "S0916", "Underground Reservoir": "S0917",
+             "Top Floor": "S0918", "Dance Hall": "S0919", "Inner Quarters": "S0920", "Study": "S0921",
+             "Chapel": "S0922", "Floating Garden": "S0923", "The Arena": "S0924",
+             "Forbidden Area": "S0925", "Chaotic Realm": "S0926", "Underground Cemetery": "S0963"}
+
+
 def zh_names(tsv):
+    """English area name -> Chinese, from either the working or the slim table."""
     rows = list(csv.reader(open(tsv, encoding='utf-8-sig'), delimiter='\t'))
-    hdr = rows[0]
-    en, zh, cat = hdr.index('en'), hdr.index('zh'), hdr.index('category')
-    out = {}
-    for r in rows[1:]:
-        if len(r) > zh and r[cat] == 'place_music' and r[zh].strip() and r[en] not in out:
-            out[r[en]] = r[zh].strip()
-    return out
+    hdr = [h.strip() for h in rows[0]]
+    k, z = hdr.index('key'), hdr.index('zh')
+    by_key = {r[k].strip(): r[z].strip() for r in rows[1:] if len(r) > z and r[z].strip()}
+    return {en: by_key[key] for en, key in NAME_KEYS.items() if key in by_key}
 
 
 def lz77(d, p):
@@ -142,7 +147,6 @@ def to_tiles(px):
 def main():
     us = open(sys.argv[1], 'rb').read()
     names = zh_names(sys.argv[2])
-    names["Chaotic Realm"] = names.get("Chaotic Realm", "原初之混沌")
     font = ImageFont.truetype(sys.argv[3], 12)
     blob, prev = bytearray(), []
     for area in range(13):
