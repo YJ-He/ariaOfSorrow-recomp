@@ -13,6 +13,7 @@
 #include "gameplay/qol_system.hpp"
 #include "symbols/cvaos_symbols.hpp"
 #include "ui/settings_rows.hpp"
+#include "ui/settings_l10n.hpp"
 #include "runtime.h"
 #include "runtime_arm.h"
 
@@ -276,6 +277,8 @@ void AriaEwramFrameWrite(std::uint8_t* ewram, std::size_t ewramSize) {
 
 #if defined(GBARECOMP_RUNTIME_UI)
 void AriaImGuiOverlayRender() {
+    // Settings menu language: font + translator for this frame's overlay.
+    aria::ui::SettingsL10nFrame();
     auto& qol = aria::gameplay::QolSystem::Get();
     ImGuiIO& io = ImGui::GetIO();
     float displayW = io.DisplaySize.x;
@@ -969,6 +972,7 @@ int main(int argc, char* argv[]) {
     opts.framebuffer_post_process = AriaFramebufferPostProcess;
 #if defined(GBARECOMP_RUNTIME_UI)
     opts.imgui_overlay_render = AriaImGuiOverlayRender;
+    aria::ui::SettingsL10nInit(configSystem.GetConfig().graphics.language != "en");
     aria::ui::SetConfigSavePath(configPath);
     opts.ui_extra_items = aria::ui::AriaSettingsItems();
     opts.ui_extra_item_count = aria::ui::AriaSettingsItemCount();

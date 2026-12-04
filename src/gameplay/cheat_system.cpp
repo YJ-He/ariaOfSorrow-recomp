@@ -1,4 +1,5 @@
 #include "gameplay/cheat_system.hpp"
+#include "gameplay/qol_system.hpp"
 #include <cstring>
 #include <iostream>
 
@@ -17,8 +18,40 @@ void CheatSystem::Initialize(const aria::config::CheatsConfig& config) {
     m_config = config;
 }
 
+// Max LCK. The game keeps two LCK values: baseStats[3] in the save block
+// (EWRAM+0x13288, grows +1 per level) and the live currentStats[3]
+// (EWRAM+0x131F8, s16), which sub_08021FA4 rebuilds from base + equipment
+// only on equipment/room changes -- not every frame. Everything that reads
+// Luck (status screen, soul/item drop rolls) reads the live value, so pinning
+// that one each frame gives max Luck without ever writing the save: turning
+// the cheat off puts the real value back.
+void CheatSystem::ApplyMaxLuck(uint8_t* ewram, size_t ewramSize, bool on) {
+    constexpr int16_t kMaxLuck = 999;  // the status screen shows three digits
+    const uint32_t off = qol_offsets::kPlayerLuckStat;
+    if (!ewram || off + sizeof(int16_t) > ewramSize) return;
+    int16_t live = 0;
+    std::memcpy(&live, ewram + off, sizeof(live));
+    if (!on) {
+        // Restore only if nothing rebuilt the value meanwhile.
+        if (m_luckPinned && live == kMaxLuck)
+            std::memcpy(ewram + off, &m_realLuck, sizeof(m_realLuck));
+        m_luckPinned = false;
+        return;
+    }
+    // Same plausibility band as the HP/MP pins: an implausible value means
+    // the player block isn't loaded (title screen) -- leave it alone.
+    if (live < 0 || live > 9999) return;
+    if (live != kMaxLuck) m_realLuck = live;  // latest value the game computed
+    m_luckPinned = true;
+    std::memcpy(ewram + off, &kMaxLuck, sizeof(kMaxLuck));
+}
+
 void CheatSystem::ApplyFrameCheats(uint8_t* ewram, size_t ewramSize, uint8_t* /*iwram*/, size_t /*iwramSize*/) {
-    if (!m_config.enableCheats || !ewram || ewramSize < 0x40000) {
+    if (!ewram || ewramSize < 0x40000) {
+        return;
+    }
+    ApplyMaxLuck(ewram, ewramSize, m_config.enableCheats && m_config.maxLuck);
+    if (!m_config.enableCheats) {
         return;
     }
 

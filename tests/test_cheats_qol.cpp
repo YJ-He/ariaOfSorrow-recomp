@@ -161,6 +161,43 @@ int main() {
     cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
     CHECK(*reinterpret_cast<uint16_t*>(playerPtr + PlayerOffsets::HP) == 42);
 
+    // Max LCK: pins the live currentStats[3] at 999, never the save's
+    // baseStats[3], and puts the real value back when switched off.
+    {
+        auto* liveLuck = reinterpret_cast<int16_t*>(
+            ewram.data() + aria::gameplay::qol_offsets::kPlayerLuckStat);
+        auto* baseLuck = reinterpret_cast<uint16_t*>(
+            ewram.data() + kPlayerBaseStats + 3 * sizeof(uint16_t));
+        *liveLuck = 37;
+        *baseLuck = 29;
+        cheatCfg.maxLuck = true;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*liveLuck == 999);
+        CHECK(*baseLuck == 29);
+        // The game rebuilds the live value (equipment change): pinned again,
+        // and the newer real value is what comes back later.
+        *liveLuck = 45;
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*liveLuck == 999);
+        cheatCfg.maxLuck = false;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*liveLuck == 45);
+        // The master switch turns it off too.
+        cheatCfg.maxLuck = true;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*liveLuck == 999);
+        cheatCfg.enableCheats = false;
+        cheats.SetConfig(cheatCfg);
+        cheats.ApplyFrameCheats(ewram.data(), ewram.size(), iwram.data(), iwram.size());
+        CHECK(*liveLuck == 45);
+        cheatCfg.enableCheats = true;
+        cheatCfg.maxLuck = false;
+        cheats.SetConfig(cheatCfg);
+    }
+
     // 2. Test QoL System (Pity Rate Booster)
     auto& qol = QolSystem::Get();
     aria::config::GameplayConfig gameCfg;

@@ -941,6 +941,20 @@ void BuildFont() {
 }  // namespace
 #endif
 
+void L10nAddFontText(const char* utf8) {
+    if (utf8) CollectCodepoints(utf8);
+}
+
+ImFont* L10nUiFont() {
+#if defined(GBARECOMP_RUNTIME_UI)
+    if (!g_active) return nullptr;
+    if (!g_font.tried) BuildFont();
+    return g_font.pixel ? g_font.font12 : nullptr;
+#else
+    return nullptr;
+#endif
+}
+
 void L10nRender(ImDrawList* dl, float originX, float originY, float scale) {
 #if defined(GBARECOMP_RUNTIME_UI)
     if (!g_active || !dl) return;

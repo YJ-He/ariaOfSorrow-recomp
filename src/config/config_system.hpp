@@ -128,6 +128,7 @@ struct CheatsConfig {
     bool enableCheats = false;
     bool infiniteHP = false;
     bool infiniteMP = false;
+    bool maxLuck = false;     // pin the live LCK stat at 999 (save untouched)
     bool infiniteHearts = false;
     bool invincibility = false;
     bool oneHitKill = false;

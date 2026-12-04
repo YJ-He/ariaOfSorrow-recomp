@@ -8,6 +8,7 @@
 #include "gameplay/grant_system.hpp"
 #include "gameplay/qol_system.hpp"
 #include "localization/l10n_overlay.hpp"
+#include "ui/settings_l10n.hpp"
 
 #include "recomp_runtime_ui.h"
 
@@ -28,6 +29,7 @@ void PushConfigToSystems() {
     aria::gameplay::CheatSystem::Get().SetConfig(cfg.cheats);
     aria::gameplay::QolSystem::Get().SetConfig(cfg.gameplay);
     aria::loc::L10nSetEnabled(cfg.graphics.language != "en");
+    SettingsL10nSetLanguage(cfg.graphics.language != "en");
 }
 
 void SaveConfig() {
@@ -38,6 +40,7 @@ void SaveConfig() {
 constexpr const char* kKeyCheatsEnable     = "cheats.enable";
 constexpr const char* kKeyCheatsInfiniteHp = "cheats.infinite_hp";
 constexpr const char* kKeyCheatsInfiniteMp = "cheats.infinite_mp";
+constexpr const char* kKeyCheatsMaxLuck    = "cheats.max_luck";
 
 // Level-up cheats: two one-shot actions sharing a single INT row that holds
 // the "set to target" destination level.
@@ -76,7 +79,8 @@ constexpr const char* kKeyGraphicsHdFonts            = "graphics.hd_fonts";
 constexpr const char* kKeyGraphicsHdDialogue         = "graphics.hd_dialogue";
 constexpr const char* kKeyLanguage                   = "aria.language";
 
-// ASCII labels: the settings overlay font has no CJK glyphs.
+// Shown in English here; settings_l10n.cpp translates them (and every other
+// row) when the language is Chinese.
 const char* const kLanguageChoices[] = {
     "English",
     "Chinese (Simplified)",
@@ -93,7 +97,7 @@ const char* const kDisplayFilterChoices[] = {
 const RecompRuntimeUiItem kItems[] = {
     {
         kKeyLanguage, "Language", "Text language",
-        "Language of the in-game text. Chinese needs translation/zh_CN.tsv "
+        "Language of the in-game text and this menu. Chinese needs translation/zh_CN.tsv "
         "next to the game; switching takes effect from the next text drawn.",
         RECOMP_RUNTIME_UI_CHOICE, 0, 1, 1, kLanguageChoices, 2, nullptr,
     },
@@ -110,6 +114,12 @@ const RecompRuntimeUiItem kItems[] = {
     {
         kKeyCheatsInfiniteMp, "Cheats", "Infinite MP",
         "Keeps MP pinned to its current maximum every frame.",
+        RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
+    },
+    {
+        kKeyCheatsMaxLuck, "Cheats", "Max LCK",
+        "Holds LCK at 999 (status screen and drop rates). The save is not "
+        "changed; turning it off restores the real value.",
         RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
     },
     {
@@ -277,6 +287,10 @@ int AriaUiGet(const char* key, int* valueOut) {
         *valueOut = cheats.infiniteMP ? 1 : 0;
         return 1;
     }
+    if (std::strcmp(key, kKeyCheatsMaxLuck) == 0) {
+        *valueOut = cheats.maxLuck ? 1 : 0;
+        return 1;
+    }
     if (std::strcmp(key, kKeyCheatsTargetLevel) == 0) {
         // Clamped on the way out too: a hand-edited aria_config.ini can hold
         // targetLevel = 250, and the row must never display a value outside
@@ -370,6 +384,8 @@ int AriaUiSet(const char* key, int value) {
         cheats.infiniteHP = value != 0;
     } else if (std::strcmp(key, kKeyCheatsInfiniteMp) == 0) {
         cheats.infiniteMP = value != 0;
+    } else if (std::strcmp(key, kKeyCheatsMaxLuck) == 0) {
+        cheats.maxLuck = value != 0;
     } else if (std::strcmp(key, kKeyCheatsTargetLevel) == 0) {
         // Clamped here too (not just the INT row's minimum/maximum, which a
         // host could ignore) so this field can never hold anything the
@@ -485,6 +501,7 @@ int AriaUiEnabled(const char* key) {
         aria::config::ConfigSystem::Get().GetConfig().cheats.enableCheats;
     static const char* const kGatedKeys[] = {
         kKeyCheatsInfiniteHp,   kKeyCheatsInfiniteMp,
+        kKeyCheatsMaxLuck,
         kKeyGrantBulletSouls,   kKeyGrantGuardianSouls,
         kKeyGrantEnchantSouls,  kKeyGrantAbilitySouls,
         kKeyGrantWeapons,       kKeyGrantArmor,

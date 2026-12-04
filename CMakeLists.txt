@@ -137,6 +137,7 @@ if(GBARECOMP_RUNTIME_UI_ROOT AND
     # buildable without an overlay checkout at all.
     target_sources(aria_recomp PRIVATE
         src/ui/settings_rows.cpp
+        src/ui/settings_l10n.cpp
         src/graphics/display_filters.cpp
         src/graphics/hd_ui_system.cpp
         src/graphics/hd_background_system.cpp

@@ -115,6 +115,7 @@ bool ConfigSystem::LoadFromFile(const std::string& configPath) {
                 if (key == "enableCheats") m_config.cheats.enableCheats = (val == "true" || val == "1");
                 else if (key == "infiniteHP") m_config.cheats.infiniteHP = (val == "true" || val == "1");
                 else if (key == "infiniteMP") m_config.cheats.infiniteMP = (val == "true" || val == "1");
+                else if (key == "maxLuck") m_config.cheats.maxLuck = (val == "true" || val == "1");
                 else if (key == "expMultiplier") m_config.cheats.expMultiplier = std::stof(val);
                 else if (key == "targetLevel") m_config.cheats.targetLevel = std::stoi(val);
             } else if (currentSection == "Rewind") {
@@ -188,6 +189,7 @@ bool ConfigSystem::SaveToFile(const std::string& configPath) const {
     file << "enableCheats = " << (m_config.cheats.enableCheats ? "true" : "false") << "\n";
     file << "infiniteHP = " << (m_config.cheats.infiniteHP ? "true" : "false") << "\n";
     file << "infiniteMP = " << (m_config.cheats.infiniteMP ? "true" : "false") << "\n";
+    file << "maxLuck = " << (m_config.cheats.maxLuck ? "true" : "false") << "\n";
     file << "expMultiplier = " << m_config.cheats.expMultiplier << "\n";
     file << "targetLevel = " << m_config.cheats.targetLevel << "\n\n";
 

@@ -25,6 +25,7 @@
 #include <vector>
 
 struct ImDrawList;
+struct ImFont;
 
 namespace aria::loc {
 
@@ -35,6 +36,14 @@ bool L10nActive();
 // way (no blanking, no drawing, English area banners).
 void L10nSetEnabled(bool enabled);
 bool L10nEnabled();
+
+// Adds the code points of a UTF-8 string to the font atlas, for text drawn
+// outside the game (the settings overlay). Call before the first frame.
+void L10nAddFontText(const char* utf8);
+// The 12px pixel face, for ImGui UI drawn with this atlas (the settings
+// overlay). Builds the atlas on first use; nullptr when there is no
+// translation table or the pixel faces are missing. Presentation thread only.
+ImFont* L10nUiFont();
 
 // Function-entry hook (may rewrite g_cpu.R[0] of a glyph-engine call).
 void L10nOnFunctionEntry(uint32_t entryPc);

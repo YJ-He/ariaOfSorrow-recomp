@@ -37,7 +37,12 @@ private:
     CheatSystem();
     ~CheatSystem() = default;
 
+    void ApplyMaxLuck(uint8_t* ewram, size_t ewramSize, bool on);
+
     aria::config::CheatsConfig m_config;
+    // Max LCK: the live value the pin replaced, put back when it turns off.
+    bool m_luckPinned = false;
+    int16_t m_realLuck = 0;
 };
 
 } // namespace aria::gameplay
