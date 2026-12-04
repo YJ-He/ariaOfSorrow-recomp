@@ -3943,3 +3943,314 @@ note = "runtime miss: bridged x1117"
 addr = 0x080C8848
 mode = "thumb"
 note = "runtime miss: bridged x13739"
+
+# ---------------------------------------------------------------------------
+# Runtime-miss ingestion (menu pages): ABILITY / CONFIG / ENEMY DATA handlers
+# at 0x0804BA18 and 0x0804BF8C are reached only through a pointer table; on
+# Windows they ran in the interpreter, bypassing the localization text hooks.
+# ---------------------------------------------------------------------------
+
+[[extra_func]]
+addr = 0x0804BA18
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA26
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA3A
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA40
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA56
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA62
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA6E
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BA8C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAAC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAB0
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BABC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAC4
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAD4
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BADA
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BADC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAE2
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAE8
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BAEA
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BB00
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BB0E
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BB12
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BB20
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BB26
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BB40
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BBA4
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BBAA
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BBC6
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BC00
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BC0E
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BC1C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BC20
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BC2C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BC7C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BCA0
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BCAE
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BCCA
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BCD0
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BCDC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BCEC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BD0A
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BD22
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BF8C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BFAC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804BFBC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C05C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C090
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C0AC
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C11C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C13A
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C158
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C184
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C404
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C46A
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C54C
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C5B0
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C5B6
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C63E
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C770
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C788
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C8A4
+mode = "thumb"
+note = "runtime miss: menu pages"
+
+[[extra_func]]
+addr = 0x0804C8D2
+mode = "thumb"
+note = "runtime miss: menu pages"

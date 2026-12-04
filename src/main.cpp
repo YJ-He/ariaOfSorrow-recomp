@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <iostream>
 #include <fstream>
@@ -25,6 +27,7 @@
 #include "graphics/hd_ui_system.hpp"
 #include "graphics/hd_background_system.hpp"
 #include "localization/text_probe.hpp"
+#include "localization/l10n_overlay.hpp"
 
 // PPU widescreen-margin pillarbox policy & tilemap provider
 extern "C" int g_ws_pillarbox;
@@ -36,6 +39,7 @@ static std::vector<uint8_t> g_romBuffer;
 static uint64_t g_currentFrameCount = 0;
 static uint8_t* g_activeEwram = nullptr;
 static size_t g_activeEwramSize = 0;
+static uint32_t g_viewExtraLeft = 0;
 static uint16_t g_savedPlayerLuck = 0;
 static bool g_luckTemporarilyModified = false;
 
@@ -56,6 +60,7 @@ namespace {
 constexpr int kView16x9Width = 284;
 
 void AriaExtendedViewFrame(const gbarecomp::ExtendedViewFrameInfo* frame) {
+    g_viewExtraLeft = frame ? frame->extra_left : 0;
     const auto& gfx = aria::config::ConfigSystem::Get().GetConfig().graphics;
     if (gfx.adaptiveWidescreen) {
         aria::graphics::AdaptiveWidescreen::Get().UpdateFrame(frame, g_activeEwram, g_activeEwramSize);
@@ -67,6 +72,11 @@ void AriaExtendedViewFrame(const gbarecomp::ExtendedViewFrameInfo* frame) {
 }
 
 void AriaFunctionEntryHook(uint32_t entryPc) {
+    if (aria::loc::TextProbeEnabled())
+        aria::loc::TextProbeOnEntry(entryPc, g_cpu.R, g_currentFrameCount, g_activeEwram, g_activeEwramSize);
+    // Chinese overlay: may turn a glyph-engine call into a blank (rewrites R0),
+    // so it runs before anything else looks at the call.
+    aria::loc::L10nOnFunctionEntry(entryPc);
     if (entryPc == 0x080683BCu && g_activeEwram && g_activeEwramSize >= 0x20000) {
         auto& qol = aria::gameplay::QolSystem::Get();
         auto& cheats = aria::gameplay::CheatSystem::Get();
@@ -92,22 +102,57 @@ void AriaFunctionEntryHook(uint32_t entryPc) {
                 }
             }
 
-            // Guaranteed Souls cheat & Soul Pity system
-            bool guaranteeSoul = (cheats.GetConfig().enableCheats && cheats.GetConfig().guaranteedSouls) ||
-                (qol.IsPitySystemEnabled() &&
-                 qol.GetEnemyDryKills(enemyId) >= static_cast<uint32_t>(qol.GetConfig().soulPityThreshold));
-
-            if (guaranteeSoul) {
-                // RNG seed 0x0600 guarantees that (RandomNumberGenerator() >> 2) % r4 == 0, forcing soul drop
-                *reinterpret_cast<uint32_t*>(g_activeEwram + 0x00008) = 0x0600;
-                qol.ResetPityCounter(enemyId);
-            } else if (qol.IsLuckFixEnabled()) {
-                uint16_t* luckPtr = reinterpret_cast<uint16_t*>(
+            // Soul drop: Luck boost, guaranteed souls and the pity counter.
+            // Retail formula (sub_080683BC, 0x080684C8..0x080684EE):
+            //   m    = rarity*8 - (luck >> 4) + 32, at least 16
+            //   roll = (RandomNumberGenerator() >> 2) % m
+            //   soul drops when roll < r5 (3; 6 if the soul is not owned yet;
+            //   7 under a status flag; +8 with Soul Eater Ring).
+            // The soul roll is the first RNG draw of sub_080683BC, so the host
+            // can predict it from gEwramData->randomNumber (EWRAM+0x08) and,
+            // when a drop must be guaranteed, pick a seed whose roll is 0.
+            const uint8_t* enemyEntry = nullptr;
+            if (!g_romBuffer.empty() &&
+                aria::gameplay::qol_offsets::kEnemyTableFileOffset + (enemyId + 1u) * 36u <= g_romBuffer.size())
+                enemyEntry = g_romBuffer.data() + aria::gameplay::qol_offsets::kEnemyTableFileOffset + enemyId * 36u;
+            const uint8_t rarity = enemyEntry ? enemyEntry[0x12] : 0;
+            const bool hasSoul = enemyEntry && rarity != 0 && enemyEntry[0x18] != 0;
+            if (hasSoul && aria::gameplay::qol_offsets::kPlayerLuckStat + 2 <= g_activeEwramSize) {
+                int16_t* luckPtr = reinterpret_cast<int16_t*>(
                     g_activeEwram + aria::gameplay::qol_offsets::kPlayerLuckStat);
-                g_savedPlayerLuck = *luckPtr;
-                g_luckTemporarilyModified = true;
-                *luckPtr = static_cast<uint16_t>(g_savedPlayerLuck * 8 + 512);
-                qol.RecordEnemyKill(enemyId, false);
+                if (qol.IsLuckFixEnabled()) {
+                    // Project design choice (see QolSystem::CheckSoulDrop): drop the
+                    // retail "-32" offset and let Luck scale linearly (m -= luck/2).
+                    // This is a deliberate drop-rate boost, restored next frame.
+                    g_savedPlayerLuck = static_cast<uint16_t>(*luckPtr);
+                    g_luckTemporarilyModified = true;
+                    int32_t boosted = static_cast<int32_t>(*luckPtr) * 8 + 512;
+                    *luckPtr = static_cast<int16_t>(std::min<int32_t>(boosted, 0x7FFF));
+                }
+                int32_t modulus = static_cast<int32_t>(rarity) * 8 - (static_cast<int32_t>(*luckPtr) >> 4) + 32;
+                if (modulus <= 15) modulus = 16;
+                auto nextRng = [](uint32_t seed) { return (seed >> 8) * 0x3243F6ADu + 0x1B0CB175u; };
+                uint32_t* seedPtr = reinterpret_cast<uint32_t*>(g_activeEwram + 0x00008);
+
+                const bool guaranteeSoul =
+                    (cheats.GetConfig().enableCheats && cheats.GetConfig().guaranteedSouls) ||
+                    (qol.IsPitySystemEnabled() &&
+                     qol.GetEnemyDryKills(enemyId) + 1 >= static_cast<uint32_t>(qol.GetConfig().soulPityThreshold));
+                if (guaranteeSoul) {
+                    for (uint32_t k = 0; k < 0x10000u; ++k) {
+                        uint32_t seed = (k << 8) | (*seedPtr & 0xFFu);
+                        if (((nextRng(seed) >> 2) % static_cast<uint32_t>(modulus)) == 0) {
+                            *seedPtr = seed;
+                            break;
+                        }
+                    }
+                    qol.ResetPityCounter(enemyId);
+                } else {
+                    // roll < 3 always drops; 3..7 depends on ownership/ring, so
+                    // those kills count as dry (the pity counter errs early).
+                    const uint32_t roll = (nextRng(*seedPtr) >> 2) % static_cast<uint32_t>(modulus);
+                    qol.RecordEnemyKill(enemyId, roll < 3);
+                }
             }
         }
     }
@@ -123,26 +168,34 @@ void AriaFunctionEntryHook(uint32_t entryPc) {
         } else if (strPtr >= 0x08000000 && strPtr < 0x0A000000 && !g_romBuffer.empty() && (strPtr - 0x08000000) < g_romBuffer.size()) {
             str = reinterpret_cast<const char*>(g_romBuffer.data() + (strPtr - 0x08000000));
         }
-        if (str) {
-            aria::graphics::HdUiSystem::Get().OnWriteString(tileIndex, rowOffset, tileInfo, str, g_currentFrameCount);
-        }
+        // Legacy English "HD typography" capture: superseded by the localization
+        // overlay. It drew raw string bytes (control codes included) on top of
+        // the native text, and only ever saw the BgCmdBuffer path, so it stays
+        // off now that entry hooks actually run.
+        (void)tileIndex; (void)rowOffset; (void)tileInfo; (void)str;
     }
-}
-
-// Observation-only hook for the localization text probe. run_game() resets
-// g_runtime_fn_entry_hook to nullptr on entry, so anything installed before
-// run_game() is silently dropped; the probe therefore (re)installs itself
-// from the per-frame callback below, once the runtime is live.
-static void AriaTextProbeOnlyHook(uint32_t entryPc) {
-    aria::loc::TextProbeOnEntry(entryPc, g_cpu.R, g_currentFrameCount, g_activeEwram, g_activeEwramSize);
 }
 
 void AriaEwramFrameWrite(std::uint8_t* ewram, std::size_t ewramSize) {
     ++g_currentFrameCount;
-    if (aria::loc::TextProbeEnabled() && g_runtime_fn_entry_hook != AriaTextProbeOnlyHook)
-        g_runtime_fn_entry_hook = AriaTextProbeOnlyHook;
+    {   // Debug: report slow frames (time between frame callbacks).
+        static const double kSpikeMs = [] { const char* e = std::getenv("ARIA_FRAME_SPIKES_MS"); return e ? atof(e) : 0.0; }();
+        if (kSpikeMs > 0) {
+            static auto last = std::chrono::steady_clock::now();
+            const auto now = std::chrono::steady_clock::now();
+            const double ms = std::chrono::duration<double, std::milli>(now - last).count();
+            last = now;
+            if (ms > kSpikeMs) std::fprintf(stderr, "[spike] frame %u %.1f ms\n", (unsigned)g_currentFrameCount, ms);
+        }
+    }
+    // run_game() resets g_runtime_fn_entry_hook to nullptr on entry, so a hook
+    // installed from main() before run_game() never runs. (Re)install here,
+    // once the runtime is live.
+    if (g_runtime_fn_entry_hook != AriaFunctionEntryHook)
+        g_runtime_fn_entry_hook = AriaFunctionEntryHook;
     g_activeEwram = ewram;
     g_activeEwramSize = ewramSize;
+    aria::loc::L10nOnFrame(ewram, ewramSize, g_viewExtraLeft);
 
     if (g_luckTemporarilyModified) {
         uint16_t* luckPtr = reinterpret_cast<uint16_t*>(
@@ -295,7 +348,10 @@ void AriaImGuiOverlayRender() {
     }
 
     // 3. Enemy Soul Indicator Badge
-    if (qol.IsEnemySoulIndicatorsEnabled() && g_activeEwram && g_activeEwramSize >= 0x20000) {
+    // Without a recent target the badge falls back to the loadout hint, which
+    // only makes sense when quick loadouts are enabled.
+    if (qol.IsEnemySoulIndicatorsEnabled() && g_activeEwram && g_activeEwramSize >= 0x20000 &&
+        (qol.HasRecentEnemy() || aria::config::ConfigSystem::Get().GetConfig().gameplay.enableQuickLoadouts)) {
         ImGui::SetNextWindowPos(ImVec2(16.0f, displayH - 16.0f), ImGuiCond_Always, ImVec2(0.0f, 1.0f));
         ImGui::SetNextWindowBgAlpha(0.75f);
         ImGuiWindowFlags soulFlags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
@@ -341,6 +397,10 @@ void AriaImGuiOverlayRender() {
         aria::graphics::DisplayFilterRenderer::Get().RenderFilter(
             fgDrawList, vpX, vpY, vpW, vpH, cfg.display.displayFilter, baseW, baseH);
     }
+
+    // Chinese text overlay (GBA pixel (0,0) of the 240-wide picture sits after
+    // the widescreen margin, which L10nOnFrame already folded into x).
+    aria::loc::L10nRender(fgDrawList, vpX, vpY, scale);
 
     if (cfg.graphics.hdFonts) {
         aria::graphics::HdUiSystem::Get().RenderOverlay(
@@ -899,6 +959,7 @@ int main(int argc, char* argv[]) {
 
     g_ws_tilemap_provider = &AriaTilemapProviderCallback;
     aria::loc::TextProbeInit(exeDir, &g_romBuffer);
+    aria::loc::L10nInit(exeDir, &g_romBuffer);
     g_runtime_fn_entry_hook = AriaFunctionEntryHook;
 
     opts.extended_view_frame = AriaExtendedViewFrame;

@@ -1,4 +1,5 @@
 #include "localization/text_probe.hpp"
+#include "runtime_arm.h"
 
 #include <cstdarg>
 #include <cstdio>
@@ -33,6 +34,7 @@ constexpr size_t   kMaxLines = 200000;
 // with its arguments, capped per function.
 struct Watch { uint32_t pc; const char* name; };
 constexpr Watch kWatch[] = {
+    {0x080683BC, "EnemyDefeated_Drops"},
     {0x08001004, "SramInitialize"},
     {0x08012744, "SaveData_LoadSlotFromSram"},
     {0x08013620, "SaveData_SaveSlotToSram"},
@@ -65,7 +67,8 @@ void Line(const char* fmt, ...) {
     std::vfprintf(g_log, fmt, ap);
     va_end(ap);
     std::fputc('\n', g_log);
-    std::fflush(g_log);
+    // No per-line flush: on Windows a synchronous write per glyph stalls the
+    // emulation thread long enough to starve the audio callback (crackle).
     ++g_lines;
 }
 
@@ -122,6 +125,24 @@ void DumpSummary() {
     g_log = nullptr;
 }
 
+
+// Locate a text-canvas pixel on screen through BG0's tilemap. Returns false
+// when the canvas tile is not mapped by BG0.
+bool CanvasToScreen(uint32_t canvasBase, uint32_t cx, uint32_t cy, int* sx, int* sy) {
+    const uint16_t cnt = bus_read_u16(0x04000008);
+    const uint32_t charBase = 0x06000000u + ((cnt >> 2) & 3u) * 0x4000u;
+    const uint32_t mapBase  = 0x06000000u + ((cnt >> 8) & 0x1Fu) * 0x800u;
+    if (canvasBase < charBase) return false;
+    const uint32_t tile = (canvasBase - charBase) / 32u + (cy / 8u) * 32u + (cx / 8u);
+    for (uint32_t i = 0; i < 1024; ++i) {
+        if ((bus_read_u16(mapBase + i * 2) & 0x3FFu) == (tile & 0x3FFu)) {
+            *sx = static_cast<int>((i % 32u) * 8u + (cx % 8u));
+            *sy = static_cast<int>((i / 32u) * 8u + (cy % 8u));
+            return true;
+        }
+    }
+    return false;
+}
 }  // namespace
 
 bool TextProbeEnabled() { return g_enabled; }
@@ -166,6 +187,34 @@ void TextProbeOnEntry(uint32_t pc, const uint32_t* R, uint64_t frame,
             Line("GETSTRING|f=%llu|id=%u|lr=%08X",
                  static_cast<unsigned long long>(frame), R[0], lr);
         return;
+    }
+    if ((pc == kFnPutChar || pc == kFnPutCharDlg) && ewram && ewramSize > 0x115C8) {
+        // Glyph engine state at draw time (gEwramData == EWRAM base).
+        auto u16 = [&](uint32_t o) { uint16_t v; std::memcpy(&v, ewram + o, 2); return v; };
+        uint32_t base; std::memcpy(&base, ewram + 0x11598, 4);
+        static uint32_t s_glyphLines = 0;
+        int sx = -1, sy = -1;
+        if (s_glyphLines < 6000 && (R[0] & 0xE0)) {
+            ++s_glyphLines;
+            if (pc == kFnPutCharDlg) CanvasToScreen(base, u16(0x115A6), u16(0x115A8), &sx, &sy);
+            else CanvasToScreen(base, u16(0x115B8), u16(0x115BA), &sx, &sy);
+            if (pc == kFnPutCharDlg)
+                Line("GLYPH|f=%llu|eng=DLG|ch=%02X|x=%u|y=%u|win=%u,%u-%u,%u|base=%08X|lr=%08X|disp=%04X|bg=%04X,%04X,%04X,%04X|scr=%d,%d|ofs=%04X,%04X",
+                     static_cast<unsigned long long>(frame), R[0] & 0xFF, u16(0x115A6), u16(0x115A8),
+                     u16(0x115AA), u16(0x115AC), u16(0x115AE), u16(0x115B0), base, lr,
+                     bus_read_u16(0x04000000), bus_read_u16(0x04000008), bus_read_u16(0x0400000A),
+                     bus_read_u16(0x0400000C), bus_read_u16(0x0400000E),
+                     sx, sy,
+                     bus_read_u16(0x04000010), bus_read_u16(0x04000012));
+            else
+                Line("GLYPH|f=%llu|eng=MENU|ch=%02X|x=%u|y=%u|win=%u,%u-%u,%u|base=%08X|lr=%08X|disp=%04X|bg=%04X,%04X,%04X,%04X|scr=%d,%d|ofs=%04X,%04X",
+                     static_cast<unsigned long long>(frame), R[0] & 0xFF, u16(0x115B8), u16(0x115BA),
+                     u16(0x115BC), u16(0x115BE), u16(0x115C0), u16(0x115C2), base, lr,
+                     bus_read_u16(0x04000000), bus_read_u16(0x04000008), bus_read_u16(0x0400000A),
+                     bus_read_u16(0x0400000C), bus_read_u16(0x0400000E),
+                     sx, sy,
+                     bus_read_u16(0x04000010), bus_read_u16(0x04000012));
+        }
     }
     if (pc == kFnPutChar || pc == kFnPutCharDlg ||
         pc == kFnPutCharAtMenu || pc == kFnPutCharAtDlg) {

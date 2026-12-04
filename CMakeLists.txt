@@ -72,7 +72,33 @@ add_library(aria_shards STATIC ${ARIA_SHARDS})
 # Main Executable
 add_executable(aria_recomp
     src/main.cpp
+    src/localization/l10n_overlay.cpp
 )
+
+# Chinese overlay data, both local-only (see .gitignore):
+#   assets/translation/zh_CN.tsv   translation table (contains game text)
+#   assets/fonts/NotoSansSC-Regular.otf   Noto Sans SC (SIL OFL 1.1), fetched by
+#                                        scripts/build_windows.sh
+# Copied next to the exe when present; without them the overlay stays off.
+foreach(_l10n_pair
+        "assets/translation/zh_CN.tsv|translation/zh_CN.tsv"
+        "assets/translation/area_banners_zh.bin|translation/area_banners_zh.bin"
+        "assets/fonts/NotoSansSC-Regular.otf|fonts/NotoSansSC-Regular.otf"
+        "assets/fonts/OFL.txt|fonts/OFL.txt"
+        "assets/fonts/FusionPixel12-zh_hans.ttf|fonts/FusionPixel12-zh_hans.ttf"
+        "assets/fonts/FusionPixel10-zh_hans.ttf|fonts/FusionPixel10-zh_hans.ttf"
+        "assets/fonts/FusionPixel8-zh_hans.ttf|fonts/FusionPixel8-zh_hans.ttf"
+        "assets/fonts/FusionPixel-OFL.txt|fonts/FusionPixel-OFL.txt")
+    string(REPLACE "|" ";" _l10n_parts "${_l10n_pair}")
+    list(GET _l10n_parts 0 _l10n_src)
+    list(GET _l10n_parts 1 _l10n_dst)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${_l10n_src}")
+        add_custom_command(TARGET aria_recomp POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${CMAKE_CURRENT_SOURCE_DIR}/${_l10n_src}"
+                    "$<TARGET_FILE_DIR:aria_recomp>/${_l10n_dst}")
+    endif()
+endforeach()
 
 # The runtime reads the save type ([save] sram 32K), code copies and jump tables
 # from game.toml next to the exe (src/main.cpp passes --config only if it exists).
