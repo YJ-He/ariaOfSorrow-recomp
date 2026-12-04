@@ -92,7 +92,21 @@ Detailed documentation of each phase:
 - SDL2 development libraries
 - Git (for submodules)
 
-### Clone and build
+### Quick start on Windows (one click)
+
+1. Install [MSYS2](https://www.msys2.org/) to the default `C:\msys64`.
+2. `git clone --recurse-submodules <this-repo-url> ariaOfSorrow-recomp`
+3. Drag your `Castlevania - Aria of Sorrow (USA).gba` onto `build_windows.bat`
+   (or put the ROM next to the repo folder and double-click the .bat).
+
+The script installs the toolchain, fetches the submodules and fonts, applies
+the local gbarecomp fixes, recompiles your ROM into `recomp_out/` (first time,
+or whenever `game.toml` changes), builds the game and generates the Chinese
+area banners. The result is `build\aria_recomp.exe` (run it from `build\`,
+next to its DLLs, `translation\` and `fonts\`). Later builds don't need the
+ROM again: its path is kept in `build\aria_config.ini`.
+
+### Clone and build (manual)
 
 ```sh
 git clone --recurse-submodules <this-repo-url> ariaOfSorrow-recomp
