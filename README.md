@@ -2,7 +2,7 @@
 
 A native PC port of **Castlevania: Aria of Sorrow (USA)** built by **static recompilation**: instead of emulating a Game Boy Advance at runtime, a tool translates the game's own ARM7TDMI machine code, function by function, into native C++ once, ahead of time. The result links into an ordinary executable that runs the game directly on your CPU — no BIOS to dump, no ROM bytes embedded anywhere in this repository.
 
-**Recompilation Status**: Full static ahead-of-time (AOT) recompilation has been completed and verified across all gameplay modes (Soma Campaign, Julius Belmont Mode, Boss Rush Mode, and Endings/Staff Roll). Runtime misses and interpreted instructions have been driven to **zero** (0). See [Recompilation coverage](#recompilation-coverage) for the full measurements and phase breakdown.
+**Recompilation Status**: All of the game's own code is statically recompiled ahead of time (AOT). Phase 4 added the 1,616 entity/enemy functions that the game reaches only through pointer tables, which the static scan never found and which until then ran in the interpreter. The only code still bridged through the interpreter is the cleanroom BIOS's IRQ vector (`0x18`, `0x44`). See [Recompilation coverage](#recompilation-coverage) for the measurements and phase breakdown.
 
 **This project is almost entirely AI-driven.** The recompilation pipeline, the runtime engine, the in-game overlay, and every fix and feature described below were built and debugged by an AI coding agent working from the original ROM's reverse-engineered symbol map, with a human reviewing and directing the work.
 
@@ -22,10 +22,10 @@ A native PC port of **Castlevania: Aria of Sorrow (USA)** built by **static reco
 | | Emulator | AriaRecomp |
 |---|---|---|
 | **Execution model** | Interprets or JIT-translates GBA ARM7TDMI instructions every time they run | Game code is translated to native C++ once, ahead of time, and compiled directly into the executable — no per-instruction translation overhead at runtime |
-| **Unrecognized code paths** | N/A — a general-purpose CPU core handles everything uniformly | **Pure Static Execution**: All 12,736 reachable functions and 47 dispatch tables are statically compiled with 92,268 interior resume points. Runtime misses and interpreted instructions: **0** |
+| **Unrecognized code paths** | N/A — a general-purpose CPU core handles everything uniformly | **Static execution**: every function start of the game (including pointer-table-only entity code, seeded from the `cvaos` disassembly) is compiled ahead of time; a function the static tables still miss is bridged through an interpreter and logged as a `game.toml` proposal |
 | **Frame timing** | Usually paced to the GBA's real 59.7275 Hz | Paced to the GBA's real 59.7275 Hz against the actual VBlank hardware event rather than a fixed-duration tick — an early build of this project got this wrong (see the two fixes in the `third_party/gbarecomp` fork this project depends on) and ran ~27% fast with torn raster effects until it was found and corrected |
 | **BIOS** | Most emulators require you to supply Nintendo's real BIOS dump (or ship a legally separate HLE BIOS) | Synthesizes its own minimal cleanroom BIOS automatically on first run — nothing to source separately |
-| **Settings & assist tools** | A separate frontend/core split (RetroArch cores, standalone emulator UIs) | A single native executable with its own in-game overlay (Esc to open): display, audio, save states, adaptive widescreen, rewind, fast-forward |
+| **Settings & assist tools** | A separate frontend/core split (RetroArch cores, standalone emulator UIs) | A single native executable with its own in-game overlay (Esc to open, English or Chinese): display, audio, save states, adaptive widescreen, rewind, fast-forward, cheats |
 | **Extending the game** | Cheats/mods usually go through Game Genie–style codes or Lua scripting bolted onto the core | Cheats and quality-of-life systems are ordinary C++ reading and writing the game's own memory layout directly (`src/gameplay/`) |
 | **Distribution model** | One emulator binary + your ROM file, kept separate | One executable that becomes *your* copy of the game once you point it at your own ROM once |
 
@@ -36,24 +36,29 @@ Recompilation is a different engineering approach from emulation, not a strictly
 ## Current feature status
 
 **Working today, verified during development:**
-- **Full Static Recompilation**: 12,736 emitted C++ functions, 47 formalized jump tables, 92,268 static interior resume points, **0 distinct runtime misses**, and **0 interpreted instructions**.
+- **Full Static Recompilation**: 49,833 emitted C++ function entries (the recompiler splits functions at every call return) and 353,876 static interior resume points, generated from `game.toml`'s 2,300 function seeds and its jump tables. Game code runs entirely native; only the cleanroom BIOS IRQ vector is interpreted.
 - **Display & Aspect Ratio**: Authentic Game Boy Advance **3:2 (240×160)** resolution rendered by default at **960×640** (4× integer scale), plus selectable 16:9 widescreen view (284×160 logical) with live switching via the in-game overlay (`Esc`).
 - **True Adaptive Widescreen**: Dynamic horizontal camera expansion on multi-screen rooms (`+22px` each side) without pillarboxes or pixel stretching, backed by `cvaos` room boundary decoding and metatile lookups, with clean automatic fallback for single-screen rooms, boss fights, cutscenes, and door transitions.
 - **Authentic Display Filters**: Whole-integer scaling (1×–5×), GBA LCD subpixel grid, AGS-001 Frontlit, AGS-101 Backlit, and CRT Aperture Grille scanline filters.
-- **HD Atmospheric Background Pipeline**: High-definition painted Gothic Castlevania scenery (the iconic eclipsed moon with glowing celestial corona, Dracula's Castle spires, and dark storm clouds) with real-time parallax scrolling based on EWRAM camera position, seamless 16:9 widescreen border integration, and an instant on/off toggle via in-game settings (`Graphics -> HD Atmospheric Background`), `B` hotkey, or config (`hd_backgrounds = true/false`), strictly preserving faithful native GBA backgrounds by default (Prime Directive 1).
+- **HD Atmospheric Background Pipeline**: High-definition painted Gothic Castlevania scenery (the iconic eclipsed moon with glowing celestial corona, Dracula's Castle spires, and dark storm clouds) with real-time parallax scrolling based on EWRAM camera position, seamless 16:9 widescreen border integration, and an instant on/off toggle via in-game settings (`Graphics -> HD Atmospheric Background`), `B` hotkey, or config (`hdBackgrounds = true/false` under `[Graphics]`), strictly preserving faithful native GBA backgrounds by default (Prime Directive 1).
 - **HD UI & Vectorized Typography**: Crisp anti-aliased vector fonts for dialogue and menus via ImGui, paired with elegant translucent text boxes while preserving original sprite portraits.
 - **Quick Soul / Weapon Loadout Presets ("Dawn of Sorrow" Fix)**: Instant 3-slot loadout switching via `L2/LT`, `Q` hotkey, or `L + Select` without pausing.
 - **Luck Stat Bug Fix**: Mathematically corrected drop rate formula resolving retail GBA division-underflow bug where Luck penalized drops.
-- **Soul Drop Pity Counter**: Deterministic dry-kill tracking guaranteeing a soul drop after a configurable number of kills per enemy.
+- **Soul Drop Pity Counter**: Dry-kill tracking per enemy (from the game's actual soul roll) that guarantees a soul after a configurable number of kills without one (5–100).
 - **Transparent Mini-Map & Soul Indicators**: Non-intrusive in-game mini-map HUD with adjustable opacity (`M` key toggle) and live enemy soul possession indicators (`1/9`).
 - **Fast Room Transitions & Fast Text**: Bypasses 16-frame screen fade waits for instant room traversal, with instant typewriter text delivery.
-- In-game settings overlay (`Esc`) — Display, Graphics, Audio, System, Gameplay, and Assist Tools sections.
+- In-game settings overlay (`Esc`) — Display, Graphics, Audio, System, Assist Tools, Language, Cheats and Gameplay sections. The whole menu, the engine's own rows included, follows **Settings → Language → Text language** (English / Simplified Chinese).
 - Save states (10 slots, F1–F9 load / Shift+F1–F9 save) and a configurable rewind buffer.
 - Fast-forward, authentic pixel grid, and color-correction filters.
 - ROM picker on first launch (native file dialog) with the choice persisted next to the executable.
 - Modern action-based input remapping (keyboard + gamepad) with automatic controller-glyph detection.
-- Cheats: **Infinite HP**, **Infinite MP**, **Infinite Hearts**, **Invincibility**, **One-Hit Kill**, **EXP Multiplier (1×–16×)**, and **Guaranteed Soul Drops**.
-- One-shot grants: all bullet / guardian / enchant / ability souls, all weapons, all armor and accessories, all consumables, and a full map reveal (with automated timestamped backup saves).
+- Cheats (**Settings → Cheats**, behind an *Enable cheats* master switch, saved under `[Cheats]` in `aria_config.ini`):
+  - **Infinite HP** / **Infinite MP**.
+  - **Max LCK**: holds the live LCK stat at 999 (status screen and drop rates); the save's base stats are never written, and switching it off restores the real value.
+  - **Invincibility**: sets the game's own no-damage flag (`EWRAM+0x13260` bit `0x2000`, checked by the player damage routine); cleared again when switched off.
+  - **EXP multiplier** (×1 / ×2 / ×3 / ×5 / ×10): the bonus is added before the game's own EXP and level-up handling of the same kill.
+  - **Guaranteed soul drops** and **Guaranteed rare item drops**: set at the moment the game draws each roll (soul roll, rare pick, item roll), so they cannot drift from the game's RNG. One drop per kill: a guaranteed soul wins.
+- One-shot grants: level up (+1) or straight to a target level (with the game's own stat growth), all bullet / guardian / enchant / ability souls, **all souls to 9**, all weapons, all armor and accessories, all consumables, **max gold** (999,999, the game's own cap) and a full map reveal. The first grant of a session leaves a timestamped backup of the save file.
 
 **Scaffolded for future phases**:
 - Modding subsystem (P6), HD asset replacement (P7), replacement soundtrack packs (P8), Steam Deck-specific polish (P9), Android target (P10).
@@ -62,7 +67,7 @@ Recompilation is a different engineering approach from emulation, not a strictly
 
 ## Recompilation coverage
 
-Static recompilation has progressed from a hybrid interpreter-bridged state to **100% pure static execution**:
+Static recompilation has progressed from a hybrid interpreter-bridged state to native execution of all of the game's code (Phase 4 below closes the last gap):
 
 | Metric | Baseline | Phase 1 (Miss Ingestion) | Phase 2 (Jump Tables) | Phase 3 (Playthrough Sweeps) |
 |---|---|---|---|---|
@@ -75,6 +80,8 @@ Static recompilation has progressed from a hybrid interpreter-bridged state to *
 | **Runtime Misses (All Modes)** | 238 | 0 (Boot/Title) | 0 (Boot/Title) | **0 (Full Playthrough)** |
 | **Interpreted Instructions Executed** | 63,960,503 | 0 | 0 | **0 (Pure Native)** |
 | **Native Dispatch Calls** | N/A | 1,817 | 1,817 | **89,043** |
+
+**Phase 4 (pointer-only code).** The phases above measured the paths their oracles exercised. Entity and enemy update code is reached only through pointer tables, which the static scan cannot follow, so 1,616 of the 2,908 function starts in the `cvaos` disassembly were never compiled: they were bridged through the interpreter, where function-entry hooks never fire (the drop cheats and the EXP multiplier hook the enemy-defeat routine `sub_080683BC`, which 55 of them call). `game.toml` now seeds every one of those starts as an `[[extra_func]]` (the `cvaos` disassembly is of this exact ROM, `third_party/cvaos/cvaos_us.sha1`). Since then the runtime's miss log lists only the cleanroom BIOS IRQ vector (`0x18`, `0x44`).
 
 Detailed documentation of each phase:
 - [docs/STATIC_RECOMPILATION_PHASE1.md](docs/STATIC_RECOMPILATION_PHASE1.md): Miss ingestion and native 3:2 aspect ratio restoration.
@@ -195,6 +202,15 @@ aria_recomp.exe --rom "path\to\your.gba" --bios "path\to\bios.bin"
 aria_recomp.exe --no-window --frames 600   # headless, e.g. for CI
 ```
 
+Diagnostics (environment variables, output on the console the game was started from):
+
+```powershell
+$env:ARIA_DROP_LOG=1          # one line per defeated enemy and per drop roll
+.\build\aria_recomp.exe
+```
+
+In `cmd`, use `set ARIA_DROP_LOG=1` instead. When the runtime meets code with no static entry it bridges it through the interpreter and writes a proposal to `recomp_master_misses_A2CE.toml.frag` next to the exe; genuine entries are merged into `game.toml` by hand (`scripts/ingest_recomp_misses.py`).
+
 ---
 
 ## Chinese (Simplified) translation
@@ -204,7 +220,12 @@ US release: the English glyphs are blanked as the game draws them and the
 Chinese is drawn in their place with a pixel font on the GBA pixel grid.
 
 - **Settings → Language → Text language** switches between English and
-  Chinese at any time (saved as `language` in `aria_config.ini`).
+  Chinese at any time (saved as `language` in `aria_config.ini`). The
+  settings menu itself follows it: every row, the engine's own included, is
+  translated in `src/ui/settings_l10n.cpp` and drawn with the same 12px pixel
+  font. recomp-ui's overlay renderer is patched for this
+  (`scripts/patch_gbarecomp.py`, applied by the build). Without a translation
+  table or the pixel font, the menu stays in English.
 - `localization/zh_CN.tsv` is the shipped table: translation key + Chinese
   only, no game text. `scripts/export_translation.py` regenerates it from a
   local working table (`assets/translation/zh_CN.tsv`, git-ignored, which also
@@ -221,13 +242,20 @@ Chinese is drawn in their place with a pixel font on the GBA pixel grid.
 
 ```
 src/                    AriaRecomp's own code: ROM validation, config system,
-                        input remapping, cheats/QoL, main()
+                        input remapping, cheats/QoL, localization, main()
+game.toml               Recompiler config: function seeds, jump tables, code
+                        copies, save type
+localization/           Shipped Chinese translation table (keys + Chinese only)
+scripts/                Build, submodule patching, text/banner extraction
 symbols/                Reverse-engineered memory-layout symbols for this ROM
 recomp_out/             Generated at build time from your own ROM — never committed
 third_party/gbarecomp/  The static-recompilation engine + runtime (submodule, fork
                         with two upstreamed-but-not-yet-merged fixes: VBlank sync
-                        and wall-clock frame pacing)
-third_party/recomp-ui/  The in-game settings overlay (submodule, upstream)
+                        and wall-clock frame pacing; local audio fixes applied by
+                        scripts/patch_gbarecomp.py)
+third_party/recomp-ui/  The in-game settings overlay (submodule, upstream; the
+                        menu-translation hook is applied by
+                        scripts/patch_gbarecomp.py)
 third_party/cvaos/      Reverse-engineering data this ROM's symbol map is built from
                         (submodule, upstream)
 tests/                  C++ unit tests + Python integration/regression tests
