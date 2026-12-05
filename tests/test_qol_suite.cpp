@@ -197,9 +197,11 @@ int main() {
         CHECK(ewram[qol_offsets::kRoomTransitionObj + 0x65] == 4);
 
         // Fast text
-        ewram[0x131BF] = 0x05; // typewriter delay
+        // 0x131BF is lastUsedRedSoul, not a typewriter delay: fast text must
+        // never touch it (zeroing it every frame broke every red soul).
+        ewram[0x131BF] = 0x05;
         qol.ProcessFastText(ewram.data(), ewram.size());
-        CHECK(ewram[0x131BF] == 0x00); // flushed
+        CHECK(ewram[0x131BF] == 0x05);
     }
 
     std::cout << "[SUCCESS] All QoL and modern control tests passed!\n";

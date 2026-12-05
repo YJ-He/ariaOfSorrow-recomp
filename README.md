@@ -46,7 +46,7 @@ Recompilation is a different engineering approach from emulation, not a strictly
 - **Luck Stat Bug Fix**: Mathematically corrected drop rate formula resolving retail GBA division-underflow bug where Luck penalized drops.
 - **Soul Drop Pity Counter**: Dry-kill tracking per enemy (from the game's actual soul roll) that guarantees a soul after a configurable number of kills without one (5–100).
 - **Transparent Mini-Map & Soul Indicators**: Non-intrusive in-game mini-map HUD with adjustable opacity (`M` key toggle) and live enemy soul possession indicators (`1/9`).
-- **Fast Room Transitions & Fast Text**: Bypasses 16-frame screen fade waits for instant room traversal, with instant typewriter text delivery.
+- **Fast Room Transitions**: Bypasses 16-frame screen fade waits for instant room traversal. (Fast text and cutscene fast-forward are listed in the menu but not implemented yet, so their rows are disabled. An earlier fast-text attempt zeroed the last-used red soul every frame, which broke red souls.)
 - In-game settings overlay (`Esc`) — Display, Graphics, Audio, System, Assist Tools, Language, Cheats and Gameplay sections. The whole menu, the engine's own rows included, follows **Settings → Language → Text language** (English / Simplified Chinese).
 - Save states (10 slots, F1–F9 load / Shift+F1–F9 save) and a configurable rewind buffer.
 - Fast-forward, authentic pixel grid, and color-correction filters.

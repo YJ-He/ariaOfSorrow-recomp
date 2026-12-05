@@ -263,12 +263,12 @@ const RecompRuntimeUiItem kItems[] = {
     },
     {
         kKeyQolFastText, "Gameplay", "Fast text display",
-        "Instantly prints dialogue text without typewriter delays.",
+        "Not implemented yet.",
         RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
     },
     {
         kKeyQolCutsceneFf, "Gameplay", "Cutscene fast-forward",
-        "Hold FastForward action or Start to speed through cutscene dialogues.",
+        "Not implemented yet.",
         RECOMP_RUNTIME_UI_BOOL, 0, 0, 0, nullptr, 0, nullptr,
     },
     {
@@ -557,6 +557,13 @@ int AriaUiEnabled(const char* key) {
     // key it doesn't recognize itself, so a default of "disabled" here
     // would silently grey out the engine's own settings.
     if (std::strncmp(key, "gameplay.", 9) == 0) {
+        // No working implementation behind these two yet: shown disabled
+        // rather than as toggles that do nothing (fast text used to corrupt
+        // the last-used red soul, see QolSystem::ProcessFastText).
+        if (std::strcmp(key, kKeyQolFastText) == 0 ||
+            std::strcmp(key, kKeyQolCutsceneFf) == 0) {
+            return 0;
+        }
         if (std::strcmp(key, kKeyQolPityThreshold) == 0) {
             return aria::config::ConfigSystem::Get().GetConfig().gameplay.farmPitySystem ? 1 : 0;
         }

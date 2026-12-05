@@ -330,17 +330,14 @@ void QolSystem::ProcessDoorTransitions(uint8_t* ewram, size_t ewramSize) {
 // 5. Fast Text & Cutscene Fast-Forward
 // =========================================================================
 
-void QolSystem::ProcessFastText(uint8_t* ewram, size_t ewramSize) {
-    if (!ewram || ewramSize < 0x20000) return;
-
-    // Dialogue text box controller at EWRAM 0x13110 (cvaos structs/ewram.h)
-    // unk_13110->unk_524 / unk_528 holds the typewriter tick countdown.
-    // Setting typewriter delay tick to 0 causes the text engine to print full string in 1 frame.
-    uint8_t* playerPartner = ewram + 0x13114;
-    if (playerPartner) {
-        // Dialogue typewriter flag reset
-        ewram[0x131BF] = 0;
-    }
+// Not implemented: writes nothing. The previous version zeroed EWRAM+0x131BF
+// every frame as a "typewriter delay", but that byte is lastUsedRedSoul
+// (cvaos structs/ewram.h:667). The player code compares it with the equipped
+// red soul (0x13269, asm/code/code_08014548.s:10140-10170) and resets the soul
+// when they differ, so the write broke every red soul (e.g. Lightning Doll
+// hitting for 1). The settings row is disabled until fast text is done for
+// real.
+void QolSystem::ProcessFastText(uint8_t* /*ewram*/, size_t /*ewramSize*/) {
 }
 
 } // namespace aria::gameplay

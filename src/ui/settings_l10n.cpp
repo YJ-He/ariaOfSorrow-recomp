@@ -141,10 +141,8 @@ const Entry kZh[] = {
     {"Bypasses the fade-and-load wait when moving through castle doors for fluid traversal.",
      "穿过城内的门时跳过淡出与读取等待，移动更流畅。"},
     {"Fast text display", "快速文字显示"},
-    {"Instantly prints dialogue text without typewriter delays.", "对话文字立即全部显示，不再逐字出现。"},
     {"Cutscene fast-forward", "剧情快进"},
-    {"Hold FastForward action or Start to speed through cutscene dialogues.",
-     "按住快进键或START键可加速剧情对话。"},
+    {"Not implemented yet.", "尚未实现。"},
 
     // Display / Graphics (ours)
     {"Integer scaling", "整数倍缩放"},
